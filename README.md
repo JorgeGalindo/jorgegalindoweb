@@ -11,6 +11,9 @@ Página personal de Jorge Galindo. HTML / CSS / JS plano + cron mensual que sinc
 ├── app.js
 ├── hero.js                   ← animación independiente de la cabecera
 ├── CNAME                                    ← apunta a jorgegalindo.eu (GitHub Pages)
+├── abundance/                               ← «¿Abundancia o reparto?» en cinco idiomas (jorgegalindo.eu/abundance/);
+│                                             la publica src/crecimiento_despliega.sh del repo programas-electorales:
+│                                             no se edita a mano
 ├── data/
 │   ├── log.json              ← generado por feeds/build.mjs (ecpol + el país)
 │   ├── newsletter.json       ← generado por feeds/build.mjs (substack)
