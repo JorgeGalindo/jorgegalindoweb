@@ -1,0 +1,44 @@
+XEREA 1.000
+
+Una tipografía libre, sacada de las placas azules de las calles de València.
+Hecha por Jorge Galindo con Claude. València, diciembre de 2026.
+
+
+INSTALAR
+
+Abre Xerea-Normal, Xerea-Media y Xerea-Gruesa y pulsa «Instalar».
+Xerea-Variable reúne los tres gruesos y los de en medio en un solo archivo,
+para los programas que admiten fuentes variables.
+
+
+QUÉ TRAE
+
+Solo mayúsculas, con acentos, números, signos y flechas. Si escribes en
+minúsculas, salen mayúsculas.
+
+Hay otras tres letras, que se activan en las opciones OpenType del programa:
+  ss01   S redonda
+  ss02   W cruzada
+  ss03   Ñ con onda
+
+
+EN UNA WEB
+
+La carpeta «web» tiene los mismos archivos en WOFF2.
+
+  @font-face {
+    font-family: Xerea;
+    src: url(Xerea-Variable.woff2) format("woff2");
+    font-weight: 400 700;
+  }
+
+
+LICENCIA
+
+SIL Open Font License 1.1. El texto completo está en OFL.txt.
+Se puede usar gratis en cualquier trabajo, también comercial, y se puede
+modificar y compartir con la misma licencia. Los archivos sueltos no se pueden
+vender.
+
+Agradecería crédito (¡y quizás Claude también!) si la usas, pero no hace falta
+tampoco. Es solo porque me siento orgulloso del resultado y de mi tierra.

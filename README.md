@@ -14,6 +14,8 @@ Página personal de Jorge Galindo. HTML / CSS / JS plano + cron mensual que sinc
 ├── abundance/                               ← «¿Abundancia o reparto?» en cinco idiomas (jorgegalindo.eu/abundance/);
 │                                             la publica src/crecimiento_despliega.sh del repo programas-electorales:
 │                                             no se edita a mano
+├── xerea/                                   ← web de la tipografía Xerea (jorgegalindo.eu/xerea/); la sube
+│                                             web/taller/sube.sh del repo tipografias: no se edita a mano
 ├── data/
 │   ├── log.json              ← generado por feeds/build.mjs (ecpol + el país)
 │   ├── newsletter.json       ← generado por feeds/build.mjs (substack)
