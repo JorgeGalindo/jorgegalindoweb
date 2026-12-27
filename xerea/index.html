@@ -58,6 +58,7 @@ nav a:hover{text-decoration:underline}
 .letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
 .placa{position:absolute;inset:0;background:var(--placa);border-radius:3px;box-shadow:0 1px 0 #ffffff55 inset,0 0 0 1.5px #16206a,0 14px 30px -12px #1c267088;display:grid;place-content:center;cursor:text;overflow:hidden}
 .placa span{display:block;font:700 23vw/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
+.firma{position:absolute;right:10%;bottom:8.5%;font:500 clamp(18px,4.6vw,24px)/1 Xerea,Impact,sans-serif;letter-spacing:.025em;color:var(--blanco);text-transform:uppercase;white-space:nowrap}
 .b{left:-26%;top:-2%;width:76%;transform:rotate(-14deg)}
 .a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
 .garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
@@ -84,6 +85,7 @@ nav a:hover{text-decoration:underline}
 .persigue h2{font-size:22vw;line-height:.9}
 .titulo{container-type:inline-size}.titulo h2{font-size:24.6cqw}
 .franja .texto{max-width:36em}
+@media(min-width:900px){.seguido{white-space:nowrap}}
 @media(min-width:900px){body{font-size:20px}}
 @media(min-width:760px){
 .titulo h2{font-size:15.7cqw;white-space:nowrap}
@@ -190,7 +192,7 @@ footer .bajar{margin:26px 0 58px}
 <img class="b" src="img/rama-b-1100.webp" srcset="img/rama-b-620.webp 620w,img/rama-b-1100.webp 1100w" sizes="(min-width:900px) 480px,76vw" width="1100" height="1574" alt="">
 <img class="a" src="img/rama-a-1100.webp" srcset="img/rama-a-620.webp 620w,img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 460px,64vw" width="1100" height="1710" alt="">
 <div class="letrero">
-<div class="placa" id="placa"><span id="puesto">Xerea</span></div>
+<div class="placa" id="placa"><span id="puesto">Xerea</span><p class="firma" id="firma">Jorge Galindo + Claude</p></div>
 <img class="garza" src="img/garza-900.webp" srcset="img/garza-480.webp 480w,img/garza-900.webp 900w" sizes="(min-width:900px) 264px,205px" width="900" height="995" alt="">
 </div>
 </div>
@@ -208,8 +210,8 @@ footer .bajar{margin:26px 0 58px}
 <div class="malla persigue">
 <div class="titulo"><h2>Persiguiendo letras</h2></div>
 <div class="texto">
-<p>En las Navidades de 2026 reuní 53 fotos de las placas azules de las calles de València, casi todas de Ciutat Vella, y una más de una flecha.</p>
-<p>Claude me acompañó en esto y la tipografía la hemos hecho juntos. Un dot de ChatGPT me iba haciendo la ruta para cazar las letras que me faltaban.</p>
+<p>En las Navidades de 2026, Catalina y yo perseguimos letras por las calles de València. Reunimos 53 fotos de las placas azules, casi todas de Ciutat Vella, y una más de una flecha.</p>
+<p>Claude nos acompañó en esto y la tipografía la hemos hecho juntos. Un dot de ChatGPT nos iba haciendo la ruta para cazar las letras que nos faltaban.</p>
 </div>
 <figure class="foto"><img src="img/fotos/perdiz-g.webp" width="1100" height="1467" alt="Placa azul de la calle Perdiz en una esquina de paredes ocre y rosa. Debajo hay otra, blanca con letras azules, que dice Manzana 166." loading="lazy"><figcaption>Calle Perdiz. Debajo de la placa azul queda una de las de letras azules sobre blanco, con el número de la manzana.</figcaption></figure>
 <figure class="plano"><picture><source media="(min-width:900px)" srcset="img/plano.svg"><img src="img/plano-movil.svg" width="1180" height="1570" alt="Plano del centro de València con las calles de las placas en naranja y el barrio de la Xerea sombreado." loading="lazy"></picture><figcaption>Las 49 calles de las placas. En naranja claro, el barrio de la Xerea. Plano: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</figcaption></figure>
@@ -222,14 +224,14 @@ footer .bajar{margin:26px 0 58px}
 <h2>Las placas</h2>
 <p>Son de cerámica, con las letras en relieve. El Ayuntamiento tiene <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">304 en su catálogo</a>, de nueve tipos. Las más antiguas son del último tercio del siglo XVIII y llevan las letras en azul sobre blanco.</p>
 <p>En el primer tercio del siglo XX los colores se invirtieron, porque un concurso de 1902 pedía que los rótulos se vieran y se leyeran mejor. Las más extendidas, de letras blancas sobre azul, se colocaron entre 1940 y 1970.</p>
-<p>No sé de qué año es cada una de las que fotografié.</p>
+<p>No sabemos de qué año es cada una de las que fotografiamos.</p>
 </div>
 </section>
 
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Cinco letras</h2>
-<p>Con las fotos juntas se ve que no todas las placas llevan la misma letra. Encontré cinco, que se distinguen sobre todo por la A y la R. Xerea sale de la primera, la que más se repite.</p></div>
+<p>Con las fotos juntas se ve que no todas las placas llevan la misma letra. Encontramos cinco, que se distinguen sobre todo por la A y la R. Xerea sale de la primera, la que más se repite.</p></div>
 <ol class="cinco" id="cinco"></ol>
 </div>
 </section>
@@ -238,7 +240,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="malla">
 <div class="texto"><h2>Tres anchos</h2>
 <p>Casi todas las placas tienen la misma forma, así que la letra se estrecha cuando el nombre es largo. La E de Perdiz es el doble de ancha que la de Venerables.</p>
-<p>Probé los tres anchos y solo funcionaba el mayor. En las placas de letra estrecha los trazos horizontales son más del doble de gruesos que los verticales. Xerea sale de las cuatro de letra ancha: Perdiz, Edeta, Escuela del Temple y Boix.</p></div>
+<p>Probamos los tres anchos y solo funcionaba el mayor. En las placas de letra estrecha los trazos horizontales son más del doble de gruesos que los verticales. Xerea sale de las cuatro de letra ancha: Perdiz, Edeta, Escuela del Temple y Boix.</p></div>
 <div class="tres" id="tres"></div>
 </div>
 </section>
@@ -275,13 +277,13 @@ footer .bajar{margin:26px 0 58px}
 
 <section class="franja">
 <div class="malla">
-<div class="texto"><h2>Las que me faltaban</h2>
+<div class="texto"><h2 class="seguido">Las que nos faltaban</h2>
 <p>En las 33 fotos de este tipo no sale ninguna F, K, Ñ, W ni Y, y los números tampoco están sacados de ellas. Van en naranja.</p></div>
 <div class="abc" id="abc" role="img" aria-label="El alfabeto y los números de Xerea. En naranja, la F, la K, la Ñ, la W, la Y y los números."></div>
 <div class="notas">
-<div><h3>La K y la W</h3><p>Las cazó Claude con una idea mía. Están en la placa de la avenida del Doctor Waksman, y la encontró en Street View. La Y está en la de Polo y Peyrolón. Las tres se ven de lejos y están dibujadas a partir de las demás. Me falta fotografiar las dos placas.</p></div>
+<div><h3>La K y la W</h3><p>Las cazó Claude con una idea mía. Están en la placa de la avenida del Doctor Waksman, y la encontró en Street View. La Y está en la de Polo y Peyrolón. Las tres se ven de lejos y están dibujadas a partir de las demás. Nos falta fotografiar las dos placas.</p></div>
 <div><h3>La F y la Ñ</h3><p>La F sale de la E. La Ñ es una N con la barrita de la calle de la Leña, que lleva otra de las cinco letras. Los números están dibujados a partir de las demás.</p></div>
-<div><h3>La H, la Q y la X</h3><p>De la H solo tenía una, medio tapada por el yeso, en Hernán Cortés. La Q solo sale en pequeño, en Trinquete Caballeros. La X está una vez, en Boix.</p></div>
+<div><h3>La H, la Q y la X</h3><p>De la H solo teníamos una, medio tapada por el yeso, en Hernán Cortés. La Q solo sale en pequeño, en Trinquete Caballeros. La X está una vez, en Boix.</p></div>
 </div>
 </div>
 </section>
@@ -381,7 +383,8 @@ function pon(){
  const t=texto.value.trim().replace(/\s+/g,' ')||'Xerea',p=t.split(' '),W=placa.clientWidth*.84,H=placa.clientHeight*.8;lienzo.style.fontWeight=peso;
  const m=new Map(),an=s=>{if(!m.has(s))m.set(s,mide(s));return m.get(s)};let mejor=[0,[t],.9];
  for(let n=1;n<=Math.min(p.length,4);n++)for(const q of repartos(p,n)){const alto=q.slice(1).some(tilde)?1.04:.9,k=Math.min(W/Math.max(...q.map(an))*100,H/(.7+(n-1)*alto+(tilde(q[0])?.3:0)));if(k>mejor[0])mejor=[k,q,alto]}
- puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso}
+ puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso;
+ $('firma').hidden=t!=='Xerea'/* la firma es de esta placa, no de lo que escriba cada uno */}
 texto.addEventListener('input',pon);texto.addEventListener('keydown',e=>{if(e.key==='Enter')texto.blur()});placa.addEventListener('click',()=>texto.focus());
 function grueso(w){peso=w;pesos.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));pon()}
 pesos.forEach(b=>b.addEventListener('click',()=>grueso(+b.dataset.w)));
