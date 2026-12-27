@@ -46,7 +46,7 @@ window.addEventListener('scroll', () => {
 measureNavigation();
 
 /* Las traducciones y los feeds se descargan a la vez. El HTML ya es legible. */
-const translations = getJSON('data/i18n.json?v=20261103b').catch(() => null);
+const translations = getJSON('data/i18n.json?v=20261227').catch(() => null);
 const feeds = Promise.allSettled(['log', 'events', 'newsletter-tags', 'videos'].map(name => getJSON(`data/${name}.json`)));
 const languages = ['es', 'en', 'ca'];
 const requested = new URLSearchParams(location.search).get('lang');

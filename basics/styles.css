@@ -22,7 +22,7 @@
 .basics__toc { counter-reset: toc; margin-top: 24px; border-bottom: 1px solid var(--raya); }
 .basics__toc li { counter-increment: toc; position: relative; padding: 12px 0 13px calc(2 * var(--m)); border-top: 1px solid var(--raya); font-size: var(--t0); color: var(--gris); }
 .basics__toc li::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 0; top: 12px; font-size: var(--t2); }
-.basics__toc a { font-size: var(--t2); color: var(--tinta); text-decoration-color: transparent; }
+main .basics__toc a { font-size: var(--t2); color: var(--tinta); text-decoration-color: transparent; }
 
 .article__source { font-size: var(--t0); line-height: 1.6; color: var(--gris); }
 .article__source a { color: var(--tinta); }

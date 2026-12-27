@@ -49,7 +49,11 @@ npm run dev
 
 `npm run build` incluye los listados de artículos, newsletter y eventos en el HTML existente. Hay que ejecutarlo después de editar sus JSON. Así el contenido y los anclajes funcionan incluso si JavaScript o una petición de datos fallan. `npm test` comprueba que una actualización fallida no borre contenido publicado.
 
-La estructura, los textos y los seis anclajes de la portada se conservan. El diseño es sobrio: la letra de los vídeos, DM Mono (`assets/fuentes/`, con su licencia), tinta negra sobre papel liso, rayas de un píxel y un solo acento, el subrayado amarillo de «criterio». **Sin dibujos, sin recortes, sin datobolas y sin sombras**: las únicas imágenes son las fotos, las portadas y las miniaturas de los vídeos. Todo cuelga de una retícula de doce columnas: el rótulo de cada sección a la izquierda, el contenido a la derecha, y las fechas y los títulos de todas las listas en las mismas dos verticales. `herramientas/signos.py` hace la letra de las flechas, que DM Mono no trae, y `herramientas/favicon.py`, el icono (`uv run --no-project --with fonttools --with brotli python herramientas/…`). Las imágenes de `assets/optimized/` son versiones WebP sin pérdida, con los mismos píxeles que los originales.
+La estructura, los textos y los seis anclajes de la portada se conservan. El diseño es sobrio: la letra de los vídeos, DM Mono (`assets/fuentes/`, con su licencia), tinta negra sobre fondo liso y rayas de un píxel. Cada sección tiene un color, de la paleta del blog de EcPol (`--c`, al principio de `styles.css`): llena su cuadro del menú y, fuera del menú, **solo va en detalles**, el subrayado del rótulo y de los enlaces y los puntos que dicen de qué medio es cada artículo y de qué tema cada paper. **Sin dibujos, sin recortes, sin datobolas y sin sombras**: las únicas imágenes son las fotos, las portadas y las miniaturas de los vídeos. Todo cuelga de una retícula de doce columnas: el rótulo de cada sección a la izquierda, el contenido a la derecha, y las fechas y los títulos de todas las listas en las mismas dos verticales. `herramientas/signos.py` hace la letra de las flechas, que DM Mono no trae, y `herramientas/favicon.py`, el icono (`uv run --no-project --with fonttools --with brotli python herramientas/…`). Las imágenes de `assets/optimized/` son versiones WebP sin pérdida, con los mismos píxeles que los originales.
+
+## Papers destacados
+
+Los tres de la sección `#ecpol` se cambian a mano: el bloque `.ecpol__briefs-grid` de `index.html` y sus claves `ecpol.briefs.*` en `data/i18n.json` (título, tema y enlace, en los tres idiomas). La portada es la primera página del PDF, en `assets/optimized/ecpol-briefs/`, y el punto lleva el color de su tema: `tema--vivienda`, `tema--energia`, `tema--macro`. Están puestos los tres más recientes firmados por Jorge a 27-dic-2026, sin contar los informes periódicos.
 
 ## Sincronizar feeds
 
@@ -84,7 +88,7 @@ GitHub pausa los cron de un repositorio público tras 60 días sin commits. La s
 La sección `#video` va justo debajo de la cabecera, antes del libro, y muestra los **tres vídeos más recientes** del canal (`visibleVideos` en `feeds/content.mjs`, límite 3). **Solo los vídeos**: sin titular, sin pie y sin enlace al canal. El título de cada vídeo vive en el `alt` de la miniatura y en el `aria-label` del enlace, que es lo que leen buscadores y lectores de pantalla.
 
 - En móvil es un carrusel: un vídeo a la vista, con scroll-snap horizontal, flechas y puntos. El desplazamiento con el dedo funciona aunque falle el JavaScript; las flechas y los puntos los activa `app.js`.
-- Desde 900 px de ancho caben los tres a la vez y el carrusel se convierte en una fila de tres tarjetas (los controles se ocultan por CSS).
+- Desde 960 px de ancho caben los tres a la vez y el carrusel se convierte en una fila de tres (los controles se ocultan por CSS).
 - La miniatura es un **enlace real a YouTube**. `app.js` intercepta el clic y lo sustituye por el embed de `youtube-nocookie.com`, así que ninguna visita carga el reproductor de YouTube si no se pide. Sin JavaScript, el enlace lleva al vídeo.
 - Las miniaturas se cachean en el repo: se prueba `maxresdefault` (1280×720, sin bandas negras) y se cae a `sddefault` o a la del feed.
 - **No hay que tocar nada para publicar un vídeo nuevo**: `videos.yml` lo recoge en la siguiente hora y reescribe `data/videos.json` y el HTML. En local, `node feeds/build.mjs --source=youtube`.
@@ -164,7 +168,7 @@ A partir de ese momento `https://jorgegalindo.eu` sirve el sitio.
 
 ## Tarjeta del enlace
 
-Al compartir `jorgegalindo.eu`, la vista previa (`og:image`, y `twitter:card` grande para X) es `assets/og/card.png`: la cabecera con el titular, sin foto. Se genera desde `assets/og/card.html`; si cambia el titular:
+Al compartir `jorgegalindo.eu`, la vista previa (`og:image`, y `twitter:card` grande para X) es `assets/og/card.png`: la cabecera con el titular y los colores del menú, sin foto. Se genera desde `assets/og/card.html`; si cambia el titular:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \

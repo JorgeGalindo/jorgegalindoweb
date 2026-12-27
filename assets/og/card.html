@@ -12,6 +12,9 @@
   .top { display: flex; justify-content: space-between; align-items: center; height: 104px; margin: 0 -72px; padding: 0 72px; border-bottom: 2px solid var(--tinta); font-size: 24px; }
   .brand { font-weight: 500; }
   .url { color: var(--gris); }
+  /* los siete colores del menú, en su orden */
+  .menu { display: flex; height: 44px; margin: 0 -72px; border-bottom: 2px solid var(--tinta); }
+  .menu i { flex: 1; } .menu i + i { border-left: 2px solid var(--tinta); }
   h1 { margin: auto 0; font-size: 50px; font-weight: 400; line-height: 1.36; letter-spacing: -.035em; text-wrap: balance; }
   h1 em { padding: .02em .14em .06em; margin-inline: -.14em; font-style: normal; background: var(--amarillo); }
   .sig { max-width: 72ch; font-size: 22px; line-height: 1.5; letter-spacing: -.02em; color: var(--gris); }
@@ -20,6 +23,7 @@
 <body>
   <div class="card">
     <div class="top"><span class="brand">[jorge.galindo]</span><span class="url">jorgegalindo.eu</span></div>
+    <div class="menu"><i style="background:#F08980"></i><i style="background:#FBCF82"></i><i style="background:#7BB3D5"></i><i style="background:#A198CB"></i><i style="background:#6BC6AC"></i><i style="background:#E18AAF"></i><i style="background:#DA9C76"></i></div>
     <h1>Trabajo convirtiendo conocimiento y&nbsp;datos rigurosos en <em>criterio</em>, buscando ideas sólidas y&nbsp;viables para el progreso.</h1>
     <p class="sig">Dirijo EsadeEcPol. He publicado <em>Tres millones de viviendas</em> (Debate). Escribo en El País.</p>
   </div>
