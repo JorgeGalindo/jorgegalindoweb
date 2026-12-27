@@ -22,7 +22,7 @@ Página personal de Jorge Galindo. HTML / CSS / JS plano + cron mensual que sinc
 │   ├── events.json           ← manual (eventos + medios destacados)
 │   └── i18n.json             ← traducciones es / en / ca
 ├── assets/
-│   ├── jorge.jpg                       ← avatar circular del hero (la foto de perfil de X)
+│   ├── jorge.jpg                       ← avatar del hero (la foto de perfil de X; en la página sale en blanco y negro)
 │   ├── og/card.html, og/card.png       ← tarjeta del enlace (og:image), sin foto
 │   ├── jorge-portrait.png              ← retrato editorial b/n en "quién"
 │   ├── libro.png                       ← portada Tres millones de viviendas
@@ -49,7 +49,7 @@ npm run dev
 
 `npm run build` incluye los listados de artículos, newsletter y eventos en el HTML existente. Hay que ejecutarlo después de editar sus JSON. Así el contenido y los anclajes funcionan incluso si JavaScript o una petición de datos fallan. `npm test` comprueba que una actualización fallida no borre contenido publicado.
 
-La estructura, los textos y los seis anclajes de la portada se conservan. La paleta usa el verde agua de la cubierta del libro para fondos y un verde más oscuro para los textos. Las imágenes de `assets/optimized/` son versiones WebP sin pérdida, con los mismos píxeles que los originales.
+La estructura, los textos y los seis anclajes de la portada se conservan. El diseño es sobrio: la letra de los vídeos, DM Mono (`assets/fuentes/`, con su licencia), tinta negra sobre papel liso, rayas de un píxel y un solo acento, el subrayado amarillo de «criterio». **Sin dibujos, sin recortes, sin datobolas y sin sombras**: las únicas imágenes son las fotos, las portadas y las miniaturas de los vídeos. Todo cuelga de una retícula de doce columnas: el rótulo de cada sección a la izquierda, el contenido a la derecha, y las fechas y los títulos de todas las listas en las mismas dos verticales. `herramientas/signos.py` hace la letra de las flechas, que DM Mono no trae, y `herramientas/favicon.py`, el icono (`uv run --no-project --with fonttools --with brotli python herramientas/…`). Las imágenes de `assets/optimized/` son versiones WebP sin pérdida, con los mismos píxeles que los originales.
 
 ## Sincronizar feeds
 
@@ -93,7 +93,7 @@ La sección `#video` va justo debajo de la cabecera, antes del libro, y muestra 
 
 `data/i18n.json` contiene las traducciones para `es`, `en` y `ca`. El idioma se selecciona con el switcher del nav (que añade `?lang=xx` a la URL, conservando el anclaje) y se persiste en `localStorage`.
 
-La cabecera oscura presenta el mismo titular con una entrada automática por palabras y un subrayado verde sobre «criterio». `hero.js` es independiente del módulo de datos: arranca cuando la cabecera está a la vista, incluso si fallan las traducciones o los feeds. Los clics normales no cancelan la entrada; Escape la termina. Con movimiento reducido se usa solo un fundido por palabras, sin desplazamientos. El HTML completo sirve de respaldo si JavaScript falla y se restaura al finalizar (con un límite de 4 segundos).
+La cabecera presenta el titular con una entrada automática por palabras y «criterio» sobre amarillo. `hero.js` es independiente del módulo de datos: arranca cuando la cabecera está a la vista, incluso si fallan las traducciones o los feeds. Los clics normales no cancelan la entrada; Escape la termina. Con movimiento reducido se usa solo un fundido por palabras, sin desplazamientos. El HTML completo sirve de respaldo si JavaScript falla y se restaura al finalizar (con un límite de 4 segundos).
 
 ## Deploy: GitHub Pages + jorgegalindo.eu
 
@@ -164,7 +164,7 @@ A partir de ese momento `https://jorgegalindo.eu` sirve el sitio.
 
 ## Tarjeta del enlace
 
-Al compartir `jorgegalindo.eu`, la vista previa (`og:image`, y `twitter:card` grande para X) es `assets/og/card.png`: la cabecera oscura con el titular, sin foto. Se genera desde `assets/og/card.html`; si cambia el titular:
+Al compartir `jorgegalindo.eu`, la vista previa (`og:image`, y `twitter:card` grande para X) es `assets/og/card.png`: la cabecera con el titular, sin foto. Se genera desde `assets/og/card.html`; si cambia el titular:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \

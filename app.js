@@ -23,12 +23,19 @@ const updateNavigation = () => {
     if (section.getBoundingClientRect().top <= cutoff) active = section.id;
   }
   for (const link of sectionLinks) {
-    if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (link.hash !== '#' + active) link.removeAttribute('aria-current');
+    else link.setAttribute('aria-current', 'location');
   }
+  if (active !== shown) { shown = active; showLink(sectionLinks.find(link => link.hash === '#' + active)); }
+};
+// En el móvil los enlaces van en una fila que se desplaza: el de la sección activa siempre queda a la vista.
+let shown = '';
+const showLink = link => {
+  const row = document.querySelector('.nav__list');
+  if (row && row.scrollWidth > row.clientWidth) row.scrollTo({left: link ? link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2 : 0, behavior: 'smooth'});
 };
 const measureNavigation = () => {
-  if (nav) document.documentElement.style.setProperty('--anchor-offset', `${Math.ceil(nav.getBoundingClientRect().height) + 20}px`);
+  if (nav) document.documentElement.style.setProperty('--anchor-offset', `${Math.ceil(nav.getBoundingClientRect().height + Math.min(0, parseFloat(getComputedStyle(nav).top) || 0)) + 20}px`);
   updateNavigation();
 };
 if (nav && 'ResizeObserver' in window) new ResizeObserver(measureNavigation).observe(nav);
