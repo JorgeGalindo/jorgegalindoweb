@@ -24,7 +24,7 @@ Página personal de Jorge Galindo. HTML / CSS / JS plano + cron mensual que sinc
 │   ├── events.json           ← manual (eventos + medios destacados)
 │   └── i18n.json             ← traducciones es / en / ca
 ├── assets/
-│   ├── jorge.jpg                       ← avatar del hero (la foto de perfil de X; en la página sale en blanco y negro)
+│   ├── jorge.jpg                       ← foto de la portada (la original entera, sin retocar y en color; llena la columna de la izquierda)
 │   ├── og/card.html, og/card.png       ← tarjeta del enlace (og:image), sin foto
 │   ├── jorge-portrait.png              ← retrato editorial b/n en "quién"
 │   ├── libro.png                       ← portada Tres millones de viviendas
