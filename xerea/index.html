@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Xerea, una tipografía de València</title>
-<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en tres gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas y otras letras que hay al lado de las placas. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
+<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en tres gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas, otras letras que hay al lado de las placas y otras fuentes inspiradas en ellas. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
 <meta name="description" content="Una tipografía libre, sacada de las placas azules de las calles de València.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://jorgegalindo.eu/xerea/">
@@ -61,9 +61,7 @@ nav a:hover{text-decoration:underline}
 .b{left:-26%;top:-2%;width:76%;transform:rotate(-14deg)}
 .a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
 .garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
-.que{font-size:clamp(17px,5.3vw,max(21px,min(2.1vw,27px)));line-height:1.3;text-align:center;max-width:30em;text-wrap:balance;margin-top:14px;position:relative}
-.que span{display:block}
-.probar{display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;margin:14px 0 auto;width:min(100%,500px);position:relative}
+.probar{display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;margin-top:26px;width:min(100%,500px);position:relative}
 .probar input{flex:1 1 100%;height:50px;border:0;border-bottom:1.5px solid var(--tinta);background:#ffffff80;padding:3px 14px 0}
 .probar input::placeholder{color:var(--tinta);opacity:.72;font-style:italic}
 .gruesos{display:flex}
@@ -72,6 +70,8 @@ nav a:hover{text-decoration:underline}
 .bajar{display:inline-block;background:var(--placa);color:var(--blanco);font:700 25px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:16px 28px 9px;height:50px;border-radius:2px;text-decoration:none;position:relative}
 .bajar:hover{background:#16206a;color:var(--blanco)}
 .probar .bajar{padding-inline:20px;flex:1 0 auto;max-width:100%;text-align:center}
+.que{font-size:17px;line-height:1.35;text-align:center;max-width:30em;text-wrap:balance;margin:20px 0 auto;position:relative}
+.que em{display:block;margin-top:3px}
 @media(max-width:380px){.gruesos button{padding-inline:7px}.probar .bajar{padding-inline:14px}}
 @media(min-width:900px){
 .lamina{width:min(1080px,96vw,max(560px,(100svh - 246px)*1.8));aspect-ratio:1/.555}/* 246 px: lo que ocupa lo demás de la portada */
@@ -79,13 +79,13 @@ nav a:hover{text-decoration:underline}
 .b{left:-4%;top:-9%;width:45%;transform:rotate(-24deg)}
 .a{right:-3%;top:-14%;width:42%;transform:rotate(26deg)}
 .garza{left:18%;width:64%}
-.que{margin-top:30px;max-width:none}
-.probar{width:auto;margin-top:20px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos button{padding-inline:14px}.probar .bajar{padding-inline:28px;flex:none}}
+.que{font-size:20px;margin-top:22px;max-width:none}
+.probar{width:auto;margin-top:36px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos button{padding-inline:14px}.probar .bajar{padding-inline:28px;flex:none}}
 
 /* persiguiendo letras: el título, a todo lo ancho */
 .persigue h2{font-size:22vw;line-height:.9}
 .titulo{container-type:inline-size}.titulo h2{font-size:24.6cqw}
-.franja .texto{max-width:36em}
+.franja .texto{max-width:36em}.franja .ancho{max-width:none}.ancho p{max-width:36em}
 @media(min-width:900px){.seguido{white-space:nowrap}}
 @media(min-width:900px){body{font-size:20px}}
 @media(min-width:760px){
@@ -122,7 +122,7 @@ nav a:hover{text-decoration:underline}
 .todas figcaption{margin-top:28px}
 
 /* de la placa a la letra */
-.notas{display:grid;gap:26px var(--g)}.notas p{margin:0}
+.notas{display:grid;gap:26px var(--g)}.notas p{margin:0}.notas.fuentes h3{margin-bottom:14px}
 .notas h3,.lic h3{font-weight:700;font-size:28px;line-height:1.02;margin-bottom:8px}
 @media(min-width:900px){.notas{grid-template-columns:repeat(3,minmax(0,1fr))}.notas h3,.lic h3{font-size:32px}.notas p{max-width:24em}}
 
@@ -197,13 +197,13 @@ footer .bajar{margin:26px 0 58px}
 <img class="garza" src="img/garza-900.webp" srcset="img/garza-480.webp 480w,img/garza-900.webp 900w" sizes="(min-width:900px) 264px,205px" width="900" height="995" alt="">
 </div>
 </div>
-<p class="que">Una tipografía libre, sacada de las placas azules de las calles de València. <span>Hecha por Jorge Galindo + Claude.</span></p>
 <div class="probar">
 <label class="oculto" for="texto">Texto de la placa</label>
 <input id="texto" type="text" maxlength="60" placeholder="Escribe aquí" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
 <div class="gruesos" role="group" aria-label="Grueso"><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Normal</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Media</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Gruesa</button></div>
 <a class="bajar" href="Xerea.zip" download aria-label="Descargar Xerea">Descargar</a>
 </div>
+<p class="que">Una tipografía libre, sacada de las placas azules de las calles de València. <em>Hecha por Jorge Galindo + Claude.</em></p>
 </header>
 
 <main>
@@ -232,7 +232,8 @@ footer .bajar{margin:26px 0 58px}
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Cinco letras</h2>
-<p>Con las fotos juntas se ve que no todas las placas llevan la misma letra. Encontramos cinco, que se distinguen sobre todo por la A y la R. Xerea sale de la primera, la que más se repite.</p></div>
+<p>Con las fotos juntas se ve que no todas las placas llevan la misma letra. Encontramos cinco, que se distinguen sobre todo por la A y la R. Xerea sale de la primera, la que más se repite (y mi favorita).</p>
+<p>Hay más tipos: la placa azul de la <a href="https://commons.wikimedia.org/wiki/File:Fotos_relacionadas_con_Salvador_Pau_11.jpg">calle de la Bolsería</a>, por ejemplo, lleva remates. No sabemos a qué se debe la variación, y hasta en una misma calle puede haber dos letras distintas, como en Hernán Cortés o en Santa Eulalia. El diseñador Juan Nava cree que <a href="https://valenciaplaza.com/la-valencia-sin-letra-que-tipografia-deberia-definir-la-comunicacion-de-la-ciutat">quizá dependía del proveedor</a>. Tomás Gorria cuenta en <a href="https://dissenycv.es/una-historia-escrita-al-reves/">DissenyCV</a> que las de la A redonda vienen de un concurso de 1943, que impulsó el arquitecto mayor de la ciudad, Javier Goerlich.</p></div>
 <ol class="cinco" id="cinco"></ol>
 </div>
 </section>
@@ -300,7 +301,7 @@ footer .bajar{margin:26px 0 58px}
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Al lado de las placas</h2>
-<p>En las mismas fotos salen otras letras. Los números de los portales llevan remates, y las placas de las calles no.</p></div>
+<p>En las mismas fotos salen otras letras. Los números de los portales llevan remates, y las placas azules que fotografiamos no.</p></div>
 <div class="lado">
 <figure><img src="img/fotos/relojviejo-g.webp" width="1100" height="1467" alt="Esquina de la calle Reloj Viejo, con un despertador al lado de la placa azul, la placa blanca de la manzana 369 arriba y un disco azul con una flecha blanca abajo." loading="lazy"><figcaption>Calle Reloj Viejo. Alguien ha colgado un despertador junto a la placa. Arriba queda la de la manzana 369 y abajo hay una flecha.</figcaption></figure>
 <figure><img src="img/fotos/lado-agua.webp" width="640" height="800" alt="Placa azul pequeña que dice Agua filtrada de alta presión." loading="lazy"><figcaption>Agua filtrada de alta presión, en la plaza del Temple.</figcaption></figure>
@@ -332,12 +333,24 @@ footer .bajar{margin:26px 0 58px}
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Todos los signos</h2>
-<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 150 dibujos. La flecha es la de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
+<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 156 dibujos. La flecha está sacada de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
 <p class="signos" id="signos"></p>
 <div class="otras">
 <figure><b aria-hidden="true"><span>S</span><i style="font-feature-settings:'ss01'">S</i></b><figcaption>S redonda, con ss01</figcaption></figure>
 <figure><b aria-hidden="true"><span>W</span><i style="font-feature-settings:'ss02'">W</i></b><figcaption>W cruzada, con ss02</figcaption></figure>
 <figure><b aria-hidden="true"><span>Ñ</span><i style="font-feature-settings:'ss03'">Ñ</i></b><figcaption>Ñ con onda, con ss03</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="franja cielo">
+<div class="malla">
+<div class="texto ancho"><h2>No soy el primero que ha tenido esta idea</h2>
+<p>Hay otras fuentes inspiradas en las placas, por si quieres otras opciones.</p></div>
+<div class="notas fuentes">
+<div><h3><a href="https://dissenycv.es/una-historia-escrita-al-reves/">Carrers</a></h3><p>La dibujó Ramón Pérez-Colomer en 2004, en homenaje a las placas, y la revisó en 2014 con Juan Nava. Sale de la misma letra que Xerea, la de la A redonda. No hemos encontrado dónde descargarla.</p></div>
+<div><h3><a href="https://www.motyfo.com/calenza-font-family/">Calenza</a></h3><p>Es de Olivier Gourvat, que la publicó en 2026 en su fundición francesa, Mostardesign. Tiene minúsculas, cursivas y tres anchos. Es de pago, con una versión de prueba gratuita.</p></div>
+<div><h3><a href="https://albertmolina.es/fontmonth/turia">Turia</a></h3><p>Es de Alberto Molina, de 2025, y lleva el nombre del río. No sale de las placas, pero también es de mayúsculas estrechas, y se puede hacer más alta o más baja. Es de pago, con una versión de prueba.</p></div>
 </div>
 </div>
 </section>
@@ -353,7 +366,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="creditos">
 <p>Fotos de <a href="https://jorgegalindo.eu">Jorge Galindo</a>, tipografía hecha por Jorge con Claude. La web es de Claude apoyada en todo lo que contamos más abajo.</p>
 <p>Las ramas de naranjo amargo son grabados de Pancrace Bessa para el tratado de árboles de Duhamel du Monceau (París, principios del siglo XIX), digitalizados por la <a href="https://digitalcollections.nypl.org/items/510d47dc-939d-a3d9-e040-e00a18064a99">New York Public Library</a>. La garza imperial, que cría en la Albufera, la dibujó Edward Lear para <i>The Birds of Europe</i>, de John Gould (Londres, <span style="white-space:nowrap">1832-1837</span>), digitalizado por las <a href="https://archive.org/details/birdsEuropeIVGoul/page/n137/mode/1up">bibliotecas del Smithsonian</a>. Son de dominio público y aquí llevan otros colores.</p>
-<p>El texto está en Old Standard, de Alexey Kryukov. Lo que se cuenta de la historia de las placas es del <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">catálogo del Ayuntamiento</a>.</p>
+<p>El texto está en Old Standard, de Alexey Kryukov. Lo que se cuenta de la historia de las placas es del <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">catálogo del Ayuntamiento</a> y de los artículos enlazados.</p>
 <p>València, diciembre de 2026.</p>
 </div>
 </div>
@@ -373,7 +386,7 @@ $('cinco').innerHTML=Object.entries(TIPOS).map(([t,[k,n,c,x]])=>`<li><img class=
 $('tres').innerHTML=[['perdiz','Perdiz'],['cadirers','Cadirers'],['venerables','Venerables']].map(([k,n])=>`<figure><div class="encima"><img src="img/placas/${k}.webp" width="1100" height="846" alt="Placa de la calle ${n} vista de frente, con una E en naranja" loading="lazy"><img src="img/placas/${k}-e.svg" alt="" loading="lazy"></div></figure>`).join('');
 const marca=(s,n)=>[...s].map(c=>n.includes(c)?`<i>${c}</i>`:`<span>${c}</span>`).join('');
 const NO='FKÑWY0123456789';$('abc').innerHTML=[['uno','ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'],['uno','0123456789'],['dos','ABCDEFGHIJKLMNÑOPQ'],['dos','RSTUVWXYZ0123456789']].map(([k,t])=>`<div class="${k}">${marca(t,NO)}</div>`).join('');
-$('signos').textContent='ABCDEFGHIJKLMNÑOPQRSTUVWXYZÇ 0123456789 ÁÀÉÈÍÏÓÒÚÜ L·L . , : ; … ¡! ¿? « » “ ” ( ) & @ € % º ª + − × ÷ = – / * # ← ↑ → ↓';
+$('signos').textContent='ABCDEFGHIJKLMNÑOPQRSTUVWXYZÇ 0123456789 ÁÀÂÄÃÅ ÉÈÊËĚ Í\u2009Ì\u2009Î\u2009Ï\u2009İ ÓÒÔÖÕ ÚÙÛÜŮ ÝŸ ĆČ Ń ŚŠŞ ŹŽŻ L·L . , : ; … · • ¡\u00a0! ¿\u00a0? \' " ‘\u00a0’ ‚ “\u00a0” „ «\u00a0» ‹\u00a0› (\u00a0) [\u00a0] {\u00a0} / \\ | - – — _ & @ # * % ° ª º © ® ™ $ € £ ¥ ¢ + − ± × ÷ = < > ^ ~ ¬ ` ´ ¨ ←\u00a0↑\u00a0→\u00a0↓';
 
 /* el texto de la placa: el reparto en renglones que deja la letra más grande */
 const placa=$('placa'),puesto=$('puesto'),texto=$('texto'),pesos=[...document.querySelectorAll('.gruesos button')];let peso=700;
