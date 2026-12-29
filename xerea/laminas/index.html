@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Las láminas de Xerea</title>
+<meta name="description" content="Cómo está dibujada Xerea, una tipografía de València: medidas, curvas, gruesos, blancos y acentos, en trece láminas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://jorgegalindo.eu/xerea/laminas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://jorgegalindo.eu/xerea/laminas/">
+<meta property="og:title" content="Las láminas de Xerea">
+<meta property="og:description" content="Cómo está dibujada Xerea, una tipografía de València, en trece láminas.">
+<meta property="og:image" content="https://jorgegalindo.eu/xerea/img/compartir-laminas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La palabra Xerea en contorno blanco sobre azul, con los puntos del dibujo y la curvatura en naranja.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2c86">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<link rel="preload" href="../letras/xerea.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Xerea;src:url(../letras/xerea.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-negra.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-cursiva.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--tinta:#1c2670;--placa:#1f2c86;--cielo:#d5e5f2;--pared:#f7d9bd;--naranja:#e2812f;--clara:#f0994a;--teja:#a34610;--blanco:#fbfdff;--g:clamp(16px,2vw,28px);--m:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--tinta);font:19px/1.5 "Old Standard","Old Standard TT",Didot,"Bodoni 72",serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+h1,h2,h3,.x{font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-weight:700}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* los cuatro fondos. fondo, letra, línea fina, medida y texto de la medida */
+.azul{--f:var(--placa);--l:var(--blanco);--r:#8f9bdc;--n:var(--clara);--t:#ffc48f;--s:#5563b8;background:var(--f);color:var(--blanco)}
+.blanca{--f:#fff;--l:var(--placa);--r:#99a0cc;--n:var(--naranja);--t:var(--teja);--s:#d3d8ee}
+.cielo{--f:var(--cielo);--l:var(--placa);--r:#7f93c4;--n:var(--naranja);--t:var(--teja);--s:#b3c8e2;background:var(--f)}
+.pared{--f:var(--pared);--l:var(--placa);--r:#a58a9a;--n:#c65f17;--t:#8f3a08;--s:#e9bf9a;background:var(--f)}
+
+/* la entrada */
+.entrada{padding-bottom:clamp(48px,7vw,104px)}
+nav{max-width:1296px;margin-inline:auto;padding-inline:var(--m);display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:18px}
+nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+@media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
+.malla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,4vw,48px);max-width:1296px;margin-inline:auto;padding-inline:var(--m)}
+.malla>*{grid-column:1/-1}
+.titulo{container-type:inline-size;margin-top:clamp(20px,4vw,56px)}
+h1{font-size:41.3cqw;line-height:.9;white-space:nowrap}h1 span{display:block}
+.entrada p+p{margin-top:.8em}
+.indice{list-style:none;padding:0;columns:2;column-gap:var(--g);font:500 22px/1.05 Xerea,Impact,sans-serif;text-transform:uppercase}
+.indice li{break-inside:avoid}
+.indice a{display:flex;gap:.5em;padding:9px 0 6px;text-decoration:none;border-top:1px solid var(--s)}
+.indice a:hover{color:var(--clara)}
+.indice b{font-weight:400;color:var(--clara);flex:0 0 2.1em}
+@media(min-width:900px),print{body{font-size:20px}.entrada .texto{grid-column:1/6}.indice{grid-column:7/-1;font-size:26px}}
+
+/* cada lámina: un marco de dos rayas, el número y el título arriba, las figuras y sus pies */
+.lamina{padding-block:clamp(20px,3vw,40px);scroll-margin-top:0}
+.hoja{max-width:1296px;margin-inline:auto;padding:clamp(18px,3vw,40px) clamp(14px,3vw,44px) clamp(22px,3vw,40px);position:relative;width:calc(100% - 2*clamp(8px,2vw,28px));border:1.5px solid var(--l);outline:1px solid var(--l);outline-offset:-7px}
+.hoja header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;margin-bottom:clamp(16px,2.4vw,30px)}
+.hoja h2{font-size:clamp(40px,6vw,80px);line-height:.94;text-wrap:balance}
+.hoja header p{font:400 clamp(20px,2vw,26px)/1 Xerea,Impact,sans-serif;text-transform:uppercase;color:var(--t)}
+@media(max-width:699px){.hoja header{flex-direction:column-reverse;align-items:flex-start}}
+.figuras{display:grid;gap:clamp(24px,3vw,40px) var(--g)}
+.fig{min-height:120px}
+.fig svg{display:block;width:100%;overflow:visible}
+figure{display:flex;flex-direction:column}
+figcaption{font-size:17px;line-height:1.4;font-style:italic;margin-top:10px;text-wrap:pretty}
+figcaption b{font-style:normal;font-weight:400;font-variant-caps:small-caps}
+.pie{display:grid;gap:.7em var(--g);margin-top:clamp(20px,2.6vw,36px)}
+.pie p{max-width:36em;text-wrap:pretty}
+@media(min-width:560px) and (max-width:899px){.dos,.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}.tresfig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px),print{.pie{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.tresfig{grid-template-columns:repeat(3,minmax(0,1fr))}.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}.ancha{grid-column:1/-1}.siete{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.ocho{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+
+/* la lámina de las cuatro figuras: cada una con su pie al lado */
+@media(min-width:1100px),print{.cuatro{column-gap:calc(2*var(--g))}.cuatro figure{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--g)}.cuatro figcaption{margin-top:28px}}
+
+/* lo que se dibuja */
+.fig text{font-family:"Old Standard","Old Standard TT",Didot,serif;font-size:16px;fill:var(--l)}
+.fig .cu{font-style:italic}.fig .me{fill:var(--t)}.fig .ch{font-size:14px}.fig .gr{font-size:20px}
+.L{fill:var(--l)}.C{fill:none;stroke:var(--l);stroke-width:1.5}.S{fill:var(--s)}.N{fill:var(--n)}.CN{fill:none;stroke:var(--n);stroke-width:1.5}.R{fill:none;stroke:var(--r);stroke-width:1}.P{fill:none;stroke:var(--r);stroke-width:1;stroke-dasharray:2 4}.M{fill:none;stroke:var(--n);stroke-width:1.25}.D{fill:var(--l);fill-opacity:.1}
+.NB{fill:var(--n);fill-opacity:.5}.NC{fill:var(--n);fill-opacity:.8}.SL{fill:none;stroke:var(--s);stroke-width:1}.BX{fill:none;stroke:var(--n);stroke-width:1.25}.SO{fill:var(--s);fill-opacity:.55}.ff{fill:var(--f)}.no{fill:var(--f);stroke:var(--l);stroke-width:1.5}.ti{fill:var(--l)}.an{fill:var(--n);stroke:var(--f);stroke-width:1.5}
+
+table{border-collapse:collapse;width:100%;font-size:18px;line-height:1.25}
+th,td{padding:7px 0 6px;text-align:right;border-top:1px solid var(--s);font-weight:400}
+th+th,td{padding-left:8px}
+th:first-child{text-align:left}
+thead th{border:0;font:500 21px/1 Xerea,Impact,sans-serif;text-transform:uppercase}
+td[aria-current]{color:var(--t);font-weight:700}
+
+pre{font:18px/1.5 "Old Standard","Old Standard TT",Didot,serif;white-space:pre;overflow-x:auto;tab-size:4}
+.puntos{list-style:none;padding:0;columns:2;column-gap:var(--g);counter-reset:n}
+.puntos li{counter-increment:n;display:grid;grid-template-columns:1.6em 1fr;border-top:1px solid var(--s);padding:7px 0 5px;line-height:1.25;break-inside:avoid;font-size:18px}
+.puntos li::before{content:counter(n);color:var(--t)}.puntos b{grid-column:2;font-weight:400;color:var(--t)}
+
+/* la matriz de parejas */
+.matriz{cursor:crosshair}
+.matriz rect.z{fill:transparent}
+
+/* todos los dibujos */
+.mesa{display:grid;gap:var(--g)}
+.todos{display:grid;grid-template-rows:repeat(6,46px);grid-auto-flow:column;grid-auto-columns:42px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.todos button{display:grid;place-items:center;border:1px solid transparent}
+.todos button svg{width:100%;height:100%;display:block;pointer-events:none}
+.todos button:hover{background:var(--s)}
+.todos button[aria-pressed=true]{background:var(--n)}.todos button[aria-pressed=true] path{fill:var(--f)}
+.todos path{fill:var(--l)}
+@media(min-width:900px),print{.mesa{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.todos{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));grid-auto-rows:44px;overflow:visible}.grande{position:sticky;top:20px}}
+.datos{margin-top:12px;font-size:17px;line-height:1.4;min-height:4.2em}
+
+/* la regla del grueso, como la escala de un plano */
+.regla{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1.5px solid var(--tinta)}
+.regla>div{max-width:1296px;margin-inline:auto;padding:0 var(--m);display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);height:58px}
+.regla label{font-style:italic}
+.regla input{flex:1;-webkit-appearance:none;appearance:none;background:none;height:44px;margin:0;cursor:pointer}
+.regla input::-webkit-slider-runnable-track{height:7px;border:1.5px solid var(--tinta);background:linear-gradient(90deg,var(--tinta) 0 33.33%,#fff 33.33% 66.66%,var(--tinta) 66.66%)}
+.regla input::-moz-range-track{height:4px;border:1.5px solid var(--tinta);background:linear-gradient(90deg,var(--tinta) 0 33.33%,#fff 33.33% 66.66%,var(--tinta) 66.66%)}
+.regla input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:30px;margin-top:-13px;background:var(--naranja);border:0;border-radius:1px}
+.regla input::-moz-range-thumb{width:16px;height:30px;background:var(--naranja);border:0;border-radius:1px}
+.regla output{min-width:2.1em;text-align:right;font-size:22px}
+.pesos{display:flex}
+.pesos button{font:500 19px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:6px 9px 2px;height:44px;border-bottom:3px solid transparent}
+.pesos button[aria-pressed=true]{border-color:var(--naranja)}
+@media(max-width:699px){.regla label{display:none}.pesos button{padding-inline:6px;font-size:18px}}
+
+footer{padding-block:clamp(52px,7vw,96px)}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--s)}
+.ficha div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:var(--g);border-top:1px solid var(--s);padding:10px 0 9px}
+.ficha dt{font-style:italic}.ficha dd{margin:0}
+.bajar{display:inline-block;background:var(--placa);color:var(--blanco);font:700 25px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:16px 28px 9px;height:50px;border-radius:2px;text-decoration:none}
+.bajar:hover{background:#16206a;color:var(--blanco)}
+.botones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
+@media(min-width:900px),print{.ficha{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(2*var(--g))}}
+
+/* en papel: una lámina por hoja, con la forma de las placas de la calle */
+.papel body{width:1472px;font-size:21px}
+.solo-papel{display:none}.papel .solo-papel{display:inline}
+.papel .regla,.papel nav,.papel .botones{display:none}
+.papel .lamina,.papel .entrada,.papel footer{width:1472px;height:1136px;break-after:page;break-inside:avoid;padding:36px 0;display:flex;flex-direction:column;overflow:hidden}
+.papel .hoja{flex:1 1 0;min-height:0;width:1400px;max-width:none;padding:44px 54px;display:flex;flex-direction:column}
+.papel .hoja .figuras{flex:1;align-content:center}
+.papel .entrada .malla,.papel footer .malla{max-width:1472px;padding-inline:80px;margin-block:auto}
+.papel .hoja .figuras+.figuras{flex:0 1 auto}
+.papel .grande,.papel .pantalla{display:none}
+.papel .mesa{display:block;margin-block:auto}
+.papel .todos{grid-template-columns:repeat(27,1fr);grid-auto-rows:56px}
+@page{size:1472px 1136px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>if(/[?&]papel/.test(location.search))document.documentElement.className='papel'</script>
+</head>
+<body>
+
+<header class="entrada azul" id="arriba">
+<nav aria-label="Secciones"><a href="../">Xerea</a><a href="../#historia">La historia</a><a href="../#fotos">Las fotos</a><a href="../#licencia">Descargar</a></nav>
+<div class="malla">
+<div class="titulo"><h1><span class="fig" data-f="nombre" data-t="LÁMINAS">Láminas</span></h1></div>
+<div class="texto">
+<p>Xerea está dibujada con un programa. Cada letra es una función que recibe un grueso y devuelve un contorno, y las láminas están hechas con esos mismos contornos.</p>
+<p>Las medidas van en unidades de la fuente: la mayúscula mide 700. El programa y los dibujos están en <a href="https://github.com/JorgeGalindo/xerea">GitHub</a>, con licencia libre<span class="pantalla">, y las láminas se pueden <a href="Xerea-laminas.pdf">descargar en PDF</a></span>.<span class="solo-papel"> La fuente se descarga en <a href="https://jorgegalindo.eu/xerea/">jorgegalindo.eu/xerea</a>.</span></p>
+</div>
+<ol class="indice" id="indice"></ol>
+</div>
+</header>
+
+<main id="laminas">
+
+<section class="lamina pared" id="i"><div class="hoja"><header><h2>La pauta</h2><p>Lámina I</p></header>
+<div class="figuras"><figure><div class="fig" data-f="pauta" role="img" aria-label="La palabra açò, y en pantallas anchas «açò és», sobre las líneas de la fuente: 950, 700, 445, 255, 0 y menos 250."></div></figure></div>
+<div class="pie"><p>Las letras redondas pasan 9 unidades de la línea, por arriba y por abajo, para verse igual de altas que las rectas.</p><p>El renglón va de 950 a –250. Ningún dibujo sube de 908 ni baja de –182, así que dos renglones seguidos no se tocan aunque no se añada interlineado.</p></div></div></section>
+
+<section class="lamina azul" id="ii"><div class="hoja"><header><h2>Las dos líneas</h2><p>Lámina II</p></header>
+<div class="figuras"><figure><div class="fig" data-f="lineas" role="img" aria-label="Las letras y los números que tienen un trazo en medio, con ese trazo en naranja. Unos lo llevan a 445 unidades y otros a 255."></div></figure></div>
+<div class="pie"><p>Los trazos de en medio de las letras y los números van en una de dos líneas. La de arriba está a 445 unidades, el 64&nbsp;% de la altura, y la de abajo a 255, el 36&nbsp;%.</p><p>Las dos quedan a 95 unidades del centro. Por eso el 9 es el 6 girado media vuelta.</p></div></div></section>
+
+<section class="lamina cielo" id="iii"><div class="hoja"><header><h2>La H y la O</h2><p>Lámina III</p></header>
+<div class="figuras tresfig"><figure><div class="fig" data-f="hache" role="img" aria-label="La H con sus medidas."></div></figure><figure><div class="fig" data-f="redonda" role="img" aria-label="La O con sus medidas."></div></figure><figure><div id="tabla"></div></figure></div>
+<div class="pie"><p>Las letras rectas siguen las medidas de la H y las redondas, las de la O.</p><p>Los trazos tumbados son más finos que las astas, porque con el mismo grosor se verían más gordos.</p></div></div></section>
+
+<section class="lamina blanca" id="iv"><div class="hoja"><header><h2>El programa</h2><p>Lámina IV</p></header>
+<div class="figuras tresfig"><figure><pre>def H_(p):
+    W, V = p.X, p.V
+    a = LINEA_BAJA - p.B / 2
+    b = LINEA_BAJA + p.B / 2
+    return Trazo().poligono(
+        0, 0, 0, H, V, H, V, b,
+        W - V, b, W - V, H, W, H,
+        W, 0, W - V, 0, W - V, a,
+        V, a, V, 0), W</pre></figure><figure><div class="fig" data-f="programa" role="img" aria-label="La H con sus doce puntos numerados."></div></figure><figure><ol class="puntos" id="puntos"></ol></figure></div>
+<div class="pie"><p>Este es el programa de la H, entero. Recibe las medidas del grueso que se le pide: el ancho de la letra (X), el asta (V) y el trazo de en medio (B). La altura (H) es siempre 700.</p><p>Los doce puntos están escritos con esas medidas. Cuando cambia el grueso cambian los números, y el programa es el mismo.</p></div></div></section>
+
+<section class="lamina azul" id="v"><div class="hoja"><header><h2>Las curvas</h2><p>Lámina V</p></header>
+<div class="figuras tresfig"><figure><div class="fig" data-f="curva" data-g="O" role="img" aria-label="La O con sus puntos, sus tiradores y su curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="S" role="img" aria-label="La S con sus puntos, sus tiradores y su curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="R" role="img" aria-label="La R con sus puntos, sus tiradores y su curvatura."></div></figure></div>
+<div class="pie"><p>Las rayas naranjas miden la curvatura: son más largas donde la línea dobla más. Los cuadrados son los puntos del dibujo y los círculos, los tiradores que dan forma a la curva.</p><p>En la O, el tirador vertical mide el 62&nbsp;% del alto de la curva y el horizontal, el 66&nbsp;% del ancho. En un círculo los dos medirían el 55&nbsp;%. De ahí sale la forma cuadrada, que es la de las placas.</p></div></div></section>
+
+<section class="lamina pared" id="vi"><div class="hoja"><header><h2>Dos dibujos, tres gruesos</h2><p>Lámina VI</p></header>
+<div class="figuras siete"><figure><div class="fig" data-f="mezcla" role="img" aria-label="Los contornos de la R Normal y de la R Gruesa, uno encima de otro, con cada punto unido a su pareja."></div></figure><figure><div class="fig" data-f="pasos" role="img" aria-label="La R en siete gruesos, de 400 a 700."></div></figure></div>
+<div class="pie"><p>Solo están dibujadas la Normal y la Gruesa. Cada punto de una tiene su pareja en la otra, y los demás gruesos salen de mover todos los puntos a la vez por la línea que los une.</p><p>El asta mide 76 en la Normal, 92 en la Media y 112 en la Gruesa. De cada una a la siguiente engorda algo más de un 21&nbsp;%, y así los dos saltos se ven iguales.</p></div></div></section>
+
+<section class="lamina blanca" id="vii"><div class="hoja"><header><h2>Correcciones ópticas</h2><p>Lámina VII</p></header>
+<div class="figuras cuatro"><figure><div class="fig" data-f="union" role="img" aria-label="La N sin corregir y corregida, con el círculo más grande que cabe en la unión."></div><figcaption>En la unión de la N se juntan dos trazos. Los tres de la letra son más finos que el asta de la H para que no salga una mancha.</figcaption></figure>
+<figure><div class="fig" data-f="sobra" role="img" aria-label="La I y la O, con una lupa sobre la línea de arriba de la O."></div><figcaption>La O pasa la línea. Con la misma altura que la I parecería más pequeña.</figcaption></figure>
+<figure><div class="fig" data-f="cruce" role="img" aria-label="La X, con el cruce por encima del centro."></div><figcaption>La X se cruza por encima del centro y es más estrecha por arriba. También son más estrechas por arriba la B, la K, la S y la Z.</figcaption></figure>
+<figure><div class="fig" data-f="tumbado" role="img" aria-label="La E con todos los trazos iguales y la E corregida."></div><figcaption>A la izquierda, los brazos de la E son tan gruesos como el asta y se ven más gordos. A la derecha está la de la fuente.</figcaption></figure></div></div></section>
+
+<section class="lamina cielo" id="viii"><div class="hoja"><header><h2>El blanco</h2><p>Lámina VIII</p></header>
+<div class="figuras"><figure><div class="fig" data-f="blanco" role="img" aria-label="Una palabra con el blanco de los lados de cada letra en naranja."></div></figure><figure><div class="fig" data-f="lados" role="img" aria-label="Seis parejas de letras con el hueco que queda entre ellas."></div></figure></div>
+<div class="pie"><p>Cada letra lleva su blanco a los dos lados. El de la H vale 100 y los demás son una parte de él, según la forma: 88 en una curva, 34 en una diagonal, 20 en la T.</p><p>Con menos blanco, una letra abierta deja el mismo hueco a la vista que una recta. Los números de arriba están en unidades y los de las parejas, en tanto por ciento del hueco entre dos H.</p></div></div></section>
+
+<section class="lamina azul" id="ix"><div class="hoja"><header><h2>Las parejas</h2><p>Lámina IX</p></header>
+<div class="figuras ocho"><figure><div class="fig matriz" data-f="matriz" role="img" aria-label="Tabla de las parejas de letras que llevan un ajuste."></div></figure><figure><div class="fig" data-f="pareja" role="img" aria-label="Una pareja de letras, sin ajustar y ajustada."></div></figure></div>
+<div class="pie"><p>Hay parejas que necesitan un ajuste, porque se suman los huecos de las dos letras. La tabla tiene <span id="cuantas"></span>, que valen también para las letras con acento.</p><p>En naranja van las que se acercan y en blanco, las que se separan. El cuadrado es más grande cuanto mayor es el ajuste.</p></div></div></section>
+
+<section class="lamina pared" id="x"><div class="hoja"><header><h2>Los acentos</h2><p>Lámina X</p></header>
+<div class="figuras"><figure><div class="fig" data-f="anclas" role="img" aria-label="Cinco letras con su acento separado y los puntos por los que se enganchan."></div></figure><figure><div class="fig" data-f="marcas" role="img" aria-label="Todos los acentos de la fuente, cada uno sobre una letra."></div></figure></div>
+<div class="pie"><p>Cada letra tiene sus puntos de enganche y cada acento, el suyo. Al juntarlos coinciden, también en letras que no tienen un código propio, como la G̃ del guaraní.</p><p>La Ñ lleva una barrita, como en la placa de la calle de la Leña. En la ela geminada, el punto se mete en el hueco de la primera ele y no separa la palabra.</p></div></div></section>
+
+<section class="lamina blanca" id="xi"><div class="hoja"><header><h2>Las cifras</h2><p>Lámina XI</p></header>
+<div class="figuras"><figure><div class="fig" data-f="cifras" role="img" aria-label="Las diez cifras, con su ancho en los textos y con el ancho igual de las tablas."></div></figure></div>
+<div class="figuras dos" style="margin-top:clamp(24px,3vw,40px)"><figure><div class="fig" data-f="chicas" role="img" aria-label="Un 4 encogido y un 4 dibujado para las fracciones, a la misma altura."></div></figure><figure><div class="fig" data-f="fracciones" role="img" aria-label="Varias fracciones y un número volado."></div></figure></div>
+<div class="pie"><p>Hay dos juegos de cifras. En un texto cada una tiene su ancho, y en una tabla todas miden lo mismo y quedan en columna.</p><p>Las de las fracciones están dibujadas aparte. Las grandes, encogidas, tendrían el trazo demasiado fino al lado de las letras.</p></div></div></section>
+
+<section class="lamina cielo" id="xii"><div class="hoja"><header><h2>Signos y flechas</h2><p>Lámina XII</p></header>
+<div class="figuras"><figure><div class="fig" data-f="puntos" role="img" aria-label="Los signos de puntuación, con el punto en naranja."></div></figure></div>
+<div class="figuras dos" style="margin-top:clamp(24px,3vw,40px)"><figure><div class="fig" data-f="flecha" role="img" aria-label="La flecha con sus medidas."></div></figure><figure><div class="fig" data-f="monedas" role="img" aria-label="Los signos de once monedas."></div></figure></div>
+<div class="pie"><p>El punto es un rectángulo, y es el mismo en la coma, los dos puntos, la exclamación y la interrogación.</p><p>La flecha está sacada de la foto de una señal azul. Su asta es tan gruesa como la de las letras, y la cola levanta dos tercios de lo que levanta la punta.</p></div></div></section>
+
+<section class="lamina azul" id="xiii"><div class="hoja"><header><h2>Al lado de otras</h2><p>Lámina XIII</p></header>
+<div class="figuras"><figure><div class="fig" data-f="frente" role="img" aria-label="Doce medidas de Xerea, en naranja, junto a las de otras doce fuentes condensadas."></div></figure></div>
+<div class="pie"><p>Comparamos Xerea con doce gruesos de ocho condensadas libres: Anton, Antonio, Barlow Condensed, Bebas Neue, Big Shoulders, Fjalla One, League Gothic y Oswald. Todas están medidas con la mayúscula a 700. Cada raya blanca es una de ellas, y los puntos naranjas son los tres gruesos de Xerea.</p><p>Xerea está dentro de lo que hacen las demás en casi todo. La S es más clara y la A más oscura, y las dos formas vienen de las placas.</p></div></div></section>
+
+<section class="lamina blanca" id="todos"><div class="hoja"><header><h2>Todos los dibujos</h2><p id="total"></p></header>
+<div class="mesa"><div class="grande"><div class="fig" data-f="mesa" role="img" aria-label="El dibujo elegido, con sus puntos."></div><p class="datos" id="datos" aria-live="polite"></p></div><div class="todos" id="rejilla" role="group" aria-label="Todos los dibujos de la fuente"></div></div></div></section>
+
+<div class="regla"><div><label for="grueso">Grueso</label><input id="grueso" type="range" min="400" max="700" step="1" value="700" aria-label="Grueso"><output id="valor" for="grueso">700</output><div class="pesos" role="group" aria-label="Los tres gruesos"><button type="button" data-w="400" aria-pressed="false">Normal</button><button type="button" data-w="500" aria-pressed="false">Media</button><button type="button" data-w="700" aria-pressed="true">Gruesa</button></div></div></div>
+</main>
+
+<footer class="cielo" id="ficha"><div class="malla"><div><h2>Ficha</h2>
+<dl class="ficha">
+<div><dt>Versión</dt><dd>2.000, del 29 de diciembre de 2026</dd></div>
+<div><dt>Diseño</dt><dd>Jorge Galindo con Claude</dd></div>
+<div><dt>Dibujos</dt><dd>427 y 8 espacios, para 585 caracteres</dd></div>
+<div><dt>Lenguas</dt><dd>667, contadas con <a href="https://github.com/googlefonts/shaperglot">Shaperglot</a></dd></div>
+<div><dt>Gruesos</dt><dd>Normal (400), Media (500), Gruesa (700) y una variable con todos los de en medio</dd></div>
+<div><dt>Medidas</dt><dd>1.000 unidades por eme. Mayúscula, 700. Renglón, de 950 a –250</dd></div>
+<div><dt>Archivos</dt><dd>TTF y WOFF2 en la descarga. OTF y UFO, en GitHub</dd></div>
+<div><dt>Funciones OpenType</dt><dd>Variantes (ss01, ss02, ss03), cifras de tabla (tnum), fracciones (frac), voladas y subíndices (sups, subs), ordinales (ordn), cero con raya (zero) y formas propias del catalán, el turco, el rumano y el guaraní (locl)</dd></div>
+<div><dt>Pruebas</dt><dd><a href="https://github.com/fonttools/fontbakery">Font Bakery</a>, con los requisitos de Google Fonts, y OpenType Sanitizer</dd></div>
+<div><dt>Licencia</dt><dd><a href="https://openfontlicense.org">SIL Open Font License 1.1</a>, sin nombre reservado</dd></div>
+</dl>
+<div class="botones"><a class="bajar" href="../Xerea.zip" download>Descargar Xerea</a><a class="bajar" href="Xerea-laminas.pdf">Las láminas en PDF</a><a class="bajar" href="https://github.com/JorgeGalindo/xerea">El programa</a></div>
+</div></div></footer>
+
+<script src="datos.js"></script>
+<script src="laminas.js"></script>
+</body>
+</html>

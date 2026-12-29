@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Xerea, una tipografía de València</title>
-<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en tres gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas, otras letras que hay al lado de las placas y otras fuentes inspiradas en ellas. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
+<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en tres gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas, otras letras que hay al lado de las placas y otras fuentes inspiradas en ellas. Enlaza una segunda página, laminas/, con trece láminas técnicas del dibujo. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
 <meta name="description" content="Una tipografía libre, sacada de las placas azules de las calles de València.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://jorgegalindo.eu/xerea/">
@@ -53,6 +53,7 @@ figcaption{font-style:italic;font-size:17px;line-height:1.4;margin-top:12px}
 nav{position:relative;z-index:3;width:100%;max-width:1184px;display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:18px}
 nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
 nav a:hover{text-decoration:underline}
+@media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
 .lamina{position:relative;width:min(100%,500px,51.5svh);aspect-ratio:1/1.1;margin:auto auto 0}
 .lamina img{position:absolute;height:auto;pointer-events:none}
 .letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
@@ -138,6 +139,10 @@ nav a:hover{text-decoration:underline}
 .pesos p{margin:0}
 @media(min-width:760px){.pesos div{font-size:15cqw;flex-wrap:nowrap}}
 
+/* las láminas: la palabra con sus puntos. El dibujo tiene un margen para la curvatura, y las letras siguen la rejilla */
+.plancha{margin-block:-8px}.plancha img{max-width:none;width:104.571%;margin-left:-2.286%}@media(min-width:760px){.plancha{margin-block:-20px}.plancha img{width:103.378%;margin-left:-1.689%}}
+.placas a:hover{color:var(--clara)}.placas .bajar{background:var(--blanco);color:var(--placa)}.placas .bajar:hover{background:var(--cielo);color:var(--placa)}
+
 /* al lado de las placas: una foto grande y cuatro recortes que comparten sus renglones */
 .lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--g)}
 .lado figure:first-child{grid-column:1/-1}
@@ -169,7 +174,7 @@ nav a:hover{text-decoration:underline}
 .visor p{line-height:1.2;margin:0}.visor small{display:block;font-style:italic;font-size:16px}
 
 /* signos y licencia */
-.signos{font:700 clamp(38px,10.4vw,88px)/1.16 Xerea,Impact,sans-serif;overflow-wrap:anywhere;letter-spacing:.05em}
+.signos{font:700 clamp(31px,8.6vw,62px)/1.3 Xerea,Impact,sans-serif;overflow-wrap:anywhere;letter-spacing:.05em}
 .otras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
 .otras b{font:700 clamp(66px,20.5vw,176px)/.92 Xerea,Impact,sans-serif;display:flex;gap:.12em}.otras b i{font-style:normal;color:var(--naranja)}
 
@@ -188,7 +193,7 @@ footer .bajar{margin:26px 0 58px}
 
 <header class="portada" id="arriba">
 <h1 class="oculto">Xerea</h1>
-<nav aria-label="Secciones"><a href="#historia">La historia</a><a href="#fotos">Las fotos</a><a href="#licencia">Descargar</a></nav>
+<nav aria-label="Secciones"><a href="#historia">La historia</a><a href="#laminas">Las láminas</a><a href="#fotos">Las fotos</a><a href="#licencia">Descargar</a></nav>
 <div class="lamina">
 <img class="b" src="img/rama-b-1100.webp" srcset="img/rama-b-620.webp 620w,img/rama-b-1100.webp 1100w" sizes="(min-width:900px) 480px,76vw" width="1100" height="1574" alt="">
 <img class="a" src="img/rama-a-1100.webp" srcset="img/rama-a-620.webp 620w,img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 460px,64vw" width="1100" height="1710" alt="">
@@ -298,6 +303,16 @@ footer .bajar{margin:26px 0 58px}
 </div>
 </section>
 
+<section class="franja placas" id="laminas">
+<div class="malla">
+<div class="texto"><h2>Las láminas</h2>
+<p>Xerea está dibujada con un programa, que recibe un grueso y devuelve los contornos. Las medidas están en trece láminas.</p>
+<p>El programa y los dibujos también son libres y están en <a href="https://github.com/JorgeGalindo/xerea">GitHub</a>.</p></div>
+<a class="plancha" href="laminas/" aria-hidden="true" tabindex="-1"><picture><source media="(min-width:760px)" srcset="img/laminas.svg" width="1224" height="557"><img src="img/laminas-movil.svg" width="366" height="171" alt="" loading="lazy"></picture></a>
+<div><a class="bajar" href="laminas/">Ver las láminas</a></div>
+</div>
+</section>
+
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Al lado de las placas</h2>
@@ -333,7 +348,7 @@ footer .bajar{margin:26px 0 58px}
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Todos los signos</h2>
-<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 156 dibujos. La flecha está sacada de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
+<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 427 dibujos, y con ellos se puede escribir en 667 lenguas. La flecha está sacada de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
 <p class="signos" id="signos"></p>
 <div class="otras">
 <figure><b aria-hidden="true"><span>S</span><i style="font-feature-settings:'ss01'">S</i></b><figcaption>S redonda, con ss01</figcaption></figure>
@@ -385,7 +400,7 @@ $('cinco').innerHTML=Object.entries(TIPOS).map(([t,[k,n,c,x]])=>`<li><img class=
 $('tres').innerHTML=[['perdiz','Perdiz'],['cadirers','Cadirers'],['venerables','Venerables']].map(([k,n])=>`<figure><div class="encima"><img src="img/placas/${k}.webp" width="1100" height="846" alt="Placa de la calle ${n} vista de frente, con una E en naranja" loading="lazy"><img src="img/placas/${k}-e.svg" alt="" loading="lazy"></div></figure>`).join('');
 const marca=(s,n)=>[...s].map(c=>n.includes(c)?`<i>${c}</i>`:`<span>${c}</span>`).join('');
 const NO='FKÑWY0123456789';$('abc').innerHTML=[['uno','ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'],['uno','0123456789'],['dos','ABCDEFGHIJKLMNÑOPQ'],['dos','RSTUVWXYZ0123456789']].map(([k,t])=>`<div class="${k}">${marca(t,NO)}</div>`).join('');
-$('signos').textContent='ABCDEFGHIJKLMNÑOPQRSTUVWXYZÇ 0123456789 ÁÀÂÄÃÅ ÉÈÊËĚ Í\u2009Ì\u2009Î\u2009Ï\u2009İ ÓÒÔÖÕ ÚÙÛÜŮ ÝŸ ĆČ Ń ŚŠŞ ŹŽŻ L·L . , : ; … · • ¡\u00a0! ¿\u00a0? \' " ‘\u00a0’ ‚ “\u00a0” „ «\u00a0» ‹\u00a0› (\u00a0) [\u00a0] {\u00a0} / \\ | - – — _ & @ # * % ° ª º © ® ™ $ € £ ¥ ¢ + − ± × ÷ = < > ^ ~ ¬ ` ´ ¨ ←\u00a0↑\u00a0→\u00a0↓';
+$('signos').textContent=/*SIGNOS*/"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789 ÀÁÂÃÄÅĀĂĄǍȦẠ ḂḄḆ ÇĆĈĊČ ĎḊḌḎ ÈÉÊËĒĔĖĘĚẸẼỆ Ḟ ĜĞĠĢǦ ĤȞḤ ÌÍÎÏĨĪĬĮİǏỊ Ĵ ĶǨḲḴ ĹĻĽḶḺ ḾṀṂ ŃŅŇǸṄṆṈ ÒÓÔÕÖŌŎŐǑǪȮỌỘ Ṗ ŔŖŘṚṞ ŚŜŞŠȘṠṢ ŢŤȚṪṬṮ ÙÚÛÜŨŪŬŮŰŲǓỤ ṼṾ ŴẀẂẄ Ẍ ÝŶŸȲỲỴỸ ŹŻŽẒ ÆÐØÞßĦĲĿŁŊŒŦƁƆƊƎƏƐƗƘƝƟƳƷǤǮǼǾɄꞋ .,:;…·• !¡?¿ \"‘’‚“”„‹›«»′″ ()[]{}⟨⟩ /\\|¦‖ -–—_ &@#*†‡§¶ %‰°ªº№ ©®℗™ €$£¥¢₿₲₱₩₦₽ +−±×÷=≠<>≤≥≈~¬√∞⁄ ←→↑↓↔↕↖↗↘↙ ⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂₃₄₅₆₇₈₉ ½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞ ^`¨¯´¸ˆˇ˘˙˚˛˜˝"/*FIN*/;
 
 /* el texto de la placa: el reparto en renglones que deja la letra más grande */
 const placa=$('placa'),puesto=$('puesto'),texto=$('texto'),pesos=[...document.querySelectorAll('.gruesos button')];let peso=700;
@@ -403,6 +418,9 @@ function grueso(w){peso=w;pesos.forEach(b=>b.setAttribute('aria-pressed',+b.data
 pesos.forEach(b=>b.addEventListener('click',()=>grueso(+b.dataset.w)));
 const mira=new ResizeObserver(pon);mira.observe(placa);document.fonts.ready.then(pon);document.fonts.load('700 20px Xerea').then(pon,()=>{});
 
+/* si se llega con un enlace a una sección, se vuelve a ella cuando la letra ya está puesta y nada se mueve */
+const salta=()=>location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});document.fonts.ready.then(salta);
+
 /* las fotos */
 const gal=$('galeria'),visor=$('visor');let v=0;
 gal.innerHTML=FOTOS.map(([k,n],i)=>`<button type="button" data-i="${i}" aria-label="${n}"><img src="img/fotos/${k}.webp" width="400" height="400" alt="" loading="lazy"></button>`).join('')+'<div class="fin" aria-hidden="true"><span>Persiguiendo<br>letras</span></div>';
@@ -417,13 +435,13 @@ gal.addEventListener('keydown',e=>{if(e.target===gal&&gal.scrollWidth>gal.client
 
 /* dentro de Claude no se puede servir el zip: se hace aquí con los mismos archivos */
 if(self.claude?.use){
- const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Gruesa.ttf","fuentes/Xerea-Gruesa.ttf"],["Xerea/Xerea-Media.ttf","fuentes/Xerea-Media.ttf"],["Xerea/Xerea-Normal.ttf","fuentes/Xerea-Normal.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Gruesa.woff2","fuentes/Xerea-Gruesa.woff2"],["Xerea/web/Xerea-Media.woff2","fuentes/Xerea-Media.woff2"],["Xerea/web/Xerea-Normal.woff2","fuentes/Xerea-Normal.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
+ const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
  const tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const b of d)c=tabla[(c^b)&255]^(c>>>8);return~c>>>0};
  const zip=fs=>{const pz=[],ce=[];let o=0;const n16=x=>[x&255,x>>8&255],n32=x=>[...n16(x&65535),...n16(x>>>16)];
   for(const[n,d]of fs){const b=new TextEncoder().encode(n),c=[...n16(20),...n16(2048),...n16(0),...n16(0),...n16(23963),...n32(crc(d)),...n32(d.length),...n32(d.length),...n16(b.length),...n16(0)];
    pz.push(Uint8Array.from([80,75,3,4,...c]),b,d);ce.push(Uint8Array.from([80,75,1,2,...n16(20),...c,...n16(0),...n16(0),...n16(0),...n32(0),...n32(o)]),b);o+=30+b.length+d.length}
   const t=ce.reduce((a,x)=>a+x.length,0);return new Blob([...pz,...ce,Uint8Array.from([80,75,5,6,0,0,0,0,...n16(fs.length),...n16(fs.length),...n32(t),...n32(o),0,0])],{type:'application/zip'})};
- const enlaces=[...document.querySelectorAll('.bajar')];const baja=claude.use('downloads'),espera=ms=>new Promise(r=>setTimeout(r,ms,null));const listo=Promise.all(ARCH.map(async([n,u])=>[n,new Uint8Array(await(await fetch(u)).arrayBuffer())])).then(zip);listo.catch(()=>{});
+ const enlaces=[...document.querySelectorAll('.bajar[download]')];const baja=claude.use('downloads'),espera=ms=>new Promise(r=>setTimeout(r,ms,null));const listo=Promise.all(ARCH.map(async([n,u])=>[n,new Uint8Array(await(await fetch(u)).arrayBuffer())])).then(zip);listo.catch(()=>{});
  enlaces.forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();const t=a.textContent;
   try{const data=await listo,d=await Promise.race([baja,espera(8000)]);if(!d)throw 0;await d.save({filename:'Xerea.zip',data})}
   catch(x){a.textContent='No se ha descargado';setTimeout(()=>{a.textContent=t},2600)}}));

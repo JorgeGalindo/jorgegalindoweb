@@ -1,4 +1,4 @@
-XEREA 1.200
+XEREA 2.000
 
 Una tipografía libre, sacada de las placas azules de las calles de València.
 Hecha por Jorge Galindo con Claude. València, diciembre de 2026.
@@ -6,20 +6,30 @@ Hecha por Jorge Galindo con Claude. València, diciembre de 2026.
 
 INSTALAR
 
-Abre Xerea-Normal, Xerea-Media y Xerea-Gruesa y pulsa «Instalar».
-Xerea-Variable reúne los tres gruesos y los de en medio en un solo archivo,
-para los programas que admiten fuentes variables.
+Si tienes instalada la versión 1.200, quítala antes.
+
+Abre Xerea-Regular (la Normal), Xerea-Medium (la Media) y Xerea-Bold (la
+Gruesa) y pulsa «Instalar». Xerea-Variable reúne los tres gruesos y los de en
+medio en un solo archivo, para los programas que admiten fuentes variables.
+Instala los tres sueltos o la variable, pero no las dos cosas, porque se
+llaman igual.
 
 
 QUÉ TRAE
 
 Solo mayúsculas, con acentos, números, signos y flechas. Si escribes en
-minúsculas, salen mayúsculas.
+minúsculas, salen mayúsculas. Sirve para 667 lenguas de alfabeto latino.
 
-Hay otras tres letras, que se activan en las opciones OpenType del programa:
+Hay otras formas, que se activan en las opciones OpenType del programa:
   ss01   S redonda
   ss02   W cruzada
   ss03   Ñ con onda
+  tnum   cifras del mismo ancho, para tablas
+  frac   fracciones
+  sups   cifras voladas
+  subs   subíndices
+  ordn   ordinales
+  zero   cero con raya
 
 
 EN UNA WEB
@@ -31,6 +41,12 @@ La carpeta «web» tiene los mismos archivos en WOFF2.
     src: url(Xerea-Variable.woff2) format("woff2");
     font-weight: 400 700;
   }
+
+
+CÓMO ESTÁ DIBUJADA
+
+Las medidas:    https://jorgegalindo.eu/xerea/laminas/
+El programa:    https://github.com/JorgeGalindo/xerea
 
 
 LICENCIA
