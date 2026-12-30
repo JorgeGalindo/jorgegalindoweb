@@ -331,7 +331,7 @@ const FIG = {
     return [al * Math.ceil(Q.length / col), s];
   },
   marcas(W) {
-    const mo = W < 620, Q = [['À', 'Greu'], ['É', 'Agut'], ['Ô', 'Circumflex'], ['Ã', 'Ona'], ['Ñ', 'Barreta'], ['Ü', 'Dièresi'], ['Å', 'Anell'], ['Č', 'Caron'], ['Ē', 'Ratlla'], ['Ğ', 'Breu'], ['Ż', 'Punt'], ['Ő', 'Doble agut'], ['Ç', 'Trenc'], ['Ș', 'Coma'], ['Ą', 'Ogonek'], ['Ḥ', 'Punt baix']], col = mo ? 4 : 8, cw = W / col, e = Math.min(cw * .56 / 320, papel ? .14 : .26), al = 1090 * e + 38;
+    const mo = W < 620, Q = [['À', 'Greu'], ['É', 'Agut'], ['Ô', 'Circumflex'], ['Ã', 'Onda'], ['Ñ', 'Ratlleta'], ['Ü', 'Dièresi'], ['Å', 'Anell'], ['Č', 'Caron'], ['Ē', 'Ratlla'], ['Ğ', 'Breu'], ['Ż', 'Punt'], ['Ő', 'Doble agut'], ['Ç', 'Ce trencada'], ['Ș', 'Coma'], ['Ą', 'Ogonek'], ['Ḥ', 'Punt baix']], col = mo ? 4 : 8, cw = W / col, e = Math.min(cw * .56 / 320, papel ? .14 : .26), al = 1090 * e + 38;
     let s = '';
     Q.forEach(([c, nom], i) => {
       const n = DE[c], g = G[n], w = ancho(n), x0 = (i % col) * cw, X = u => x0 + cw / 2 + (u - w / 2) * e, Y = u => Math.floor(i / col) * al + (890 - u) * e;

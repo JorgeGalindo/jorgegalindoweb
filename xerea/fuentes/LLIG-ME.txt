@@ -2,7 +2,7 @@ XEREA 2.201
 
 Una tipografia lliure, treta de les plaques blaves dels carrers de València.
 Feta per Jorge Galindo amb Claude, el model d’IA d’Anthropic, que va escriure
-el programa que dibuixa les lletres i els posa l’espaiat.
+el programa que dibuixa les lletres i les espaia.
 València, desembre de 2026.
 
 
@@ -11,7 +11,7 @@ INSTAL·LAR
 Si tens instal·lada una versió anterior, lleva-la abans.
 
 Obri Xerea-Regular (la Fina), Xerea-Medium (la Normal), Xerea-SemiBold (la
-Mitjana) i Xerea-Bold (la Gruixuda) i polsa «Instal·lar». Xerea-Variable
+Mitjana) i Xerea-Bold (la Gruixuda) i polsa «Instal·la». Xerea-Variable
 reunix els quatre gruixos i els del mig en un sol arxiu, per als programes que
 admeten fonts variables. Instal·la els quatre solts o la variable, però no
 les dos coses, perquè es diuen igual.
@@ -25,7 +25,7 @@ minúscules, ixen majúscules. Servix per a 667 llengües d’alfabet llatí.
 Hi ha altres formes, que s’activen en les opcions OpenType del programa:
   ss01   S redona
   ss02   W encreuada
-  ss03   Ñ amb ona
+  ss03   Ñ amb onda
   tnum   xifres del mateix ample, per a taules
   frac   fraccions
   sups   xifres volades
@@ -57,5 +57,6 @@ SIL Open Font License 1.1. El text complet està en OFL.txt.
 Es pot usar gratis en qualsevol treball, també comercial, i es pot modificar i
 compartir amb la mateixa llicència. Els arxius solts no es poden vendre.
 
-Agrairia crèdit (i potser Claude també!) si la gastes, però tampoc fa falta.
-És només perquè em sent orgullós del resultat i de la meua terra.
+Si la gastes, t’agrairia (i potser Claude també!) que digueres qui l’ha feta,
+però tampoc fa falta. És només perquè em sent orgullós del resultat i de la
+meua terra.
