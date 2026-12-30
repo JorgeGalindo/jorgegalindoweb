@@ -5,13 +5,10 @@ const {g:G, kern:K, sin:SIN, frente:FRENTE} = DATOS;
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const papel = document.documentElement.classList.contains('papel');
 const ASTA = [76, 112], ALTA = 445, BAJA = 255, CENTRO = 352;
-const GRUESOS = [['Fina', 300, 76], ['Normal', 400, 86], ['Media', 500, 98], ['Gruesa', 700, 112]];   // con lo que mide el asta
+const GRUESOS = [['Fina', 400, 76], ['Normal', 500, 86], ['Media', 600, 98], ['Gruesa', 700, 112]];   // con lo que mide el asta
 
 let peso = 700, t = 1;                                   // t: 0, la Fina; 1, la Gruesa
-/* los cuatro van a la misma distancia, en la regla y en la lámina VI: por qué paso va un grueso, de 0 a 3, y qué grueso (1) o qué asta (2) toca en cada paso */
-const paso = w => { const i = Math.min(2, GRUESOS.filter(g => g[1] <= w).length - 1), a = GRUESOS[i][1]; return i + (w - a) / (GRUESOS[i + 1][1] - a); };
-const enPaso = (p, j) => { const i = Math.min(2, Math.floor(p)), a = GRUESOS[i][j]; return a + (GRUESOS[i + 1][j] - a) * (p - i); };
-const deGrueso = w => (enPaso(paso(w), 2) - ASTA[0]) / (ASTA[1] - ASTA[0]);
+const deGrueso = w => { const i = Math.min(2, Math.floor(w / 100) - 4), [, a, m] = GRUESOS[i], n = GRUESOS[i + 1][2]; return (m + (n - m) * (w - a) / 100 - ASTA[0]) / (ASTA[1] - ASTA[0]); };
 const mez = (a, b, k = t) => a + (b - a) * k;
 const r = v => Math.round(v * 100) / 100;
 const num = (v, d = 0) => v.toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d}).replace('-', '–').replace(/^–0$/, '0');
@@ -232,13 +229,13 @@ const FIG = {
     return [y + 40, s];
   },
   pasos(W) {
-    const e = Math.min(.27, W * .19 / 330), iz = 18 + 165 * e, de = W - 24 - 165 * e, X = w => iz + paso(w) / 3 * (de - iz), Y0 = 10 + 700 * e, gy = Y0 + 58, alto = 210, Y = v => gy + alto - (v - 60) / 60 * alto;
+    const e = Math.min(.27, W * .19 / 330), iz = 18 + 165 * e, de = W - 24 - 165 * e, X = w => iz + (w - 400) / 300 * (de - iz), Y0 = 10 + 700 * e, gy = Y0 + 58, alto = 210, Y = v => gy + alto - (v - 60) / 60 * alto;
     let s = '';
     for (const [n, w] of GRUESOS) {
       const k = deGrueso(w), C = contornos('R', k), [a, , b] = caja(C), v = mez(...ASTA, k);
-      s += LN(X(w), Y0 + 34, X(w), gy + alto, 'P') + P(camino(C, u => X(w) + (u - (a + b) / 2) * e, u => Y0 - u * e), 'L') + T(X(w), Y0 + 26, n, 'cu', 'middle') + T(X(w) + (w === 700 ? -12 : 12), Y(v) + (w === 700 ? -8 : 22), w === 300 ? num(v) + ' de asta' : num(v), 'me', w === 700 ? 'end' : 'start');
+      s += LN(X(w), Y0 + 34, X(w), gy + alto, 'P') + P(camino(C, u => X(w) + (u - (a + b) / 2) * e, u => Y0 - u * e), 'L') + T(X(w), Y0 + 26, n, 'cu', 'middle') + T(X(w) + (w === 700 ? -12 : 12), Y(v) + (w === 700 ? -8 : 22), w === 400 ? num(v) + ' de asta' : num(v), 'me', w === 700 ? 'end' : 'start');
     }
-    s += P('M' + GRUESOS.map(([, w, a]) => `${r(X(w))} ${r(Y(a))}`).join('L'), 'C') + LN(iz, gy + alto, de, gy + alto);
+    s += P('M' + GRUESOS.map(([, w, a]) => `${r(X(w))} ${r(Y(a))}`).join('L'), 'C') + LN(X(400), gy + alto, X(700), gy + alto);
     for (const [, w, a] of GRUESOS) s += LN(X(w), gy + alto, X(w), gy + alto + 6) + T(X(w), gy + alto + 24, w, '', 'middle') + RE(X(w) - 4, Y(a) - 4, 8, 8, 'no');
     s += O(X(peso), Y(V()), 7, 'an');
     return [gy + alto + 32, s];
@@ -441,7 +438,7 @@ const refresca = () => { pide ||= requestAnimationFrame(() => { pide = 0; for (c
 const rejilla = $('#rejilla');
 
 /* ---- las medidas de los cuatro gruesos */
-const F = [['Asta', 76, 112], ['Diagonal', 74, 108], ['Lomo de las redondas', 70, 94], ['Brazo', 68, 92], ['Trazo de en medio', 64, 84], ['Ancho de la\u00a0H', 294, 316], ['Blanco dentro de la\u00a0H', 142, 92], ['Hueco entre dos\u00a0H', 92, 72], ['Espacio entre palabras', 168, 180]];
+const F = [['Asta', 76, 112], ['Diagonal', 74, 108], ['Lomo de las redondas', 70, 94], ['Brazo', 68, 92], ['Trazo de en medio', 64, 84], ['Ancho de la H', 294, 316], ['Blanco dentro de la\u00a0H', 142, 92], ['Hueco entre dos H', 92, 72], ['Espacio entre palabras', 168, 180]];
 const tabla = () => { $('#tabla').innerHTML = `<table><thead><tr><th></th>${GRUESOS.map(([n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${F.map(([n, a, b]) => `<tr><th scope="row">${n}</th>${GRUESOS.map(([, w]) => `<td${w === peso ? ' aria-current="true"' : ''}>${num(mez(a, b, deGrueso(w)))}</td>`).join('')}</tr>`).join('')}</tbody></table>`; $('#puntos').innerHTML = puntosH().map(([x, y, u, v]) => `<li><span>${x}, ${y}</span><b>${num(u)}, ${num(v)}</b></li>`).join(''); };
 
 /* ---- todos los dibujos */
@@ -472,8 +469,8 @@ mat.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') senala
 /* ---- el índice y la regla del grueso */
 $('#indice').innerHTML = $$('.lamina').map(s => `<li><a href="#${s.id}"><b>${s.id === 'todos' ? '' : s.id}</b>${$('h2', s).textContent}</a></li>`).join('');
 const regla = $('#grueso'), botones = $$('.pesos button');
-function grueso(w) { peso = w; t = deGrueso(w); regla.value = paso(w); regla.setAttribute('aria-valuetext', w); $('#valor').textContent = w; botones.forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === w)); tabla(); refresca(); }
-regla.addEventListener('input', () => grueso(Math.round(enPaso(+regla.value, 1))));
+function grueso(w) { peso = w; t = deGrueso(w); regla.value = w; $('#valor').textContent = w; botones.forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === w)); tabla(); refresca(); }
+regla.addEventListener('input', () => grueso(+regla.value));
 botones.forEach(b => b.addEventListener('click', () => grueso(+b.dataset.w)));
 /* si se llega con un enlace a una lámina, se vuelve a ella cuando la letra ya está puesta y nada se mueve */
 document.fonts.ready.then(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'}); });
@@ -487,6 +484,6 @@ if (papel) {                                             // cada lámina se enco
 else {
   const ve = new IntersectionObserver(L => { for (const x of L) x.isIntersecting ? cerca.add(x.target) : cerca.delete(x.target); refresca(); }, {rootMargin: '500px'});
   [...figs, rejilla].forEach(f => ve.observe(f)); new ResizeObserver(refresca).observe($('#laminas'));
-  grueso(pedido >= 300 && pedido <= 700 ? pedido : 700); figs.forEach(pinta); rellena();
+  grueso(pedido >= 400 && pedido <= 700 ? pedido : 700); figs.forEach(pinta); rellena();
 }
 }

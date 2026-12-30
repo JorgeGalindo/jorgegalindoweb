@@ -23,7 +23,7 @@
 <link rel="preload" href="letras/xerea.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Azul de las placas, naranja de las paredes y los naranjos, cielo claro. Títulos en Xerea; texto en Old Standard, una letra de imprenta del XIX. */
-@font-face{font-family:Xerea;src:url(letras/xerea.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Xerea;src:url(letras/xerea.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Old Standard";src:url(letras/oldstandard-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Old Standard";src:url(letras/oldstandard-negra.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Old Standard";src:url(letras/oldstandard-cursiva.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -137,7 +137,7 @@ nav a:hover{text-decoration:underline}
 /* gruesos */
 .pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:28.4cqw;line-height:.94}
 .pesos p{margin:0}
-@media(min-width:760px){.pesos div{font-size:11.8cqw;flex-wrap:nowrap}}
+@media(min-width:760px){.pesos div{font-size:9.6cqw;flex-wrap:nowrap}}
 
 /* las láminas: la palabra con sus puntos. El dibujo tiene un margen para la curvatura, y las letras siguen la rejilla */
 .plancha{margin-block:-8px}.plancha img{max-width:none;width:104.571%;margin-left:-2.286%}@media(min-width:760px){.plancha{margin-block:-20px}.plancha img{width:103.378%;margin-left:-1.689%}}
@@ -163,7 +163,7 @@ nav a:hover{text-decoration:underline}
 .galeria img{height:100%;object-fit:cover}
 .galeria .fin{background:var(--naranja);display:grid;place-content:center;text-align:center;aspect-ratio:1;container-type:inline-size}.fin span{font:700 20cqw/.96 Xerea,Impact,sans-serif;text-transform:uppercase}
 .mover{display:flex;gap:8px;padding-inline:var(--m);margin-top:12px}
-.mover button,.visor button{min-width:52px;height:48px;font:400 30px/1 Xerea,Impact,sans-serif;padding-top:4px;border:1.5px solid currentColor}
+.mover button,.visor button{min-width:52px;height:48px;font:500 30px/1 Xerea,Impact,sans-serif;padding-top:4px;border:1.5px solid currentColor}
 @media(min-width:700px){.galeria{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:0;padding:0}.mover{display:none}.galeria button:hover img{filter:brightness(1.08)}}
 @media(min-width:1000px){.galeria{grid-template-columns:repeat(9,minmax(0,1fr))}}
 .visor{border:0;padding:0;margin:auto;background:var(--blanco);color:var(--tinta);width:min(94vw,calc((100dvh - 120px)*.75));max-width:none;max-height:none}
@@ -205,7 +205,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="probar">
 <label class="oculto" for="texto">Texto de la placa</label>
 <input id="texto" type="text" maxlength="60" placeholder="Escribe aquí" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
-<div class="gruesos" role="group" aria-label="Grueso"><button type="button" data-w="300" style="font-weight:300" aria-pressed="false">Fina</button><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Normal</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Media</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Gruesa</button></div>
+<div class="gruesos" role="group" aria-label="Grueso"><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Fina</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Normal</button><button type="button" data-w="600" style="font-weight:600" aria-pressed="false">Media</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Gruesa</button></div>
 <a class="bajar" href="Xerea.zip" download aria-label="Descargar Xerea">Descargar</a>
 </div>
 <p class="que">Una tipografía libre, sacada de las placas azules de las calles de València. <em>Hecha por Jorge Galindo + Claude.</em></p>
@@ -299,7 +299,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="malla">
 <div class="texto"><h2>Cuatro gruesos</h2>
 <p>La Gruesa tiene el trazo de las placas. Los otros tres vinieron después. De un grueso al siguiente el trazo engorda alrededor de un 14&nbsp;%.</p></div>
-<div class="pesos"><div><p style="font-weight:300">Fina</p><p style="font-weight:400">Normal</p><p style="font-weight:500">Media</p><p style="font-weight:700">Gruesa</p></div></div>
+<div class="pesos"><div><p style="font-weight:400">Fina</p><p style="font-weight:500">Normal</p><p style="font-weight:600">Media</p><p style="font-weight:700">Gruesa</p></div></div>
 </div>
 </section>
 
@@ -436,7 +436,7 @@ gal.addEventListener('keydown',e=>{if(e.target===gal&&gal.scrollWidth>gal.client
 
 /* dentro de Claude no se puede servir el zip: se hace aquí con los mismos archivos */
 if(self.claude?.use){
- const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Light.ttf","fuentes/Xerea-Light.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Light.woff2","fuentes/Xerea-Light.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
+ const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-SemiBold.ttf","fuentes/Xerea-SemiBold.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-SemiBold.woff2","fuentes/Xerea-SemiBold.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
  const tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const b of d)c=tabla[(c^b)&255]^(c>>>8);return~c>>>0};
  const zip=fs=>{const pz=[],ce=[];let o=0;const n16=x=>[x&255,x>>8&255],n32=x=>[...n16(x&65535),...n16(x>>>16)];
   for(const[n,d]of fs){const b=new TextEncoder().encode(n),c=[...n16(20),...n16(2048),...n16(0),...n16(0),...n16(23963),...n32(crc(d)),...n32(d.length),...n32(d.length),...n16(b.length),...n16(0)];

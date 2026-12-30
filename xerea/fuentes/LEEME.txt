@@ -1,4 +1,4 @@
-XEREA 2.200
+XEREA 2.201
 
 Una tipografía libre, sacada de las placas azules de las calles de València.
 Hecha por Jorge Galindo con Claude, el modelo de IA de Anthropic, que escribió
@@ -10,11 +10,11 @@ INSTALAR
 
 Si tienes instalada una versión anterior, quítala antes.
 
-Abre Xerea-Light (la Fina), Xerea-Regular (la Normal), Xerea-Medium (la Media)
-y Xerea-Bold (la Gruesa) y pulsa «Instalar». Xerea-Variable reúne los cuatro
-gruesos y los de en medio en un solo archivo, para los programas que admiten
-fuentes variables. Instala los cuatro sueltos o la variable, pero no las dos
-cosas, porque se llaman igual.
+Abre Xerea-Regular (la Fina), Xerea-Medium (la Normal), Xerea-SemiBold (la
+Media) y Xerea-Bold (la Gruesa) y pulsa «Instalar». Xerea-Variable reúne los
+cuatro gruesos y los de en medio en un solo archivo, para los programas que
+admiten fuentes variables. Instala los cuatro sueltos o la variable, pero no
+las dos cosas, porque se llaman igual.
 
 
 QUÉ TRAE
@@ -41,7 +41,7 @@ La carpeta «web» tiene los mismos archivos en WOFF2.
   @font-face {
     font-family: Xerea;
     src: url(Xerea-Variable.woff2) format("woff2");
-    font-weight: 300 700;
+    font-weight: 400 700;
   }
 
 
