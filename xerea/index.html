@@ -452,5 +452,10 @@ if(self.claude?.use){
  claude.hot?.snapshot(()=>({t:texto.value,w:peso}));const pone=d=>{if(d?.t)texto.value=d.t;if(d?.w)grueso(d.w)};claude.hot?.ready?claude.hot.ready(pone):pone(claude.hot?.data)}
 }
 </script>
+<script>
+if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
+ const abre=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',abre);fetch('https://xerea-visitas.vercel.app/'+(yo?'yo':'otro'),{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})};
+ document.addEventListener('visibilitychange',abre);abre()}
+</script>
 </body>
 </html>
