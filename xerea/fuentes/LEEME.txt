@@ -1,18 +1,20 @@
-XEREA 2.010
+XEREA 2.100
 
 Una tipografía libre, sacada de las placas azules de las calles de València.
-Hecha por Jorge Galindo con Claude. València, diciembre de 2026.
+Hecha por Jorge Galindo con Claude, el modelo de IA de Anthropic, que escribió
+el programa que dibuja las letras y les pone el espaciado.
+València, diciembre de 2026.
 
 
 INSTALAR
 
-Si tienes instalada la versión 1.200, quítala antes.
+Si tienes instalada una versión anterior, quítala antes.
 
-Abre Xerea-Regular (la Normal), Xerea-Medium (la Media) y Xerea-Bold (la
-Gruesa) y pulsa «Instalar». Xerea-Variable reúne los tres gruesos y los de en
-medio en un solo archivo, para los programas que admiten fuentes variables.
-Instala los tres sueltos o la variable, pero no las dos cosas, porque se
-llaman igual.
+Abre Xerea-Regular (la Normal), Xerea-Medium (la Media), Xerea-SemiBold (la
+Semigruesa) y Xerea-Bold (la Gruesa) y pulsa «Instalar». Xerea-Variable reúne
+los cuatro gruesos y los de en medio en un solo archivo, para los programas
+que admiten fuentes variables. Instala los cuatro sueltos o la variable, pero
+no las dos cosas, porque se llaman igual.
 
 
 QUÉ TRAE

@@ -4,10 +4,11 @@
 const {g:G, kern:K, sin:SIN, frente:FRENTE} = DATOS;
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const papel = document.documentElement.classList.contains('papel');
-const ASTA = [76, 112], MEDIA = (92 - 76) / (112 - 76), ALTA = 445, BAJA = 255, CENTRO = 352;
+const ASTA = [76, 112], ALTA = 445, BAJA = 255, CENTRO = 352;
+const GRUESOS = [['Normal', 400, 76], ['Media', 500, 86], ['Semigruesa', 600, 98], ['Gruesa', 700, 112]];   // con lo que mide el asta
 
 let peso = 700, t = 1;                                   // t: 0, la Normal; 1, la Gruesa
-const deGrueso = w => w < 500 ? (w - 400) / 100 * MEDIA : MEDIA + (w - 500) / 200 * (1 - MEDIA);
+const deGrueso = w => { const i = Math.min(2, Math.floor(w / 100) - 4), [, a, m] = GRUESOS[i], n = GRUESOS[i + 1][2]; return (m + (n - m) * (w - a) / 100 - ASTA[0]) / (ASTA[1] - ASTA[0]); };
 const mez = (a, b, k = t) => a + (b - a) * k;
 const r = v => Math.round(v * 100) / 100;
 const num = (v, d = 0) => v.toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d}).replace('-', '–').replace(/^–0$/, '0');
@@ -230,13 +231,13 @@ const FIG = {
   pasos(W) {
     const e = Math.min(.27, W * .19 / 330), iz = 18 + 165 * e, de = W - 24 - 165 * e, X = w => iz + (w - 400) / 300 * (de - iz), Y0 = 10 + 700 * e, gy = Y0 + 58, alto = 210, Y = v => gy + alto - (v - 60) / 60 * alto;
     let s = '';
-    for (const [w, n] of [[400, 'Normal'], [500, 'Media'], [700, 'Gruesa']]) {
+    for (const [n, w] of GRUESOS) {
+      const parte = n.length > 8 && (de - iz) / 3 < 72 ? 17 : 0;   // en los móviles estrechos, «Semigruesa» va en dos renglones
       const k = deGrueso(w), C = contornos('R', k), [a, , b] = caja(C), v = mez(...ASTA, k);
-      s += LN(X(w), Y0 + 34, X(w), gy + alto, 'P') + P(camino(C, u => X(w) + (u - (a + b) / 2) * e, u => Y0 - u * e), 'L') + T(X(w), Y0 + 26, n, 'cu', 'middle') + T(X(w) + (w === 700 ? -12 : 12), Y(v) + (w === 700 ? -8 : 22), w === 400 ? num(v) + ' de asta' : num(v), 'me', w === 700 ? 'end' : 'start');
+      s += LN(X(w), Y0 + 34 + parte, X(w), gy + alto, 'P') + P(camino(C, u => X(w) + (u - (a + b) / 2) * e, u => Y0 - u * e), 'L') + T(X(w), Y0 + 26, parte ? n.slice(0, 4) + '-' : n, 'cu', 'middle') + (parte ? T(X(w), Y0 + 26 + parte, n.slice(4), 'cu', 'middle') : '') + T(X(w) + (w === 700 ? -12 : 12), Y(v) + (w === 700 ? -8 : 22), w === 400 ? num(v) + ' de asta' : num(v), 'me', w === 700 ? 'end' : 'start');
     }
-    s += P(`M${r(X(400))} ${r(Y(76))}L${r(X(500))} ${r(Y(92))}L${r(X(700))} ${r(Y(112))}`, 'C') + LN(X(400), gy + alto, X(700), gy + alto);
-    for (const w of [400, 500, 600, 700]) s += LN(X(w), gy + alto, X(w), gy + alto + 6) + T(X(w), gy + alto + 24, w, '', 'middle');
-    for (const w of [400, 500, 700]) s += RE(X(w) - 4, Y(mez(...ASTA, deGrueso(w))) - 4, 8, 8, 'no');
+    s += P('M' + GRUESOS.map(([, w, a]) => `${r(X(w))} ${r(Y(a))}`).join('L'), 'C') + LN(X(400), gy + alto, X(700), gy + alto);
+    for (const [, w, a] of GRUESOS) s += LN(X(w), gy + alto, X(w), gy + alto + 6) + T(X(w), gy + alto + 24, w, '', 'middle') + RE(X(w) - 4, Y(a) - 4, 8, 8, 'no');
     s += O(X(peso), Y(V()), 7, 'an');
     return [gy + alto + 32, s];
   },
@@ -400,9 +401,9 @@ const FIG = {
       const o = FRENTE.otras.map(q => q[1][k]), x = FRENTE.xerea.map(q => q[k]), lo = Math.min(...o, ...x), hi = Math.max(...o, ...x), X = v => X0 + 8 + (v - lo) / (hi - lo) * (X1 - X0 - 16), y = y00 + i * fila + (mo ? 28 : 0);
       s += LN(X0, y, X1, y, 'SL'); for (const v of o) s += LN(X(v), y - 9, X(v), y + 9, 'C');
       s += T(X0 - 4, y + 5, num(lo, d), 'ch', 'end') + T(X1 + 4, y + 5, num(hi, d), 'ch');
-      x.forEach((v, j) => { s += O(X(v), y, [4, 5.5, 7.5][j], 'an'); });
+      x.forEach((v, j) => { s += O(X(v), y, [4, 5, 6.2, 7.5][j], 'an'); });
       s += T(0, mo ? y - 18 : y + 6, nom, 'cu');
-      const q = x.map(v => num(v, d)), txt = q[0] === q[2] ? q[0] : `${q[0]} a ${q[2]}`; s += T(W, mo ? y - 18 : y + 6, txt, 'me', 'end');
+      const q = x.map(v => num(v, d)), txt = q[0] === q[3] ? q[0] : `${q[0]} a ${q[3]}`; s += T(W, mo ? y - 18 : y + 6, txt, 'me', 'end');
     });
     return [y00 + M.length * fila - (mo ? 14 : 18), s];
   },
@@ -437,9 +438,9 @@ let pide = 0;
 const refresca = () => { pide ||= requestAnimationFrame(() => { pide = 0; for (const el of cerca) if (el !== rejilla && (el._t !== t || el._w !== Math.floor(el.clientWidth))) pinta(el); if (cerca.has(rejilla) || papel) rellena(); }); };
 const rejilla = $('#rejilla');
 
-/* ---- las medidas de los tres gruesos */
+/* ---- las medidas de los cuatro gruesos */
 const F = [['Asta', 76, 112], ['Diagonal', 74, 108], ['Lomo de las redondas', 70, 94], ['Brazo', 68, 92], ['Trazo de en medio', 64, 84], ['Ancho de la H', 294, 316], ['Blanco dentro de la H', 142, 92], ['Hueco entre dos H', 92, 72], ['Espacio entre palabras', 168, 180]];
-const tabla = () => { const q = [400, 500, 700]; $('#tabla').innerHTML = `<table><thead><tr><th></th><th scope="col">Normal</th><th scope="col">Media</th><th scope="col">Gruesa</th></tr></thead><tbody>${F.map(([n, a, b]) => `<tr><th scope="row">${n}</th>${q.map(w => `<td${w === peso ? ' aria-current="true"' : ''}>${num(mez(a, b, deGrueso(w)))}</td>`).join('')}</tr>`).join('')}</tbody></table>`; $('#puntos').innerHTML = puntosH().map(([x, y, u, v]) => `<li><span>${x}, ${y}</span><b>${num(u)}, ${num(v)}</b></li>`).join(''); };
+const tabla = () => { $('#tabla').innerHTML = `<table><thead><tr><th></th>${GRUESOS.map(([n]) => `<th scope="col">${n.replace('mig', 'mi&shy;g')}</th>`).join('')}</tr></thead><tbody>${F.map(([n, a, b]) => `<tr><th scope="row">${n}</th>${GRUESOS.map(([, w]) => `<td${w === peso ? ' aria-current="true"' : ''}>${num(mez(a, b, deGrueso(w)))}</td>`).join('')}</tr>`).join('')}</tbody></table>`; $('#puntos').innerHTML = puntosH().map(([x, y, u, v]) => `<li><span>${x}, ${y}</span><b>${num(u)}, ${num(v)}</b></li>`).join(''); };
 
 /* ---- todos los dibujos */
 const TODOS = orden.filter(n => G[n].f);

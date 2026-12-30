@@ -91,7 +91,7 @@ table{border-collapse:collapse;width:100%;font-size:18px;line-height:1.25}
 th,td{padding:7px 0 6px;text-align:right;border-top:1px solid var(--s);font-weight:400}
 th+th,td{padding-left:8px}
 th:first-child{text-align:left}
-thead th{border:0;font:500 21px/1 Xerea,Impact,sans-serif;text-transform:uppercase}
+thead th{border:0;font:500 21px/1 Xerea,Impact,sans-serif;text-transform:uppercase;vertical-align:bottom}
 td[aria-current]{color:var(--t);font-weight:700}
 
 pre{font:18px/1.5 "Old Standard","Old Standard TT",Didot,serif;white-space:pre;overflow-x:auto;tab-size:4}
@@ -127,7 +127,8 @@ pre{font:18px/1.5 "Old Standard","Old Standard TT",Didot,serif;white-space:pre;o
 .pesos{display:flex}
 .pesos button{font:500 19px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:6px 9px 2px;height:44px;border-bottom:3px solid transparent}
 .pesos button[aria-pressed=true]{border-color:var(--naranja)}
-@media(max-width:699px){.regla label{display:none}.pesos button{padding-inline:6px;font-size:18px}}
+/* en el móvil los nombres van debajo de la regla */
+@media(max-width:699px){.regla label{display:none}.regla>div{display:grid;grid-template-columns:1fr auto;gap:0 12px;height:auto;padding-block:4px 3px}.regla input{height:38px;min-width:0}.pesos{grid-column:1;justify-content:space-between}.pesos button{padding:6px 0 2px;height:38px;font-size:18px}}
 
 footer{padding-block:clamp(52px,7vw,96px)}
 .ficha{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--s)}
@@ -201,9 +202,9 @@ footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
 <div class="figuras tresfig"><figure><div class="fig" data-f="curva" data-g="O" role="img" aria-label="La O con sus puntos, sus tiradores y su curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="S" role="img" aria-label="La S con sus puntos, sus tiradores y su curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="R" role="img" aria-label="La R con sus puntos, sus tiradores y su curvatura."></div></figure></div>
 <div class="pie"><p>Las rayas naranjas miden la curvatura: son más largas donde la línea dobla más. Los cuadrados son los puntos del dibujo y los círculos, los tiradores que dan forma a la curva.</p><p>En la O, el tirador vertical mide el 62&nbsp;% del alto de la curva y el horizontal, el 66&nbsp;% del ancho. En un círculo los dos medirían el 55&nbsp;%. De ahí sale la forma cuadrada, que es la de las placas.</p></div></div></section>
 
-<section class="lamina pared" id="vi"><div class="hoja"><header><h2>Dos dibujos, tres gruesos</h2><p>Lámina VI</p></header>
-<div class="figuras siete"><figure><div class="fig" data-f="mezcla" role="img" aria-label="Los contornos de la R Normal y de la R Gruesa, uno encima de otro, con cada punto unido a su pareja."></div></figure><figure><div class="fig" data-f="pasos" role="img" aria-label="La R en siete gruesos, de 400 a 700."></div></figure></div>
-<div class="pie"><p>Solo están dibujadas la Normal y la Gruesa. Cada punto de una tiene su pareja en la otra, y los demás gruesos salen de mover todos los puntos a la vez por la línea que los une.</p><p>El asta mide 76 en la Normal, 92 en la Media y 112 en la Gruesa. De cada una a la siguiente engorda algo más de un 21&nbsp;%, y así los dos saltos se ven iguales.</p></div></div></section>
+<section class="lamina pared" id="vi"><div class="hoja"><header><h2>Dos dibujos, cuatro gruesos</h2><p>Lámina VI</p></header>
+<div class="figuras siete"><figure><div class="fig" data-f="mezcla" role="img" aria-label="Los contornos de la R Normal y de la R Gruesa, uno encima de otro, con cada punto unido a su pareja."></div></figure><figure><div class="fig" data-f="pasos" role="img" aria-label="La R en los cuatro gruesos, con lo que mide el asta en cada uno."></div></figure></div>
+<div class="pie"><p>Solo están dibujadas la Normal y la Gruesa. Cada punto de una tiene su pareja en la otra, y los demás gruesos salen de mover todos los puntos a la vez por la línea que los une.</p><p>El asta mide 76 en la Normal, 86 en la Media, 98 en la Semigruesa y 112 en la Gruesa. De cada una a la siguiente engorda alrededor de un 14&nbsp;%, y así los tres saltos se ven iguales.</p></div></div></section>
 
 <section class="lamina blanca" id="vii"><div class="hoja"><header><h2>Correcciones ópticas</h2><p>Lámina VII</p></header>
 <div class="figuras cuatro"><figure><div class="fig" data-f="union" role="img" aria-label="La N sin corregir y corregida, con el círculo más grande que cabe en la unión."></div><figcaption>En la unión de la N se juntan dos trazos. Los tres de la letra son más finos que el asta de la H para que no salga una mancha.</figcaption></figure>
@@ -235,21 +236,22 @@ footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
 
 <section class="lamina azul" id="xiii"><div class="hoja"><header><h2>Al lado de otras</h2><p>Lámina XIII</p></header>
 <div class="figuras"><figure><div class="fig" data-f="frente" role="img" aria-label="Doce medidas de Xerea, en naranja, junto a las de otras doce fuentes condensadas."></div></figure></div>
-<div class="pie"><p>Comparamos Xerea con doce gruesos de ocho condensadas libres: Anton, Antonio, Barlow Condensed, Bebas Neue, Big Shoulders, Fjalla One, League Gothic y Oswald. Todas están medidas con la mayúscula a 700. Cada raya blanca es una de ellas, y los puntos naranjas son los tres gruesos de Xerea.</p><p>Xerea está dentro de lo que hacen las demás en casi todo. La S es más clara y la A más oscura, y las dos formas vienen de las placas.</p></div></div></section>
+<div class="pie"><p>Comparamos Xerea con doce gruesos de ocho condensadas libres: Anton, Antonio, Barlow Condensed, Bebas Neue, Big Shoulders, Fjalla One, League Gothic y Oswald. Todas están medidas con la mayúscula a 700. Cada raya blanca es una de ellas, y los puntos naranjas son los cuatro gruesos de Xerea.</p><p>Xerea está dentro de lo que hacen las demás en casi todo. La S es más clara y la A más oscura, y las dos formas vienen de las placas.</p></div></div></section>
 
 <section class="lamina blanca" id="todos"><div class="hoja"><header><h2>Todos los dibujos</h2><p id="total"></p></header>
 <div class="mesa"><div class="grande"><div class="fig" data-f="mesa" role="img" aria-label="El dibujo elegido, con sus puntos."></div><p class="datos" id="datos" aria-live="polite"></p></div><div class="todos" id="rejilla" role="group" aria-label="Todos los dibujos de la fuente"></div></div></div></section>
 
-<div class="regla"><div><label for="grueso">Grueso</label><input id="grueso" type="range" min="400" max="700" step="1" value="700" aria-label="Grueso"><output id="valor" for="grueso">700</output><div class="pesos" role="group" aria-label="Los tres gruesos"><button type="button" data-w="400" aria-pressed="false">Normal</button><button type="button" data-w="500" aria-pressed="false">Media</button><button type="button" data-w="700" aria-pressed="true">Gruesa</button></div></div></div>
+<div class="regla"><div><label for="grueso">Grueso</label><input id="grueso" type="range" min="400" max="700" step="1" value="700" aria-label="Grueso"><output id="valor" for="grueso">700</output><div class="pesos" role="group" aria-label="Los cuatro gruesos"><button type="button" data-w="400" aria-pressed="false">Normal</button><button type="button" data-w="500" aria-pressed="false">Media</button><button type="button" data-w="600" aria-pressed="false">Semigruesa</button><button type="button" data-w="700" aria-pressed="true">Gruesa</button></div></div></div>
 </main>
 
 <footer class="cielo" id="ficha"><div class="malla"><div><h2>Ficha</h2>
 <dl class="ficha">
-<div><dt>Versión</dt><dd>2.010, del 30 de diciembre de 2026</dd></div>
+<div><dt>Versión</dt><dd>2.100, del 30 de diciembre de 2026</dd></div>
 <div><dt>Diseño</dt><dd>Jorge Galindo con Claude</dd></div>
+<div><dt>Uso de IA</dt><dd>Claude, de Anthropic, escribió el programa que dibuja las letras y les pone el espaciado</dd></div>
 <div><dt>Dibujos</dt><dd>428 y 9 espacios, para 588 caracteres</dd></div>
 <div><dt>Lenguas</dt><dd>667, contadas con <a href="https://github.com/googlefonts/shaperglot">Shaperglot</a></dd></div>
-<div><dt>Gruesos</dt><dd>Normal (400), Media (500), Gruesa (700) y una variable con todos los de en medio</dd></div>
+<div><dt>Gruesos</dt><dd>Normal (400), Media (500), Semigruesa (600), Gruesa (700) y una variable con todos los de en medio</dd></div>
 <div><dt>Medidas</dt><dd>1.000 unidades por eme. Mayúscula, 700. Renglón, de 950 a –250</dd></div>
 <div><dt>Archivos</dt><dd>TTF y WOFF2 en la descarga. OTF y UFO, en GitHub</dd></div>
 <div><dt>Funciones OpenType</dt><dd>Variantes (ss01, ss02, ss03), cifras de tabla (tnum), fracciones (frac), voladas y subíndices (sups, subs), ordinales (ordn), cero con raya (zero) y formas propias del catalán, el turco, el rumano y el guaraní (locl)</dd></div>

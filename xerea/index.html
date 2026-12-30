@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Xerea, una tipografía de València</title>
-<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en tres gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas, otras letras que hay al lado de las placas y otras fuentes inspiradas en ellas. Enlaza una segunda página, laminas/, con trece láminas técnicas del dibujo. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
+<meta name="claude:search" content="Página de presentación y descarga de Xerea, una tipografía libre de mayúsculas sacada de las placas azules de cerámica de las calles de València. Se prueba escribiendo sobre una placa y se descarga en cuatro gruesos. Después cuenta cómo la hicieron Jorge Galindo y Claude: las fotos, un plano con las calles, los cinco tipos de letra, las 796 letras recortadas, lo que cambia al dibujarlas, otras letras que hay al lado de las placas y otras fuentes inspiradas en ellas. Enlaza una segunda página, laminas/, con trece láminas técnicas del dibujo. Colores azul y naranja pastel, con láminas de naranjo y una garza imperial del siglo XIX.">
 <meta name="description" content="Una tipografía libre, sacada de las placas azules de las calles de València.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://jorgegalindo.eu/xerea/">
@@ -63,17 +63,17 @@ nav a:hover{text-decoration:underline}
 .a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
 .garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
 .probar{display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;margin-top:26px;width:min(100%,500px);position:relative}
-.probar input{flex:1 1 100%;height:50px;border:0;border-bottom:1.5px solid var(--tinta);background:#ffffff80;padding:3px 14px 0}
+.probar input{flex:1 1 0;min-width:0;height:50px;border:0;border-bottom:1.5px solid var(--tinta);background:#ffffff80;padding:3px 14px 0}
 .probar input::placeholder{color:var(--tinta);opacity:.72;font-style:italic}
-.gruesos{display:flex}
+.gruesos{display:flex;order:1;flex:1 1 100%;justify-content:space-between}
 .gruesos button{height:50px;padding:5px 10px 0;font-family:Xerea,Impact,sans-serif;font-size:21px;line-height:1;text-transform:uppercase;border-bottom:1.5px solid transparent}
 .gruesos button[aria-pressed=true]{background:#ffffff80;border-color:var(--tinta)}
 .bajar{display:inline-block;background:var(--placa);color:var(--blanco);font:700 25px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:16px 28px 9px;height:50px;border-radius:2px;text-decoration:none;position:relative}
 .bajar:hover{background:#16206a;color:var(--blanco)}
-.probar .bajar{padding-inline:20px;flex:1 0 auto;max-width:100%;text-align:center}
+.probar .bajar{padding-inline:20px;flex:none}
 .que{font-size:17px;line-height:1.35;text-align:center;max-width:30em;text-wrap:balance;margin:20px 0 auto;position:relative}
 .que em{display:block;margin-top:3px}
-@media(max-width:380px){.gruesos button{padding-inline:7px}.probar .bajar{padding-inline:14px}}
+@media(max-width:380px){.gruesos button{padding-inline:6px}.probar .bajar{padding-inline:14px}}
 @media(min-width:900px){
 .lamina{width:min(1080px,96vw,max(560px,(100svh - 246px)*1.8));aspect-ratio:1/.555}/* 246 px: lo que ocupa lo demás de la portada */
 .letrero{left:31%;width:38%;top:45.5%}.placa span{font-size:132px}
@@ -81,7 +81,7 @@ nav a:hover{text-decoration:underline}
 .a{right:-3%;top:-14%;width:42%;transform:rotate(26deg)}
 .garza{left:18%;width:64%}
 .que{font-size:20px;margin-top:22px;max-width:none}
-.probar{width:auto;margin-top:36px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos button{padding-inline:14px}.probar .bajar{padding-inline:28px;flex:none}}
+.probar{width:auto;margin-top:36px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos{order:0;flex:none}.gruesos button{padding-inline:12px}.probar .bajar{padding-inline:28px;flex:none}}
 
 /* persiguiendo letras: el título, a todo lo ancho */
 .persigue h2{font-size:22vw;line-height:.9}
@@ -135,9 +135,9 @@ nav a:hover{text-decoration:underline}
 @media(min-width:760px){.abc .uno{display:none}.abc .dos{display:flex;justify-content:space-between;font-size:12.3cqw}}
 
 /* gruesos */
-.pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:42.6cqw;line-height:.94}
+.pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:28.4cqw;line-height:.94}
 .pesos p{margin:0}
-@media(min-width:760px){.pesos div{font-size:15cqw;flex-wrap:nowrap}}
+@media(min-width:760px){.pesos div{font-size:9.6cqw;flex-wrap:nowrap}}
 
 /* las láminas: la palabra con sus puntos. El dibujo tiene un margen para la curvatura, y las letras siguen la rejilla */
 .plancha{margin-block:-8px}.plancha img{max-width:none;width:104.571%;margin-left:-2.286%}@media(min-width:760px){.plancha{margin-block:-20px}.plancha img{width:103.378%;margin-left:-1.689%}}
@@ -205,7 +205,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="probar">
 <label class="oculto" for="texto">Texto de la placa</label>
 <input id="texto" type="text" maxlength="60" placeholder="Escribe aquí" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
-<div class="gruesos" role="group" aria-label="Grueso"><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Normal</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Media</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Gruesa</button></div>
+<div class="gruesos" role="group" aria-label="Grueso"><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Normal</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Media</button><button type="button" data-w="600" style="font-weight:600" aria-pressed="false">Semigruesa</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Gruesa</button></div>
 <a class="bajar" href="Xerea.zip" download aria-label="Descargar Xerea">Descargar</a>
 </div>
 <p class="que">Una tipografía libre, sacada de las placas azules de las calles de València. <em>Hecha por Jorge Galindo + Claude.</em></p>
@@ -297,9 +297,9 @@ footer .bajar{margin:26px 0 58px}
 
 <section class="franja pared">
 <div class="malla">
-<div class="texto"><h2>Tres gruesos</h2>
-<p>La Gruesa tiene el trazo de las placas. La Media y la Normal vinieron después. De un grueso al siguiente el trazo engorda un 21&nbsp;%.</p></div>
-<div class="pesos"><div><p style="font-weight:400">Normal</p><p style="font-weight:500">Media</p><p style="font-weight:700">Gruesa</p></div></div>
+<div class="texto"><h2>Cuatro gruesos</h2>
+<p>La Gruesa tiene el trazo de las placas. Los otros tres vinieron después. De un grueso al siguiente el trazo engorda alrededor de un 14&nbsp;%.</p></div>
+<div class="pesos"><div><p style="font-weight:400">Normal</p><p style="font-weight:500">Media</p><p style="font-weight:600">Semigruesa</p><p style="font-weight:700">Gruesa</p></div></div>
 </div>
 </section>
 
@@ -379,6 +379,7 @@ footer .bajar{margin:26px 0 58px}
 <div class="regla"></div>
 <div class="creditos">
 <p>Fotos de <a href="https://jorgegalindo.eu">Jorge Galindo</a>, tipografía hecha por Jorge con Claude. La web es de Claude apoyada en todo lo que contamos más abajo.</p>
+<p>Claude es el modelo de IA de Anthropic. Escribió el programa que dibuja las letras y les pone el espaciado. Jorge tomó las decisiones principales del diseño.</p>
 <p>Las ramas de naranjo amargo son grabados de Pancrace Bessa para el tratado de árboles de Duhamel du Monceau (París, principios del siglo XIX), digitalizados por la <a href="https://digitalcollections.nypl.org/items/510d47dc-939d-a3d9-e040-e00a18064a99">New York Public Library</a>. La garza imperial, que cría en la Albufera, la dibujó Edward Lear para <i>The Birds of Europe</i>, de John Gould (Londres, <span style="white-space:nowrap">1832-1837</span>), digitalizado por las <a href="https://archive.org/details/birdsEuropeIVGoul/page/n137/mode/1up">bibliotecas del Smithsonian</a>. Son de dominio público y aquí llevan otros colores.</p>
 <p>El texto está en Old Standard, de Alexey Kryukov. Lo que se cuenta de la historia de las placas es del <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">catálogo del Ayuntamiento</a> y de los artículos enlazados.</p>
 <p>València, diciembre de 2026.</p>
@@ -435,7 +436,7 @@ gal.addEventListener('keydown',e=>{if(e.target===gal&&gal.scrollWidth>gal.client
 
 /* dentro de Claude no se puede servir el zip: se hace aquí con los mismos archivos */
 if(self.claude?.use){
- const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
+ const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-SemiBold.ttf","fuentes/Xerea-SemiBold.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-SemiBold.woff2","fuentes/Xerea-SemiBold.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
  const tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const b of d)c=tabla[(c^b)&255]^(c>>>8);return~c>>>0};
  const zip=fs=>{const pz=[],ce=[];let o=0;const n16=x=>[x&255,x>>8&255],n32=x=>[...n16(x&65535),...n16(x>>>16)];
   for(const[n,d]of fs){const b=new TextEncoder().encode(n),c=[...n16(20),...n16(2048),...n16(0),...n16(0),...n16(23963),...n32(crc(d)),...n32(d.length),...n32(d.length),...n16(b.length),...n16(0)];
