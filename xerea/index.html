@@ -7,6 +7,9 @@
 <meta name="description" content="Una tipografía libre, sacada de las placas azules de las calles de València.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://jorgegalindo.eu/xerea/">
+<link rel="alternate" hreflang="es" href="https://jorgegalindo.eu/xerea/">
+<link rel="alternate" hreflang="ca" href="https://jorgegalindo.eu/xerea/val/">
+<link rel="alternate" hreflang="x-default" href="https://jorgegalindo.eu/xerea/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://jorgegalindo.eu/xerea/">
@@ -54,6 +57,11 @@ nav{position:relative;z-index:3;width:100%;max-width:1184px;display:flex;justify
 nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
 nav a:hover{text-decoration:underline}
 @media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
+/* cas / val: arriba a la derecha; en el móvil, debajo del menú, que ya ocupa todo el ancho */
+.idioma{position:absolute;z-index:3;top:0;right:calc(var(--m) - 4px);font-size:18px;white-space:nowrap}
+.idioma a,.idioma b{display:inline-block;padding:13px 4px}
+.idioma a{text-decoration:none}.idioma a:hover{text-decoration:underline}
+@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw)}.idioma a,.idioma b{padding:1px 4px 14px}}
 .lamina{position:relative;width:min(100%,500px,51.5svh);aspect-ratio:1/1.1;margin:auto auto 0}
 .lamina img{position:absolute;height:auto;pointer-events:none}
 .letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
@@ -196,6 +204,7 @@ footer .bajar{margin:26px 0 58px}
 <header class="portada" id="arriba">
 <h1 class="oculto">Xerea</h1>
 <nav aria-label="Secciones"><a href="#historia">La historia</a><a href="#laminas">Las láminas</a><a href="#fotos">Las fotos</a><a href="#licencia">Descargar</a></nav>
+<div class="idioma" role="group" aria-label="Idioma"><b aria-current="true"><span aria-hidden="true">cas</span><span class="oculto">Castellano</span></b>/<a href="val/" hreflang="ca" lang="ca-valencia"><span aria-hidden="true">val</span><span class="oculto">Valencià</span></a></div>
 <div class="lamina">
 <img class="b" src="img/rama-b-1100.webp" srcset="img/rama-b-620.webp 620w,img/rama-b-1100.webp 1100w" sizes="(min-width:900px) 480px,76vw" width="1100" height="1574" alt="">
 <img class="a" src="img/rama-a-1100.webp" srcset="img/rama-a-620.webp 620w,img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 460px,64vw" width="1100" height="1710" alt="">
@@ -412,7 +421,7 @@ const mide=t=>{lienzo.textContent=t;return lienzo.getBoundingClientRect().width}
 const tilde=t=>/[\u0300-\u030c]/.test(t.normalize('NFD'));
 function repartos(p,n){if(n===1)return[[p.join(' ')]];const r=[];for(let i=1;i<=p.length-n+1;i++)for(const q of repartos(p.slice(i),n-1))r.push([p.slice(0,i).join(' '),...q]);return r}
 function pon(){
- const e=texto.value.trim().replace(/\s+/g,' ').replace(/^calle (?=.)/i,''),t=e||'Xerea',p=t.split(' '),A=placa.clientHeight,W=placa.clientWidth*.84,H=A*(e?.53:.8);lienzo.style.fontWeight=peso;
+ const e=texto.value.trim().replace(/\s+/g,' ').replace(/^(calle|carrer) (?=.)/i,''),t=e||'Xerea',p=t.split(' '),A=placa.clientHeight,W=placa.clientWidth*.84,H=A*(e?.53:.8);lienzo.style.fontWeight=peso;
  const m=new Map(),an=s=>{if(!m.has(s))m.set(s,mide(s));return m.get(s)};let mejor=[0,[t],.9];
  for(let n=1;n<=Math.min(p.length,4);n++)for(const q of repartos(p,n)){const alto=q.slice(1).some(tilde)?1.04:.9,k=Math.min(W/Math.max(...q.map(an))*100,H/(.7+(n-1)*alto+(tilde(q[0])?.17:0)));if(k>mejor[0])mejor=[k,q,alto]}
  lienzo.textContent='';puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso;
@@ -424,6 +433,13 @@ const mira=new ResizeObserver(pon);mira.observe(placa);document.fonts.ready.then
 
 /* si se llega con un enlace a una sección, se vuelve a ella cuando la letra ya está puesta y nada se mueve */
 const salta=()=>location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});document.fonts.ready.then(salta);
+
+/* al cambiar de idioma se queda todo como estaba: el sitio de la página, lo escrito y el grueso */
+const donde=()=>[...document.querySelectorAll('section,h2,h3,p,figure,li')].filter(e=>e.getClientRects().length);
+document.querySelector('.idioma a').addEventListener('click',()=>{const E=donde(),i=scrollY<80?-1:E.findLastIndex(e=>e.getBoundingClientRect().top<80);
+ try{sessionStorage.setItem('xerea-idioma',JSON.stringify({i,y:E[i]?.getBoundingClientRect().top,t:texto.value,w:peso,h:Date.now()}))}catch{}});
+let viene;try{viene=JSON.parse(sessionStorage.getItem('xerea-idioma'));sessionStorage.setItem('xerea-idioma','null')}catch{}
+if(viene&&Date.now()-viene.h<2e4)self.deOtroIdioma=viene;
 
 /* las fotos */
 const gal=$('galeria'),visor=$('visor');let v=0;
@@ -437,9 +453,11 @@ visor.addEventListener('close',()=>{const b=gal.children[v];b.focus({preventScro
 const corre=s=>gal.scrollBy({left:s*gal.clientWidth*.9,behavior:'smooth'});$('atras').onclick=()=>corre(-1);$('alante').onclick=()=>corre(1);
 gal.addEventListener('keydown',e=>{if(e.target===gal&&gal.scrollWidth>gal.clientWidth&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();corre(e.key==='ArrowLeft'?-1:1)}});
 
+if(self.deOtroIdioma){const{i,y,t,w}=deOtroIdioma,vuelve=()=>{const e=donde()[i];if(e)scrollBy({top:e.getBoundingClientRect().top-y,behavior:'instant'})};if(t)texto.value=t;grueso(w);vuelve();document.fonts.ready.then(vuelve)}
+
 /* dentro de Claude no se puede servir el zip: se hace aquí con los mismos archivos */
 if(self.claude?.use){
- const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-SemiBold.ttf","fuentes/Xerea-SemiBold.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-SemiBold.woff2","fuentes/Xerea-SemiBold.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
+ const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","fuentes/LEEME.txt"],["Xerea/LLIG-ME.txt","fuentes/LLIG-ME.txt"],["Xerea/OFL.txt","fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-SemiBold.ttf","fuentes/Xerea-SemiBold.ttf"],["Xerea/Xerea-Variable.ttf","fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-SemiBold.woff2","fuentes/Xerea-SemiBold.woff2"],["Xerea/web/Xerea-Variable.woff2","fuentes/Xerea-Variable.woff2"]]/*FIN*/;
  const tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const b of d)c=tabla[(c^b)&255]^(c>>>8);return~c>>>0};
  const zip=fs=>{const pz=[],ce=[];let o=0;const n16=x=>[x&255,x>>8&255],n32=x=>[...n16(x&65535),...n16(x>>>16)];
   for(const[n,d]of fs){const b=new TextEncoder().encode(n),c=[...n16(20),...n16(2048),...n16(0),...n16(0),...n16(23963),...n32(crc(d)),...n32(d.length),...n32(d.length),...n16(b.length),...n16(0)];
@@ -453,7 +471,7 @@ if(self.claude?.use){
 }
 </script>
 <script>
-if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)&&!navigator.webdriver){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
+if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)&&!navigator.webdriver&&!self.deOtroIdioma){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
  const manda=q=>fetch('https://xerea-visitas.vercel.app/'+(yo?'yo':'otro')+q,{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{}),G=['pointerdown','pointermove','touchstart','wheel','keydown'];
  const toca=e=>{if(!e.isTrusted)return;G.forEach(g=>removeEventListener(g,toca));manda('-toca')};
  const abre=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',abre);manda('');G.forEach(g=>addEventListener(g,toca,{passive:true}))};

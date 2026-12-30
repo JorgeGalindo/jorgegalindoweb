@@ -474,6 +474,14 @@ regla.addEventListener('input', () => grueso(+regla.value));
 botones.forEach(b => b.addEventListener('click', () => grueso(+b.dataset.w)));
 /* si se llega con un enlace a una lámina, se vuelve a ella cuando la letra ya está puesta y nada se mueve */
 document.fonts.ready.then(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'}); });
+/* al cambiar de idioma se queda todo como estaba: el sitio de la página, el grueso, la pareja y el dibujo elegido */
+const donde = () => $$('section, h2, p, figure').filter(e => e.getClientRects().length);
+$('.idioma a').addEventListener('click', () => {
+  const E = donde(), i = scrollY < 80 ? -1 : E.findLastIndex(e => e.getBoundingClientRect().top < 80);
+  try { sessionStorage.setItem('xerea-laminas', JSON.stringify({i, y: E[i]?.getBoundingClientRect().top, w: peso, p: pareja, n: elegido, h: Date.now()})); } catch {}
+});
+let viene; try { viene = JSON.parse(sessionStorage.getItem('xerea-laminas')); sessionStorage.setItem('xerea-laminas', 'null'); } catch {}
+if (!viene || Date.now() - viene.h > 2e4) viene = null;
 const pedido = +new URLSearchParams(location.search).get('grueso');
 if (papel) {                                             // cada lámina se encoge hasta que cabe en su hoja
   grueso(700); figs.forEach(pinta); rellena(); $$('[aria-pressed=true]', rejilla).forEach(x => x.setAttribute('aria-pressed', false));
@@ -484,6 +492,8 @@ if (papel) {                                             // cada lámina se enco
 else {
   const ve = new IntersectionObserver(L => { for (const x of L) x.isIntersecting ? cerca.add(x.target) : cerca.delete(x.target); refresca(); }, {rootMargin: '500px'});
   [...figs, rejilla].forEach(f => ve.observe(f)); new ResizeObserver(refresca).observe($('#laminas'));
-  grueso(pedido >= 400 && pedido <= 700 ? pedido : 700); figs.forEach(pinta); rellena();
+  if (viene) { pareja = viene.p; $(`[data-n="${viene.n}"]`, rejilla)?.click(); }
+  grueso(viene?.w ?? (pedido >= 400 && pedido <= 700 ? pedido : 700)); figs.forEach(pinta); rellena();
+  if (viene) { const vuelve = () => { const e = donde()[viene.i]; if (e) scrollBy({top: e.getBoundingClientRect().top - viene.y, behavior: 'instant'}); }; vuelve(); document.fonts.ready.then(vuelve); }
 }
 }

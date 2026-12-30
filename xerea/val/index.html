@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<!-- Esta página la hace taller/valencia.py con la que está en castellano. No se toca a mano. -->
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<title>Xerea, una tipografia de València</title>
+<meta name="claude:search" content="Pàgina de presentació i descàrrega de Xerea, una tipografia lliure de majúscules treta de les plaques blaves de ceràmica dels carrers de València. Es prova escrivint sobre una placa i es descarrega en quatre gruixos. Després conta com la van fer Jorge Galindo i Claude: les fotos, un plànol amb els carrers, els cinc tipus de lletra, les 796 lletres retallades, el que canvia en dibuixar-les, altres lletres que hi ha al costat de les plaques i altres fonts inspirades en elles. Enllaça una segona pàgina, lamines/, amb tretze làmines tècniques del dibuix. Colors blau i taronja pastel, amb làmines de taronger i un agró roig del segle XIX.">
+<meta name="description" content="Una tipografia lliure, treta de les plaques blaves dels carrers de València.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://jorgegalindo.eu/xerea/val/">
+<link rel="alternate" hreflang="es" href="https://jorgegalindo.eu/xerea/">
+<link rel="alternate" hreflang="ca" href="https://jorgegalindo.eu/xerea/val/">
+<link rel="alternate" hreflang="x-default" href="https://jorgegalindo.eu/xerea/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:url" content="https://jorgegalindo.eu/xerea/val/">
+<meta property="og:title" content="Xerea, una tipografia de València">
+<meta property="og:description" content="Una tipografia lliure, treta de les plaques blaves dels carrers de València.">
+<meta property="og:image" content="https://jorgegalindo.eu/xerea/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un agró roig dret sobre una placa blava que diu Xerea, entre branques de taronger.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7d9bd">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<link rel="preload" href="../letras/xerea.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Azul de las placas, naranja de las paredes y los naranjos, cielo claro. Títulos en Xerea; texto en Old Standard, una letra de imprenta del XIX. */
+@font-face{font-family:Xerea;src:url(../letras/xerea.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-negra.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Old Standard";src:url(../letras/oldstandard-cursiva.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--tinta:#1c2670;--placa:#1f2c86;--cielo:#d5e5f2;--pared:#f7d9bd;--naranja:#e2812f;--clara:#f0994a;--teja:#a34610;--blanco:#fbfdff;--g:clamp(16px,2vw,28px);--m:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--tinta);font:19px/1.5 "Old Standard","Old Standard TT",Didot,"Bodoni 72",serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--teja)}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
+h2,h3,.x{font-family:Xerea,Impact,sans-serif;text-transform:uppercase}
+h2{font-weight:700;font-size:clamp(52px,8.4vw,108px);line-height:.94;text-wrap:balance}
+h2+p{margin-top:.9em}
+p+p{margin-top:.8em}
+figcaption{font-style:italic;font-size:17px;line-height:1.4;margin-top:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.malla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,4vw,56px);max-width:1296px;margin-inline:auto;padding-inline:var(--m)}
+.malla>*{grid-column:1/-1}
+.franja{padding-block:clamp(60px,8.5vw,128px)}
+.pared{background:var(--pared)}.cielo{background:var(--cielo)}.placas{background:var(--placa);color:var(--blanco)}
+
+/* portada */
+.portada{background:var(--pared);min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:0 20px 28px;overflow:clip;position:relative}
+nav{position:relative;z-index:3;width:100%;max-width:1184px;display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:18px}
+nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+@media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
+/* cas / val: arriba a la derecha; en el móvil, debajo del menú, que ya ocupa todo el ancho */
+.idioma{position:absolute;z-index:3;top:0;right:calc(var(--m) - 4px);font-size:18px;white-space:nowrap}
+.idioma a,.idioma b{display:inline-block;padding:13px 4px}
+.idioma a{text-decoration:none}.idioma a:hover{text-decoration:underline}
+@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw)}.idioma a,.idioma b{padding:1px 4px 14px}}
+.lamina{position:relative;width:min(100%,500px,51.5svh);aspect-ratio:1/1.1;margin:auto auto 0}
+.lamina img{position:absolute;height:auto;pointer-events:none}
+.letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
+.placa{position:absolute;inset:0;background:var(--placa);border-radius:3px;box-shadow:0 1px 0 #ffffff55 inset,0 0 0 1.5px #16206a,0 14px 30px -12px #1c267088;display:grid;place-content:center;cursor:text;overflow:hidden}
+/* «calle», con la letra que lleva en las placas, solo cuando se escribe. La dibuja taller/calle.py */
+.calle{display:none;position:absolute;top:12.5%;left:0;width:100%;height:13%;fill:var(--blanco)}.escrita .calle{display:block}
+.placa span{display:block;position:relative;font:700 23vw/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
+.b{left:-26%;top:-2%;width:76%;transform:rotate(-14deg)}
+.a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
+.garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
+.probar{display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;margin-top:26px;width:min(100%,500px);position:relative}
+.probar input{flex:1 1 0;min-width:0;height:50px;border:0;border-bottom:1.5px solid var(--tinta);background:#ffffff80;padding:3px 14px 0}
+.probar input::placeholder{color:var(--tinta);opacity:.72;font-style:italic}
+.gruesos{display:flex;order:1;flex:1 1 100%;justify-content:space-between}
+.gruesos button{height:50px;padding:5px 10px 0;font-family:Xerea,Impact,sans-serif;font-size:21px;line-height:1;text-transform:uppercase;border-bottom:1.5px solid transparent}
+.gruesos button[aria-pressed=true]{background:#ffffff80;border-color:var(--tinta)}
+.bajar{display:inline-block;background:var(--placa);color:var(--blanco);font:700 25px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:16px 28px 9px;height:50px;border-radius:2px;text-decoration:none;position:relative}
+.bajar:hover{background:#16206a;color:var(--blanco)}
+.probar .bajar{padding-inline:20px;flex:none}
+.que{font-size:17px;line-height:1.35;text-align:center;max-width:30em;text-wrap:balance;margin:20px 0 auto;position:relative}
+.que em{display:block;margin-top:3px}
+@media(max-width:380px){.gruesos button{padding-inline:6px}.probar .bajar{padding-inline:14px}}
+@media(min-width:900px){
+.lamina{width:min(1080px,96vw,max(560px,(100svh - 246px)*1.8));aspect-ratio:1/.555}/* 246 px: lo que ocupa lo demás de la portada */
+.letrero{left:31%;width:38%;top:45.5%}.placa span{font-size:132px}
+.b{left:-4%;top:-9%;width:45%;transform:rotate(-24deg)}
+.a{right:-3%;top:-14%;width:42%;transform:rotate(26deg)}
+.garza{left:18%;width:64%}
+.que{font-size:20px;margin-top:22px;max-width:none}
+.probar{width:auto;margin-top:36px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos{order:0;flex:none}.gruesos button{padding-inline:12px}.probar .bajar{padding-inline:28px;flex:none}}
+
+/* persiguiendo letras: el título, a todo lo ancho */
+.persigue h2{font-size:22vw;line-height:.9}
+.titulo{container-type:inline-size}.titulo h2{font-size:24.6cqw}
+.franja .texto{max-width:36em}.franja .ancho{max-width:none}.ancho p{max-width:36em}
+@media(min-width:900px){.seguido{white-space:nowrap}}
+@media(min-width:900px){body{font-size:20px}}
+@media(min-width:760px){
+.titulo h2{font-size:15.7cqw;white-space:nowrap}
+.persigue .texto{grid-column:1/6;grid-row:2}.persigue .foto{grid-column:1/6;grid-row:3;align-self:end}
+.persigue .plano{grid-column:6/-1;grid-row:2/4;padding-left:var(--g);display:flex;flex-direction:column;contain:size}
+.persigue{grid-template-rows:auto auto 1fr}.plano picture{flex:1;position:relative}.plano img{position:absolute;inset:0;height:100%;object-fit:cover}}
+
+/* las placas: foto a sangre */
+.doble{display:grid}
+.doble>img{height:100%;object-fit:cover;aspect-ratio:1}
+.doble>div{padding:clamp(52px,7vw,104px) var(--m)}
+@media(min-width:760px){.doble{grid-template-columns:1fr 1fr;align-items:center}.doble>div{padding-inline:clamp(28px,6vw,96px) max(var(--m),calc((100vw - 1296px)/2 + var(--m)))}}
+
+/* cinco letras */
+.cinco{list-style:none;padding:0;display:grid;gap:36px var(--g)}
+.cinco li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:20px;align-items:start}
+.cinco .f{aspect-ratio:1;object-fit:cover}
+.cinco .s{width:auto;max-width:100%;height:96px;margin-bottom:14px}
+.cinco h3{font-weight:700;font-size:28px;line-height:1}
+.cinco small{font-size:17px;font-style:italic;display:block;margin:2px 0 6px}
+.cinco p{line-height:1.4}
+@media(min-width:1000px){.cinco{grid-template-columns:repeat(5,minmax(0,1fr))}.cinco li{display:block}.cinco .s{height:clamp(90px,9.1vw,132px);margin:22px 0 18px}.cinco h3{font-size:32px}.cinco p{font-size:18px}}
+
+/* figuras con un dibujo encima */
+.encima{position:relative}.encima img+img{position:absolute;inset:0}
+.tres{display:grid;gap:30px var(--g)}
+@media(min-width:760px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:759px){.tres{gap:12px}.tres .encima{aspect-ratio:1100/415;overflow:hidden}.tres .encima img{position:absolute;inset:auto 0 0}}
+.frente{display:grid;gap:30px var(--g)}
+@media(min-width:760px){.frente{grid-template-columns:minmax(0,1fr) minmax(0,1.7335fr)}}
+.todas{padding-block:clamp(36px,5vw,72px)}
+.todas img{max-width:none}
+.todas figcaption{margin-top:28px}
+
+/* de la placa a la letra */
+.notas{display:grid;gap:26px var(--g)}.notas p{margin:0}.notas.fuentes h3{margin-bottom:14px}.fuentes u{text-decoration:underline 2px var(--naranja);text-underline-offset:.22em}
+.notas h3,.lic h3{font-weight:700;font-size:28px;line-height:1.02;margin-bottom:8px}
+@media(min-width:900px){.notas{grid-template-columns:repeat(3,minmax(0,1fr))}.notas h3,.lic h3{font-size:32px}.notas p{max-width:24em}}
+
+/* alfabeto */
+.abc{container-type:inline-size;font:700 16px/1 Xerea,Impact,sans-serif;text-align:center}
+.abc div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.16em 0;font-size:16cqw}
+.abc div+div{grid-template-columns:repeat(10,minmax(0,1fr));margin-top:.16em}
+.abc i{font-style:normal;color:var(--naranja)}.abc .dos{display:none}
+@media(min-width:760px){.abc .uno{display:none}.abc .dos{display:flex;justify-content:space-between;font-size:12.3cqw}}
+
+/* gruesos */
+.pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:28.4cqw;line-height:.94}
+.pesos p{margin:0}
+@media(min-width:760px){.pesos div{font-size:9.6cqw;flex-wrap:nowrap}}
+
+/* las láminas: la palabra con sus puntos. El dibujo tiene un margen para la curvatura, y las letras siguen la rejilla */
+.plancha{margin-block:-8px}.plancha img{max-width:none;width:104.571%;margin-left:-2.286%}@media(min-width:760px){.plancha{margin-block:-20px}.plancha img{width:103.378%;margin-left:-1.689%}}
+.placas a:hover{color:var(--clara)}.placas .bajar{background:var(--blanco);color:var(--placa)}.placas .bajar:hover{background:var(--cielo);color:var(--placa)}
+
+/* al lado de las placas: una foto grande y cuatro recortes que comparten sus renglones */
+.lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--g)}
+.lado figure:first-child{grid-column:1/-1}
+.lado figure+figure img{aspect-ratio:4/5;object-fit:cover}
+@media(min-width:760px){.lado{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr auto 1fr auto;row-gap:0}
+.lado figure{display:grid;grid-template-rows:subgrid;grid-row:span 2}.lado figure:first-child{grid-column:1/3;grid-row:1/5}
+.lado figure:first-child img{grid-row:1/4}.lado figure:first-child figcaption{grid-row:4}
+.lado figure+figure img{aspect-ratio:auto;height:0;min-height:100%}.lado figure:nth-child(-n+3) figcaption{margin-bottom:var(--g)}.lado figure:first-child figcaption{margin-bottom:0}}
+
+/* el nombre */
+.nombre{position:relative;overflow:clip;display:flow-root}.nombre .texto{position:relative;z-index:1}
+@media(max-width:899px){.nombre{padding-bottom:0}.nombre .rama{width:min(98vw,600px);margin:26px -4vw calc(-1*min(54vw,330px)) auto}}
+@media(min-width:900px){.nombre .texto{grid-column:1/7}.nombre .rama{position:absolute;width:min(50vw,680px);right:max(-3vw,calc((100vw - 1296px)/2 - 60px));top:-130px;transform:rotate(10deg)}}
+
+/* las fotos */
+.galeria{display:grid;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;grid-auto-columns:31vw;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--m);scroll-padding-inline:var(--m);-webkit-overflow-scrolling:touch}
+.galeria button{aspect-ratio:1;scroll-snap-align:start;display:block;width:100%}
+.galeria img{height:100%;object-fit:cover}
+.galeria .fin{background:var(--naranja);display:grid;place-content:center;text-align:center;aspect-ratio:1;container-type:inline-size}.fin span{font:700 20cqw/.96 Xerea,Impact,sans-serif;text-transform:uppercase}
+.mover{display:flex;gap:8px;padding-inline:var(--m);margin-top:12px}
+.mover button,.visor button{min-width:52px;height:48px;font:500 30px/1 Xerea,Impact,sans-serif;padding-top:4px;border:1.5px solid currentColor}
+@media(min-width:700px){.galeria{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:0;padding:0}.mover{display:none}.galeria button:hover img{filter:brightness(1.08)}}
+@media(min-width:1000px){.galeria{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.visor{border:0;padding:0;margin:auto;background:var(--blanco);color:var(--tinta);width:min(94vw,calc((100dvh - 120px)*.75));max-width:none;max-height:none}
+.visor::backdrop{background:#1c2670e6}
+.visor img{aspect-ratio:3/4;object-fit:cover;background:var(--cielo)}
+.visor div{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:10px 10px 10px 16px}
+#vcerrar{font-size:46px;line-height:.72}
+.visor p{line-height:1.2;margin:0}.visor small{display:block;font-style:italic;font-size:16px}
+
+/* signos y licencia */
+.signos{font:700 clamp(31px,8.6vw,62px)/1.3 Xerea,Impact,sans-serif;overflow-wrap:anywhere;letter-spacing:.05em}
+.otras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
+.otras b{font:700 clamp(66px,20.5vw,176px)/.92 Xerea,Impact,sans-serif;display:flex;gap:.12em}.otras b i{font-style:normal;color:var(--naranja)}
+
+/* final */
+footer{background:var(--pared);text-align:center;overflow:clip;position:relative}
+footer .malla{max-width:900px;row-gap:0;justify-items:center}
+footer .ramita{width:min(64vw,330px);margin-bottom:-30px;position:relative;z-index:1}
+footer .regla{width:100%;height:7px;border-top:3px solid var(--tinta);border-bottom:1px solid var(--tinta);margin-bottom:34px}
+.lic{font-size:20px;max-width:32em}.lic p{text-wrap:balance}
+footer .bajar{margin:26px 0 58px}
+.creditos{font-size:17px;line-height:1.5;max-width:40em;text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* en valenciano */
+nav{gap:clamp(14px,3vw,30px)}
+@media(max-width:480px){nav{font-size:min(18px,4.2vw);gap:0}}
+h3{word-spacing:.12em}
+.titulo h2{font-size:29.2cqw}
+@media(min-width:760px){.titulo h2{font-size:16.6cqw}}
+</style>
+</head>
+<body>
+
+<header class="portada" id="arriba">
+<h1 class="oculto">Xerea</h1>
+<nav aria-label="Seccions"><a href="#historia">La història</a><a href="#lamines">Les làmines</a><a href="#fotos">Les fotos</a><a href="#llicencia">Descarregar</a></nav>
+<div class="idioma" role="group" aria-label="Idioma"><a href="../" hreflang="es" lang="es"><span aria-hidden="true">cas</span><span class="oculto">Castellano</span></a>/<b aria-current="true"><span aria-hidden="true">val</span><span class="oculto">Valencià</span></b></div>
+<div class="lamina">
+<img class="b" src="../img/rama-b-1100.webp" srcset="../img/rama-b-620.webp 620w,../img/rama-b-1100.webp 1100w" sizes="(min-width:900px) 480px,76vw" width="1100" height="1574" alt="">
+<img class="a" src="../img/rama-a-1100.webp" srcset="../img/rama-a-620.webp 620w,../img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 460px,64vw" width="1100" height="1710" alt="">
+<div class="letrero">
+<div class="placa" id="placa"><svg class="calle" viewBox="0 0 3274 700" role="img" aria-label="Carrer"><path d="M522 224L522 200C522 70 444.3 0 300 0L235 0C82.2 0 0 81.2 0 232L0 468C0 618.8 82.2 700 235 700L300 700C444.3 700 522 630 522 500L522 476L400 476C400 538.4 372.7 572 322 572L266 572C216.6 572 190 549.6 190 508L190 192C190 150.4 216.6 128 266 128L322 128C372.7 128 400 161.6 400 224ZM543 700L763 0L877 0L1129 700L944 700L899 583L691.5 583L655 700ZM784.3 285.2L722.3 484L860.8 484ZM1189 700L1189 0L1485 0C1589 0 1645 52.5 1645 150L1645 230C1645 285.9 1630.3 326.5 1603 346C1636.8 361.6 1655 395.9 1655 444L1655 700L1473 700L1473 468C1473 421.9 1454.8 405.4 1421 421L1379 440L1379 700ZM1379 128L1379 310L1421 291C1454.8 275.4 1473 247.1 1473 210L1473 182C1473 146.9 1454.1 128 1419 128ZM1739 700L1739 0L2035 0C2139 0 2195 52.5 2195 150L2195 230C2195 285.9 2180.3 326.5 2153 346C2186.8 361.6 2205 395.9 2205 444L2205 700L2023 700L2023 468C2023 421.9 2004.8 405.4 1971 421L1929 440L1929 700ZM1929 128L1929 310L1971 291C2004.8 275.4 2023 247.1 2023 210L2023 182C2023 146.9 2004.1 128 1969 128ZM2289 700L2289 0L2738 0L2738 128L2475 128L2475 259L2634 259L2634 367L2475 367L2475 572L2738 572L2738 700ZM2808 700L2808 0L3104 0C3208 0 3264 52.5 3264 150L3264 230C3264 285.9 3249.3 326.5 3222 346C3255.8 361.6 3274 395.9 3274 444L3274 700L3092 700L3092 468C3092 421.9 3073.8 405.4 3040 421L2998 440L2998 700ZM2998 128L2998 310L3040 291C3073.8 275.4 3092 247.1 3092 210L3092 182C3092 146.9 3073.1 128 3038 128Z"/></svg><span id="puesto">Xerea</span></div>
+<img class="garza" src="../img/garza-900.webp" srcset="../img/garza-480.webp 480w,../img/garza-900.webp 900w" sizes="(min-width:900px) 264px,205px" width="900" height="995" alt="">
+</div>
+</div>
+<div class="probar">
+<label class="oculto" for="texto">Text de la placa</label>
+<input id="texto" type="text" maxlength="60" placeholder="Escriu ací" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+<div class="gruesos" role="group" aria-label="Gruix"><button type="button" data-w="400" style="font-weight:400" aria-pressed="false">Fina</button><button type="button" data-w="500" style="font-weight:500" aria-pressed="false">Normal</button><button type="button" data-w="600" style="font-weight:600" aria-pressed="false">Mitjana</button><button type="button" data-w="700" style="font-weight:700" aria-pressed="true">Grossa</button></div>
+<a class="bajar" href="../Xerea.zip" download aria-label="Descarregar Xerea">Descarregar</a>
+</div>
+<p class="que">Una tipografia lliure, treta de les plaques blaves dels carrers de València. <em>Feta per Jorge Galindo + Claude.</em></p>
+</header>
+
+<main>
+<section class="franja" id="historia">
+<div class="malla persigue">
+<div class="titulo"><h2>Perseguint lletres</h2></div>
+<div class="texto">
+<p>Mentre passejàvem pels carrers de València durant el Nadal de 2026, a Catalina i a mi ens va vindre una idea: recuperar en forma de tipografia usable la que s’emprava en les plaques blaves que porten els noms d’eixos mateixos carrers en el centre (les de ceràmica, de mitjan segle passat). Vam reunir 53 fotos, quasi totes de Ciutat Vella, i una més d’una fletxa.</p>
+<p>Claude ens va acompanyar en açò i la tipografia l’he feta amb ell. Un dot de ChatGPT ens anava fent la ruta per a caçar les lletres que ens faltaven.</p>
+</div>
+<figure class="foto"><img src="../img/fotos/perdiz-g.webp" width="1100" height="1467" alt="Placa blava del carrer de la Perdiu en un cantó de parets ocre i rosa. Davall n’hi ha una altra, blanca amb lletres blaves, que diu «Manzana 166»." loading="lazy"><figcaption>Carrer de la Perdiu. Davall de la placa blava queda una de les de lletres blaves sobre blanc, amb el número de l’illa de cases.</figcaption></figure>
+<figure class="plano"><picture><source media="(min-width:900px)" srcset="../img/plano-val.svg"><img src="../img/plano-movil.svg" width="1180" height="1570" alt="Plànol del centre de València amb els carrers de les plaques en taronja i el barri de la Xerea ombrejat." loading="lazy"></picture><figcaption>Els 49 carrers de les plaques. En taronja clar, el barri de la Xerea. Plànol: © col·laboradors d’<a href="https://www.openstreetmap.org/copyright/ca">OpenStreetMap</a>.</figcaption></figure>
+</div>
+</section>
+
+<section class="cielo doble">
+<img src="../img/fotos/vidal-g.webp" width="1100" height="1467" alt="Placa blava del carrer de Vidal, amb les lletres blanques en relleu, sobre una paret taronja." loading="lazy">
+<div>
+<h2>Les plaques</h2>
+<p>Són de ceràmica, amb les lletres en relleu. L’Ajuntament en té <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">304 en el seu catàleg</a>, de nou tipus. Les més antigues són de l’últim terç del segle XVIII i porten les lletres en blau sobre blanc.</p>
+<p>En el primer terç del segle XX els colors es van invertir, perquè un concurs de 1902 demanava que els rètols es veren i es llegiren millor. Les més esteses, de lletres blanques sobre blau, es van col·locar entre 1940 i 1970.</p>
+<p>No sabem de quin any és cada una de les que vam fotografiar.</p>
+</div>
+</section>
+
+<section class="franja">
+<div class="malla">
+<div class="texto"><h2>Cinc lletres</h2>
+<p>Amb les fotos juntes es veu que no totes les plaques porten la mateixa lletra. En vam trobar cinc, que es distingixen sobretot per la A i la R. Xerea ix de la primera, la que més es repetix (i la meua favorita).</p>
+<p>Hi ha més tipus: la placa blava del <a href="https://commons.wikimedia.org/wiki/File:Fotos_relacionadas_con_Salvador_Pau_11.jpg">carrer de la Bosseria</a>, per exemple, porta serifs. No sabem a què es deu la variació, i fins i tot en un mateix carrer pot haver-hi dos lletres distintes, com en Hernán Cortés o en Santa Eulàlia. El dissenyador Juan Nava creu que <a href="https://valenciaplaza.com/la-valencia-sin-letra-que-tipografia-deberia-definir-la-comunicacion-de-la-ciutat">potser depenia del proveïdor</a>. Tomás Gorria conta en <a href="https://dissenycv.es/una-historia-escrita-al-reves/">DissenyCV</a> que les de la A redona venen d’un concurs de 1943, que va impulsar l’arquitecte major de la ciutat, Javier Goerlich.</p></div>
+<ol class="cinco" id="cinco"></ol>
+</div>
+</section>
+
+<section class="franja pared">
+<div class="malla">
+<div class="texto"><h2>Tres amples</h2>
+<p>Quasi totes les plaques tenen la mateixa forma, així que la lletra s’estretix quan el nom és llarg. La E de Perdiu és el doble d’ampla que la de Venerables.</p>
+<p>Vam provar els tres amples i només funcionava el major. En les plaques de lletra estreta els traços horitzontals són més del doble de grossos que els verticals. Xerea ix de les quatre de lletra ampla: Perdiu, Edeta, Escoles del Temple i Boix.</p></div>
+<div class="tres" id="tres"></div>
+</div>
+</section>
+
+<section class="franja">
+<div class="malla">
+<div class="texto"><h2>796 lletres</h2>
+<p>Quasi totes les fotos estan fetes des de baix i de costat. Un programa busca els quatre cantons de cada placa, la posa de front i retalla les lletres. Les que tapava un cable o una pegatina estan corregides a mà.</p></div>
+<div class="frente">
+<figure><div class="encima"><img src="../img/fotos/santocaliz-g.webp" width="1100" height="1467" alt="La foto del carrer del Sant Calze amb els quatre cantons de la placa marcats en taronja." loading="lazy"><img src="../img/fotos/santocaliz-esquinas.svg" alt="" loading="lazy"></div><figcaption>Carrer del Sant Calze, amb els quatre cantons marcats.</figcaption></figure>
+<figure><div class="encima"><img src="../img/placas/santocaliz.webp" width="1100" height="846" alt="La mateixa placa vista de front, amb el contorn de cada lletra en taronja." loading="lazy"><img src="../img/placas/santocaliz-letras.svg" alt="" loading="lazy"></div><figcaption>La mateixa placa de front, amb el contorn de cada lletra.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="placas todas">
+<figure class="malla"><picture><source media="(min-width:760px)" srcset="../img/letras.svg"><img src="../img/letras-movil.svg" width="350" height="505" alt="Les 796 lletres retallades de les fotos, per orde alfabètic." loading="lazy"></picture>
+<figcaption>Totes les lletres de les 53 fotos, per orde alfabètic. En taronja, les 21 de les quatre plaques de lletra ampla.</figcaption></figure>
+</section>
+
+<section class="franja cielo">
+<div class="malla">
+<div class="texto"><h2>De la placa a la lletra</h2>
+<p>La línia taronja és el contorn de la placa i la lletra blava és Xerea. El gruix dels traços, les corbes i la inclinació amb què es tanquen la R i la B són els de les plaques. Hi ha tres canvis.</p></div>
+<picture><source media="(min-width:760px)" srcset="../img/ajuste.svg"><img src="../img/ajuste-movil.svg" width="1895" height="1640" alt="Les lletres E, L, M, A, R, B, O i Z de Xerea en blau, amb el contorn de les lletres de les plaques damunt en taronja." loading="lazy"></picture>
+<div class="notas">
+<div><h3>L’ample de cada lletra</h3><p>En les plaques quasi totes mesuren el mateix. En Xerea la M és més ampla, i la E i la L, més estretes.</p></div>
+<div><h3>Les lletres redones</h3><p>La O sobreïx un poc per dalt i per baix, perquè amb la mateixa altura que la E pareix més xicoteta.</p></div>
+<div><h3>Els traços del mig</h3><p>Van a dos altures: en la E i la F, dalt; en les altres, baix. En les plaques també en són dos, però la de baix canvia d’una a l’altra.</p></div>
+</div>
+<img src="../img/alturas.svg" width="3665" height="720" alt="Les lletres E, F, A, B, G, H, P i R amb una línia al 64 % de l’altura i una altra al 36 %." loading="lazy">
+</div>
+</section>
+
+<section class="franja">
+<div class="malla">
+<div class="texto"><h2 class="seguido">Les que ens faltaven</h2>
+<p>En les 33 fotos d’este tipus no ix cap F, K, Ñ, W ni Y, i els números tampoc estan trets d’elles. Van en taronja.</p></div>
+<div class="abc" id="abc" role="img" aria-label="L’alfabet i els números de Xerea. En taronja, la F, la K, la Ñ, la W, la Y i els números."></div>
+<div class="notas">
+<div><h3>La K i la W</h3><p>Les va caçar Claude amb una idea meua. Estan en la placa de l’avinguda del Doctor Waksman, i la va trobar en Street View. La Y està en la de Polo i Peyrolón. Les tres es veuen de lluny i estan dibuixades a partir de les altres. Ens falta fotografiar les dos plaques.</p></div>
+<div><h3>La F i la Ñ</h3><p>La F ix de la E. La Ñ és una N amb la barreta de la placa de «Leña» (hui, carrer de la Llenya), que porta una altra de les cinc lletres. Els números estan dibuixats a partir de les altres.</p></div>
+<div><h3>La H, la Q i la X</h3><p>De la H només en teníem una, mig tapada per l’algeps, en Hernán Cortés. La Q només ix en xicotet, en Trinquet dels Cavallers. La X està una vegada, en Boix.</p></div>
+</div>
+</div>
+</section>
+
+<section class="franja pared">
+<div class="malla">
+<div class="texto"><h2>Quatre gruixos</h2>
+<p>La Grossa té el traç de les plaques. Els altres tres van vindre després. D’un gruix al següent el traç s’engrossix al voltant d’un 14&nbsp;%.</p></div>
+<div class="pesos"><div><p style="font-weight:400">Fina</p><p style="font-weight:500">Normal</p><p style="font-weight:600">Mitjana</p><p style="font-weight:700">Grossa</p></div></div>
+</div>
+</section>
+
+<section class="franja placas" id="lamines">
+<div class="malla">
+<div class="texto"><h2>Les làmines</h2>
+<p>Xerea està dibuixada amb un programa, que rep un gruix i torna els contorns. Les mesures estan en tretze làmines.</p>
+<p>El programa i els dibuixos també són lliures i estan en <a href="https://github.com/JorgeGalindo/xerea">GitHub</a>.</p></div>
+<a class="plancha" href="lamines/" aria-hidden="true" tabindex="-1"><picture><source media="(min-width:760px)" srcset="../img/laminas.svg" width="1224" height="557"><img src="../img/laminas-movil.svg" width="366" height="171" alt="" loading="lazy"></picture></a>
+<div><a class="bajar" href="lamines/">Vore les làmines</a></div>
+</div>
+</section>
+
+<section class="franja">
+<div class="malla">
+<div class="texto"><h2>Al costat de les plaques</h2>
+<p>En les mateixes fotos ixen altres lletres. Els números dels portals porten serifs, i les plaques blaves que vam fotografiar, no.</p></div>
+<div class="lado">
+<figure><img src="../img/fotos/relojviejo-g.webp" width="1100" height="1467" alt="Cantó del carrer del Rellotge Vell, amb un despertador al costat de la placa blava, la placa blanca de l’illa 369 dalt i un disc blau amb una fletxa blanca baix." loading="lazy"><figcaption>Carrer del Rellotge Vell. Algú ha penjat un despertador al costat de la placa. Dalt queda la de l’illa 369 i baix hi ha una fletxa.</figcaption></figure>
+<figure><img src="../img/fotos/lado-agua.webp" width="640" height="800" alt="Placa blava xicoteta que diu «Agua filtrada de alta presión»." loading="lazy"><figcaption>Aigua filtrada d’alta pressió, en la plaça del Temple.</figcaption></figure>
+<figure><img src="../img/fotos/lado-distrito.webp" width="640" height="800" alt="Taulellets que diuen «Distrito del Mar, barrio 3º, manzana 52», damunt de la placa blava del carrer de l’Ambaixador Vich." loading="lazy"><figcaption>El districte, el barri i l’illa, en taulellets. Carrer de l’Ambaixador Vich.</figcaption></figure>
+<figure><img src="../img/fotos/lado-portal.webp" width="640" height="800" alt="Placa blava amb el número 4 i davall la paraula «Accesorio»." loading="lazy"><figcaption>Un número de portal, en el carrer de Santa Eulàlia.</figcaption></figure>
+<figure><img src="../img/fotos/lado-a.webp" width="640" height="800" alt="Una A gran i negra en la paret, damunt de la placa blava del carrer de les Adoberies." loading="lazy"><figcaption>Una A, damunt de la placa de les Adoberies.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="franja cielo nombre">
+<div class="malla">
+<div class="texto"><h2>El nom</h2>
+<p>La Xerea és un barri de Ciutat Vella. Dels 49 carrers de les plaques, 18 estan en este barri.</p>
+<p>El nom és àrab. Per als geògrafs <a href="https://dialnet.unirioja.es/descarga/articulo/9074676.pdf">Joan Carles Membrado i Ghaleb Fansa</a> ve de la paraula «camí», perquè per allí s’eixia de la ciutat cap a l’est. <a href="https://oncat.iec.cat/documents/VIII/116.pdf">Joan Coromines</a> el va relacionar amb un lloc d’oració de fora de la muralla.</p></div>
+</div>
+<img class="rama" src="../img/rama-a-1100.webp" srcset="../img/rama-a-620.webp 620w,../img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 680px,78vw" width="1100" height="1710" alt="" loading="lazy">
+</section>
+
+<section class="franja" id="fotos" style="padding-bottom:0">
+<div class="malla" style="margin-bottom:clamp(28px,4vw,56px)">
+<div class="texto"><h2>Les fotos</h2>
+<p>Són 52 plaques distintes i la fletxa, ordenades pel color de la paret.</p></div>
+</div>
+<div class="galeria" id="galeria" tabindex="0" role="group" aria-label="Les fotos de les plaques"></div>
+<div class="mover"><button type="button" id="atras" aria-label="Fotos anteriors">←</button><button type="button" id="alante" aria-label="Fotos següents">→</button></div>
+</section>
+
+<section class="franja">
+<div class="malla">
+<div class="texto"><h2>Tots els signes</h2>
+<p>Xerea té només majúscules, amb accents, números, signes i fletxes. En total són 428 dibuixos, i amb ells es pot escriure en 667 llengües. La fletxa està treta de la foto.</p><p>Hi ha una altra S, una altra W i una altra Ñ, que ixen amb les opcions OpenType.</p></div>
+<p class="signos" id="signos"></p>
+<div class="otras">
+<figure><b aria-hidden="true"><span>S</span><i style="font-feature-settings:'ss01'">S</i></b><figcaption>S redona, amb ss01</figcaption></figure>
+<figure><b aria-hidden="true"><span>W</span><i style="font-feature-settings:'ss02'">W</i></b><figcaption>W encreuada, amb ss02</figcaption></figure>
+<figure><b aria-hidden="true"><span>Ñ</span><i style="font-feature-settings:'ss03'">Ñ</i></b><figcaption>Ñ amb ona, amb ss03</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="franja cielo">
+<div class="malla">
+<div class="texto ancho"><h2>No soc el primer que ha tingut esta idea</h2></div>
+<div class="notas fuentes">
+<div><h3><a href="https://dissenycv.es/una-historia-escrita-al-reves/">Carrers</a></h3><p>La va dibuixar Ramón Pérez-Colomer en 2004, en homenatge a les plaques, i la va revisar en 2014 amb Juan Nava. Ix de la mateixa lletra que Xerea, la de la A redona. La vam vore buscant precedents amb Claude una vegada que se’ns va ocórrer la idea, però no hem trobat la tipografia sencera, ni on descarregar-la.</p></div>
+<div><h3><a href="https://www.motyfo.com/calenza-font-family/">Calenza</a></h3><p>És d’Olivier Gourvat, que la va publicar en 2026 en la seua foneria francesa, Mostardesign. Té minúscules, cursives i tres amples, i per això és una interpretació un poc més lliure&nbsp;/ allunyada dels originals. És de pagament, amb una versió de prova gratuïta.</p></div>
+<div><h3><a href="https://albertmolina.es/fontmonth/turia">Turia</a></h3><p>És d’Alberto Molina, de 2025. <u>No ix de les plaques</u>, però sí d’un univers de lletres paregut (estretes, com les dels titulars dels periòdics antics). Em pareix complementària a Xerea, més dura/decidida. És de pagament, amb una versió de prova.</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="llicencia" class="franja">
+<div class="malla">
+<img class="ramita" src="../img/ramita-720.webp" width="720" height="583" alt="" loading="lazy">
+<div class="regla"></div>
+<div class="lic"><h2 style="margin-bottom:.3em">Descarregar</h2><p>Xerea és gratis, també per a treballs comercials. Es pot modificar i compartir amb la mateixa llicència, la <a href="https://openfontlicense.org">SIL Open Font License</a>, però no es poden vendre els arxius solts.</p><p>Agrairia crèdit (i potser Claude també!) si la gastes, però tampoc fa falta. És només perquè em sent orgullós del resultat i de la meua terra.</p></div>
+<a class="bajar" href="../Xerea.zip" download>Descarregar Xerea</a>
+<div class="regla"></div>
+<div class="creditos">
+<p>Fotos de <a href="https://jorgegalindo.eu">Jorge Galindo</a>, tipografia feta per Jorge amb Claude. La pàgina web és de Claude, basada en tot el que contem més avall.</p>
+<p>Claude és el model d’IA d’Anthropic. Va escriure el programa que dibuixa les lletres i els posa l’espaiat. Jorge va prendre les decisions principals del disseny.</p>
+<p>Les branques de taronger amarg són gravats de Pancrace Bessa per al tractat d’arbres de Duhamel du Monceau (París, principis del segle XIX), digitalitzats per la <a href="https://digitalcollections.nypl.org/items/510d47dc-939d-a3d9-e040-e00a18064a99">New York Public Library</a>. L’agró roig, que cria en l’Albufera, el va dibuixar Edward Lear per a <i>The Birds of Europe</i>, de John Gould (Londres, <span style="white-space:nowrap">1832-1837</span>), digitalitzat per les <a href="https://archive.org/details/birdsEuropeIVGoul/page/n137/mode/1up">biblioteques del Smithsonian</a>. Són de domini públic i ací porten altres colors.</p>
+<p>El text està en Old Standard, d’Alexey Kryukov. El que es conta de la història de les plaques és del <a href="https://www.valencia.es/cas/actualidad/-/content/placas-hist%C3%B3ricas-calle">catàleg de l’Ajuntament</a> i dels articles enllaçats.</p>
+<p>València, desembre de 2026.</p>
+</div>
+</div>
+</footer>
+
+<dialog class="visor" id="visor" aria-label="Foto"><img id="vfoto" width="1100" height="1467" alt=""><div><p><span id="vnombre"></span><small id="vtipo"></small></p><button type="button" id="vatras" aria-label="Foto anterior">←</button><button type="button" id="valante" aria-label="Foto següent">→</button><button type="button" id="vcerrar" aria-label="Tancar">×</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* los cinco tipos: figura, foto, nombre, fotos que lo llevan y en qué se nota */
+const TIPOS={redonda:['cardona','A redona',33,'La A acaba en arc i la pota de la R baixa recta.'],pico:['bonaire','A en punta',11,'La A acaba en punta i la pota de la R ix en diagonal.'],baja:['trinitarios','Barra baixa',4,'La barra de la A va tan avall que quasi no deixa buit.'],colita:['verger','Amb cueta',2,'La pota de la R acaba en una cueta cap a fora.'],fina:['valldaura','Traç fi',3,'És la més prima de totes.']};
+/* las fotos, de la pared más blanca a la más naranja: archivo, calle y tipo */
+const FOTOS=/*FOTOS*/[["naquera","Carrer de Nàquera","Barra baixa"],["transits","Carrer dels Trànsits","A en punta"],["venerables","Carrer dels Venerables","A redona"],["virues","Carrer de Virués","Amb cueta"],["banos","Carrer dels Banys de l’Almirall","Barra baixa"],["tenerias","Carrer de les Adoberies","A redona"],["concordia","Carrer de la Concòrdia","A redona"],["lena","Carrer de la Llenya","Barra baixa"],["lonja","Carrer de la Llotja","A redona"],["iturbi","Carrer del Músic Josep Iturbi","A redona"],["marsella","Carrer de Marsella","A redona"],["santocaliz","Carrer del Sant Calze","A redona"],["nave","Carrer de la Nau","A redona"],["pineda","Carrer de Pineda","A redona"],["condereal","Plaça del Comte del Real","A redona"],["cortes","Carrer d’Hernán Cortés","A redona"],["salvatierra","Carrer del Comte de Salvatierra","A redona"],["edeta","Carrer d’Edeta","A redona"],["valldaura","Carrer de Valldaura","Traç fi"],["cardona","Carrer de Cardona","A redona"],["eulalia2","Carrer de Santa Eulàlia","Traç fi"],["trinitarios","Carrer dels Trinitaris","Barra baixa"],["ximenez","Carrer de Ximénez de Sandoval","A en punta"],["catalans","Carrer dels Catalans","A redona"],["tertulia","Carrer de la Tertúlia","A redona"],["sanandres","Carrer de Sant Andreu","A en punta"],["jofrens","Carrer dels Jofrens","A en punta"],["paz","Carrer de la Pau","A redona"],["relojviejo","Carrer del Rellotge Vell","A redona"],["vich","Carrer de l’Ambaixador Vich","A en punta"],["palanca","Carrer del General Palanca","A en punta"],["escuela","Carrer de les Escoles del Temple","A redona"],["barcelona","Carrer de Barcelona","A redona"],["gilpolo","Carrer de Gil Polo","A redona"],["lopevega","Plaça de Lope de Vega","A redona"],["temple1","Plaça del Temple","A redona"],["cortes2","Carrer d’Hernán Cortés","Traç fi"],["boix","Carrer de Boix","A redona"],["trinquete","Carrer del Trinquet dels Cavallers","A redona"],["bonaire","Carrer de Bonaire","A en punta"],["luisvives","Carrer de Lluís Vives","A redona"],["almudin","Carrer de l’Almodí","A en punta"],["collado","Plaça del Doctor Collado","A en punta"],["verger","Carrer del Verger","Amb cueta"],["danzas","Carrer de les Danses","A redona"],["perdiz","Carrer de la Perdiu","A redona"],["cadirers","Carrer dels Cadirers","A redona"],["eulalia1","Carrer de Santa Eulàlia","A redona"],["rocas","Carrer de les Roques","A redona"],["vidal","Carrer de Vidal","A redona"],["temple2","Plaça del Temple","A en punta"],["maestres","Carrer dels Mestres","A redona"],["flecha","La fletxa",""]]/*FIN*/;
+const nombre=k=>FOTOS.find(f=>f[0]===k)[1];
+$('cinco').innerHTML=Object.entries(TIPOS).map(([t,[k,n,c,x]])=>`<li><img class="f" src="../img/fotos/${k}.webp" width="400" height="400" alt="Placa del ${nombre(k)[0].toLowerCase()+nombre(k).slice(1)}" loading="lazy"><div><img class="s" src="../img/tipo-${t}.svg" alt="" loading="lazy"><h3>${n}</h3><small>${c} fotos</small><p>${x}</p></div></li>`).join('');
+$('tres').innerHTML=[['perdiz','de la Perdiu'],['cadirers','dels Cadirers'],['venerables','dels Venerables']].map(([k,n])=>`<figure><div class="encima"><img src="../img/placas/${k}.webp" width="1100" height="846" alt="Placa del carrer ${n} vista de front, amb una E en taronja" loading="lazy"><img src="../img/placas/${k}-e.svg" alt="" loading="lazy"></div></figure>`).join('');
+const marca=(s,n)=>[...s].map(c=>n.includes(c)?`<i>${c}</i>`:`<span>${c}</span>`).join('');
+const NO='FKÑWY0123456789';$('abc').innerHTML=[['uno','ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'],['uno','0123456789'],['dos','ABCDEFGHIJKLMNÑOPQ'],['dos','RSTUVWXYZ0123456789']].map(([k,t])=>`<div class="${k}">${marca(t,NO)}</div>`).join('');
+$('signos').textContent=/*SIGNOS*/"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789 ÀÁÂÃÄÅĀĂĄǍȦẠ ḂḄḆ ÇĆĈĊČ ĎḊḌḎ ÈÉÊËĒĔĖĘĚẸẼỆ Ḟ ĜĞĠĢǦ ĤȞḤ ÌÍÎÏĨĪĬĮİǏỊ Ĵ ĶǨḲḴ ĹĻĽḶḺ ḾṀṂ ŃŅŇǸṄṆṈ ÒÓÔÕÖŌŎŐǑǪȮỌỘ Ṗ ŔŖŘṚṞ ŚŜŞŠȘṠṢ ŢŤȚṪṬṮ ÙÚÛÜŨŪŬŮŰŲǓỤ ṼṾ ŴẀẂẄ Ẍ ÝŶŸȲỲỴỸ ŹŻŽẒ ÆÐØÞßĦĲĿŁŊŒŦƁƆƊƎƏƐƗƘƝƟƳƷǤǮǼǾɄꞋ .,:;…·• !¡?¿ \"‘’‚“”„‹›«»′″ ()[]{}⟨⟩ /\\|¦‖ -–—_ &@#*†‡§¶ %‰°ªº№ ©®℗™ €$£¥¢₿₹₲₱₩₦₽ +−±×÷=≠<>≤≥≈~¬√∞⁄ ←→↑↓↔↕↖↗↘↙ ⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂₃₄₅₆₇₈₉ ½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞ ^`¨¯´¸ˆˇ˘˙˚˛˜˝"/*FIN*/;
+
+/* el texto de la placa: el reparto en renglones que deja la letra más grande */
+const placa=$('placa'),puesto=$('puesto'),texto=$('texto'),pesos=[...document.querySelectorAll('.gruesos button')];let peso=700;
+const lienzo=document.createElement('span');lienzo.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font-family:Xerea,Impact,sans-serif;font-size:100px;line-height:1;text-transform:uppercase';document.body.append(lienzo);
+const mide=t=>{lienzo.textContent=t;return lienzo.getBoundingClientRect().width};
+const tilde=t=>/[\u0300-\u030c]/.test(t.normalize('NFD'));
+function repartos(p,n){if(n===1)return[[p.join(' ')]];const r=[];for(let i=1;i<=p.length-n+1;i++)for(const q of repartos(p.slice(i),n-1))r.push([p.slice(0,i).join(' '),...q]);return r}
+function pon(){
+ const e=texto.value.trim().replace(/\s+/g,' ').replace(/^(calle|carrer) (?=.)/i,''),t=e||'Xerea',p=t.split(' '),A=placa.clientHeight,W=placa.clientWidth*.84,H=A*(e?.53:.8);lienzo.style.fontWeight=peso;
+ const m=new Map(),an=s=>{if(!m.has(s))m.set(s,mide(s));return m.get(s)};let mejor=[0,[t],.9];
+ for(let n=1;n<=Math.min(p.length,4);n++)for(const q of repartos(p,n)){const alto=q.slice(1).some(tilde)?1.04:.9,k=Math.min(W/Math.max(...q.map(an))*100,H/(.7+(n-1)*alto+(tilde(q[0])?.17:0)));if(k>mejor[0])mejor=[k,q,alto]}
+ lienzo.textContent='';puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso;
+ placa.classList.toggle('escrita',!!e);puesto.style.top=Math.round((e?A*.125:0)+(tilde(mejor[1][0])?mejor[0]*.08:0))+'px'}
+texto.addEventListener('input',pon);texto.addEventListener('keydown',e=>{if(e.key==='Enter')texto.blur()});placa.addEventListener('click',()=>texto.focus());
+function grueso(w){peso=w;pesos.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));pon()}
+pesos.forEach(b=>b.addEventListener('click',()=>grueso(+b.dataset.w)));
+const mira=new ResizeObserver(pon);mira.observe(placa);document.fonts.ready.then(pon);document.fonts.load('700 20px Xerea').then(pon,()=>{});
+
+/* si se llega con un enlace a una sección, se vuelve a ella cuando la letra ya está puesta y nada se mueve */
+const salta=()=>location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});document.fonts.ready.then(salta);
+
+/* al cambiar de idioma se queda todo como estaba: el sitio de la página, lo escrito y el grueso */
+const donde=()=>[...document.querySelectorAll('section,h2,h3,p,figure,li')].filter(e=>e.getClientRects().length);
+document.querySelector('.idioma a').addEventListener('click',()=>{const E=donde(),i=scrollY<80?-1:E.findLastIndex(e=>e.getBoundingClientRect().top<80);
+ try{sessionStorage.setItem('xerea-idioma',JSON.stringify({i,y:E[i]?.getBoundingClientRect().top,t:texto.value,w:peso,h:Date.now()}))}catch{}});
+let viene;try{viene=JSON.parse(sessionStorage.getItem('xerea-idioma'));sessionStorage.setItem('xerea-idioma','null')}catch{}
+if(viene&&Date.now()-viene.h<2e4)self.deOtroIdioma=viene;
+
+/* las fotos */
+const gal=$('galeria'),visor=$('visor');let v=0;
+gal.innerHTML=FOTOS.map(([k,n],i)=>`<button type="button" data-i="${i}" aria-label="${n}"><img src="../img/fotos/${k}.webp" width="400" height="400" alt="" loading="lazy"></button>`).join('')+'<div class="fin" aria-hidden="true"><span>Perseguint<br>lletres</span></div>';
+function abre(i){v=(i+FOTOS.length)%FOTOS.length;const[k,n,t]=FOTOS[v],f=$('vfoto');f.removeAttribute('src');f.src=`../img/fotos/${k}-g.webp`;f.alt=n;$('vnombre').textContent=n;$('vtipo').textContent=t;if(!visor.open)visor.showModal()}
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)});
+$('vatras').onclick=()=>abre(v-1);$('valante').onclick=()=>abre(v+1);$('vcerrar').onclick=()=>visor.close();
+visor.addEventListener('click',e=>{if(e.target===visor)visor.close()});
+visor.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abre(v-1);if(e.key==='ArrowRight')abre(v+1)});
+visor.addEventListener('close',()=>{const b=gal.children[v];b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest'})});
+const corre=s=>gal.scrollBy({left:s*gal.clientWidth*.9,behavior:'smooth'});$('atras').onclick=()=>corre(-1);$('alante').onclick=()=>corre(1);
+gal.addEventListener('keydown',e=>{if(e.target===gal&&gal.scrollWidth>gal.clientWidth&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();corre(e.key==='ArrowLeft'?-1:1)}});
+
+if(self.deOtroIdioma){const{i,y,t,w}=deOtroIdioma,vuelve=()=>{const e=donde()[i];if(e)scrollBy({top:e.getBoundingClientRect().top-y,behavior:'instant'})};if(t)texto.value=t;grueso(w);vuelve();document.fonts.ready.then(vuelve)}
+
+/* dentro de Claude no se puede servir el zip: se hace aquí con los mismos archivos */
+if(self.claude?.use){
+ const ARCH=/*ARCHIVOS*/[["Xerea/LEEME.txt","../fuentes/LEEME.txt"],["Xerea/LLIG-ME.txt","../fuentes/LLIG-ME.txt"],["Xerea/OFL.txt","../fuentes/OFL.txt"],["Xerea/Xerea-Bold.ttf","../fuentes/Xerea-Bold.ttf"],["Xerea/Xerea-Medium.ttf","../fuentes/Xerea-Medium.ttf"],["Xerea/Xerea-Regular.ttf","../fuentes/Xerea-Regular.ttf"],["Xerea/Xerea-SemiBold.ttf","../fuentes/Xerea-SemiBold.ttf"],["Xerea/Xerea-Variable.ttf","../fuentes/Xerea-Variable.ttf"],["Xerea/web/Xerea-Bold.woff2","../fuentes/Xerea-Bold.woff2"],["Xerea/web/Xerea-Medium.woff2","../fuentes/Xerea-Medium.woff2"],["Xerea/web/Xerea-Regular.woff2","../fuentes/Xerea-Regular.woff2"],["Xerea/web/Xerea-SemiBold.woff2","../fuentes/Xerea-SemiBold.woff2"],["Xerea/web/Xerea-Variable.woff2","../fuentes/Xerea-Variable.woff2"]]/*FIN*/;
+ const tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),crc=d=>{let c=~0;for(const b of d)c=tabla[(c^b)&255]^(c>>>8);return~c>>>0};
+ const zip=fs=>{const pz=[],ce=[];let o=0;const n16=x=>[x&255,x>>8&255],n32=x=>[...n16(x&65535),...n16(x>>>16)];
+  for(const[n,d]of fs){const b=new TextEncoder().encode(n),c=[...n16(20),...n16(2048),...n16(0),...n16(0),...n16(23963),...n32(crc(d)),...n32(d.length),...n32(d.length),...n16(b.length),...n16(0)];
+   pz.push(Uint8Array.from([80,75,3,4,...c]),b,d);ce.push(Uint8Array.from([80,75,1,2,...n16(20),...c,...n16(0),...n16(0),...n16(0),...n32(0),...n32(o)]),b);o+=30+b.length+d.length}
+  const t=ce.reduce((a,x)=>a+x.length,0);return new Blob([...pz,...ce,Uint8Array.from([80,75,5,6,0,0,0,0,...n16(fs.length),...n16(fs.length),...n32(t),...n32(o),0,0])],{type:'application/zip'})};
+ const enlaces=[...document.querySelectorAll('.bajar[download]')];const baja=claude.use('downloads'),espera=ms=>new Promise(r=>setTimeout(r,ms,null));const listo=Promise.all(ARCH.map(async([n,u])=>[n,new Uint8Array(await(await fetch(u)).arrayBuffer())])).then(zip);listo.catch(()=>{});
+ enlaces.forEach(a=>a.addEventListener('click',async e=>{e.preventDefault();const t=a.textContent;
+  try{const data=await listo,d=await Promise.race([baja,espera(8000)]);if(!d)throw 0;await d.save({filename:'Xerea.zip',data})}
+  catch(x){a.textContent='No s’ha descarregat';setTimeout(()=>{a.textContent=t},2600)}}));
+ claude.hot?.snapshot(()=>({t:texto.value,w:peso}));const pone=d=>{if(d?.t)texto.value=d.t;if(d?.w)grueso(d.w)};claude.hot?.ready?claude.hot.ready(pone):pone(claude.hot?.data)}
+}
+</script>
+<script>
+if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)&&!navigator.webdriver&&!self.deOtroIdioma){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
+ const manda=q=>fetch('https://xerea-visitas.vercel.app/'+(yo?'yo':'otro')+q,{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{}),G=['pointerdown','pointermove','touchstart','wheel','keydown'];
+ const toca=e=>{if(!e.isTrusted)return;G.forEach(g=>removeEventListener(g,toca));manda('-toca')};
+ const abre=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',abre);manda('');G.forEach(g=>addEventListener(g,toca,{passive:true}))};
+ document.addEventListener('visibilitychange',abre);abre()}
+</script>
+</body>
+</html>
