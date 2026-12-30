@@ -58,7 +58,9 @@ nav a:hover{text-decoration:underline}
 .lamina img{position:absolute;height:auto;pointer-events:none}
 .letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
 .placa{position:absolute;inset:0;background:var(--placa);border-radius:3px;box-shadow:0 1px 0 #ffffff55 inset,0 0 0 1.5px #16206a,0 14px 30px -12px #1c267088;display:grid;place-content:center;cursor:text;overflow:hidden}
-.placa span{display:block;font:700 23vw/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
+/* «calle», con la letra que lleva en las placas, solo cuando se escribe. La dibuja taller/calle.py */
+.calle{display:none;position:absolute;top:12.5%;left:0;width:100%;height:13%;fill:var(--blanco)}.escrita .calle{display:block}
+.placa span{display:block;position:relative;font:700 23vw/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
 .b{left:-26%;top:-2%;width:76%;transform:rotate(-14deg)}
 .a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
 .garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
@@ -198,7 +200,7 @@ footer .bajar{margin:26px 0 58px}
 <img class="b" src="img/rama-b-1100.webp" srcset="img/rama-b-620.webp 620w,img/rama-b-1100.webp 1100w" sizes="(min-width:900px) 480px,76vw" width="1100" height="1574" alt="">
 <img class="a" src="img/rama-a-1100.webp" srcset="img/rama-a-620.webp 620w,img/rama-a-1100.webp 1100w" sizes="(min-width:900px) 460px,64vw" width="1100" height="1710" alt="">
 <div class="letrero">
-<div class="placa" id="placa"><span id="puesto">Xerea</span></div>
+<div class="placa" id="placa"><svg class="calle" viewBox="0 0 2747 700" role="img" aria-label="Calle"><path d="M522 224L522 200C522 70 444.3 0 300 0L235 0C82.2 0 0 81.2 0 232L0 468C0 618.8 82.2 700 235 700L300 700C444.3 700 522 630 522 500L522 476L400 476C400 538.4 372.7 572 322 572L266 572C216.6 572 190 549.6 190 508L190 192C190 150.4 216.6 128 266 128L322 128C372.7 128 400 161.6 400 224ZM543 700L763 0L877 0L1129 700L944 700L899 583L691.5 583L655 700ZM784.3 285.2L722.3 484L860.8 484ZM1189 700L1189 0L1383 0L1383 572L1669 572L1669 700ZM1753 700L1753 0L1947 0L1947 572L2233 572L2233 700ZM2298 700L2298 0L2747 0L2747 128L2484 128L2484 259L2643 259L2643 367L2484 367L2484 572L2747 572L2747 700Z"/></svg><span id="puesto">Xerea</span></div>
 <img class="garza" src="img/garza-900.webp" srcset="img/garza-480.webp 480w,img/garza-900.webp 900w" sizes="(min-width:900px) 264px,205px" width="900" height="995" alt="">
 </div>
 </div>
@@ -410,10 +412,11 @@ const mide=t=>{lienzo.textContent=t;return lienzo.getBoundingClientRect().width}
 const tilde=t=>/[\u0300-\u030c]/.test(t.normalize('NFD'));
 function repartos(p,n){if(n===1)return[[p.join(' ')]];const r=[];for(let i=1;i<=p.length-n+1;i++)for(const q of repartos(p.slice(i),n-1))r.push([p.slice(0,i).join(' '),...q]);return r}
 function pon(){
- const t=texto.value.trim().replace(/\s+/g,' ')||'Xerea',p=t.split(' '),W=placa.clientWidth*.84,H=placa.clientHeight*.8;lienzo.style.fontWeight=peso;
+ const e=texto.value.trim().replace(/\s+/g,' ').replace(/^calle (?=.)/i,''),t=e||'Xerea',p=t.split(' '),A=placa.clientHeight,W=placa.clientWidth*.84,H=A*(e?.53:.8);lienzo.style.fontWeight=peso;
  const m=new Map(),an=s=>{if(!m.has(s))m.set(s,mide(s));return m.get(s)};let mejor=[0,[t],.9];
- for(let n=1;n<=Math.min(p.length,4);n++)for(const q of repartos(p,n)){const alto=q.slice(1).some(tilde)?1.04:.9,k=Math.min(W/Math.max(...q.map(an))*100,H/(.7+(n-1)*alto+(tilde(q[0])?.3:0)));if(k>mejor[0])mejor=[k,q,alto]}
- puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso}
+ for(let n=1;n<=Math.min(p.length,4);n++)for(const q of repartos(p,n)){const alto=q.slice(1).some(tilde)?1.04:.9,k=Math.min(W/Math.max(...q.map(an))*100,H/(.7+(n-1)*alto+(tilde(q[0])?.17:0)));if(k>mejor[0])mejor=[k,q,alto]}
+ lienzo.textContent='';puesto.textContent=mejor[1].join('\n');puesto.style.fontSize=mejor[0]+'px';puesto.style.lineHeight=mejor[2];puesto.style.fontWeight=peso;
+ placa.classList.toggle('escrita',!!e);puesto.style.top=Math.round((e?A*.125:0)+(tilde(mejor[1][0])?mejor[0]*.08:0))+'px'}
 texto.addEventListener('input',pon);texto.addEventListener('keydown',e=>{if(e.key==='Enter')texto.blur()});placa.addEventListener('click',()=>texto.focus());
 function grueso(w){peso=w;pesos.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));pon()}
 pesos.forEach(b=>b.addEventListener('click',()=>grueso(+b.dataset.w)));
