@@ -453,8 +453,10 @@ if(self.claude?.use){
 }
 </script>
 <script>
-if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
- const abre=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',abre);fetch('https://xerea-visitas.vercel.app/'+(yo?'yo':'otro'),{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})};
+if(/(^|\.)jorgegalindo\.eu$/.test(location.hostname)&&!navigator.webdriver){let yo;try{if(location.hash==='#yo'){localStorage.setItem('xerea-yo',1);history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('xerea-yo')}catch{}
+ const manda=q=>fetch('https://xerea-visitas.vercel.app/'+(yo?'yo':'otro')+q,{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{}),G=['pointerdown','pointermove','touchstart','wheel','keydown'];
+ const toca=e=>{if(!e.isTrusted)return;G.forEach(g=>removeEventListener(g,toca));manda('-toca')};
+ const abre=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',abre);manda('');G.forEach(g=>addEventListener(g,toca,{passive:true}))};
  document.addEventListener('visibilitychange',abre);abre()}
 </script>
 </body>
