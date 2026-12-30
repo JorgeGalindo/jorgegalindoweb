@@ -348,7 +348,7 @@ footer .bajar{margin:26px 0 58px}
 <section class="franja">
 <div class="malla">
 <div class="texto"><h2>Todos los signos</h2>
-<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 427 dibujos, y con ellos se puede escribir en 667 lenguas. La flecha está sacada de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
+<p>Xerea tiene solo mayúsculas, con acentos, números, signos y flechas. En total son 428 dibujos, y con ellos se puede escribir en 667 lenguas. La flecha está sacada de la foto.</p><p>Hay otra S, otra W y otra Ñ, que salen con las opciones OpenType.</p></div>
 <p class="signos" id="signos"></p>
 <div class="otras">
 <figure><b aria-hidden="true"><span>S</span><i style="font-feature-settings:'ss01'">S</i></b><figcaption>S redonda, con ss01</figcaption></figure>
@@ -400,7 +400,7 @@ $('cinco').innerHTML=Object.entries(TIPOS).map(([t,[k,n,c,x]])=>`<li><img class=
 $('tres').innerHTML=[['perdiz','Perdiz'],['cadirers','Cadirers'],['venerables','Venerables']].map(([k,n])=>`<figure><div class="encima"><img src="img/placas/${k}.webp" width="1100" height="846" alt="Placa de la calle ${n} vista de frente, con una E en naranja" loading="lazy"><img src="img/placas/${k}-e.svg" alt="" loading="lazy"></div></figure>`).join('');
 const marca=(s,n)=>[...s].map(c=>n.includes(c)?`<i>${c}</i>`:`<span>${c}</span>`).join('');
 const NO='FKÑWY0123456789';$('abc').innerHTML=[['uno','ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'],['uno','0123456789'],['dos','ABCDEFGHIJKLMNÑOPQ'],['dos','RSTUVWXYZ0123456789']].map(([k,t])=>`<div class="${k}">${marca(t,NO)}</div>`).join('');
-$('signos').textContent=/*SIGNOS*/"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789 ÀÁÂÃÄÅĀĂĄǍȦẠ ḂḄḆ ÇĆĈĊČ ĎḊḌḎ ÈÉÊËĒĔĖĘĚẸẼỆ Ḟ ĜĞĠĢǦ ĤȞḤ ÌÍÎÏĨĪĬĮİǏỊ Ĵ ĶǨḲḴ ĹĻĽḶḺ ḾṀṂ ŃŅŇǸṄṆṈ ÒÓÔÕÖŌŎŐǑǪȮỌỘ Ṗ ŔŖŘṚṞ ŚŜŞŠȘṠṢ ŢŤȚṪṬṮ ÙÚÛÜŨŪŬŮŰŲǓỤ ṼṾ ŴẀẂẄ Ẍ ÝŶŸȲỲỴỸ ŹŻŽẒ ÆÐØÞßĦĲĿŁŊŒŦƁƆƊƎƏƐƗƘƝƟƳƷǤǮǼǾɄꞋ .,:;…·• !¡?¿ \"‘’‚“”„‹›«»′″ ()[]{}⟨⟩ /\\|¦‖ -–—_ &@#*†‡§¶ %‰°ªº№ ©®℗™ €$£¥¢₿₲₱₩₦₽ +−±×÷=≠<>≤≥≈~¬√∞⁄ ←→↑↓↔↕↖↗↘↙ ⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂₃₄₅₆₇₈₉ ½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞ ^`¨¯´¸ˆˇ˘˙˚˛˜˝"/*FIN*/;
+$('signos').textContent=/*SIGNOS*/"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789 ÀÁÂÃÄÅĀĂĄǍȦẠ ḂḄḆ ÇĆĈĊČ ĎḊḌḎ ÈÉÊËĒĔĖĘĚẸẼỆ Ḟ ĜĞĠĢǦ ĤȞḤ ÌÍÎÏĨĪĬĮİǏỊ Ĵ ĶǨḲḴ ĹĻĽḶḺ ḾṀṂ ŃŅŇǸṄṆṈ ÒÓÔÕÖŌŎŐǑǪȮỌỘ Ṗ ŔŖŘṚṞ ŚŜŞŠȘṠṢ ŢŤȚṪṬṮ ÙÚÛÜŨŪŬŮŰŲǓỤ ṼṾ ŴẀẂẄ Ẍ ÝŶŸȲỲỴỸ ŹŻŽẒ ÆÐØÞßĦĲĿŁŊŒŦƁƆƊƎƏƐƗƘƝƟƳƷǤǮǼǾɄꞋ .,:;…·• !¡?¿ \"‘’‚“”„‹›«»′″ ()[]{}⟨⟩ /\\|¦‖ -–—_ &@#*†‡§¶ %‰°ªº№ ©®℗™ €$£¥¢₿₹₲₱₩₦₽ +−±×÷=≠<>≤≥≈~¬√∞⁄ ←→↑↓↔↕↖↗↘↙ ⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂₃₄₅₆₇₈₉ ½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞ ^`¨¯´¸ˆˇ˘˙˚˛˜˝"/*FIN*/;
 
 /* el texto de la placa: el reparto en renglones que deja la letra más grande */
 const placa=$('placa'),puesto=$('puesto'),texto=$('texto'),pesos=[...document.querySelectorAll('.gruesos button')];let peso=700;

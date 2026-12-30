@@ -389,7 +389,7 @@ const FIG = {
     return [Y(y0) + 16, s];
   },
   monedas(W) {
-    const F = ['€$£¥¢₿', '₲₱₩₦₽'].map(s => [...s].map(c => DE[c])), an = n => caja(contornos(n)), e = Math.min(.24, ...F.map(N => W / (N.reduce((a, n) => a + an(n)[2] - an(n)[0], 0) + (N.length - 1) * 70))); let s = '', y0 = 8;
+    const F = ['€$£¥¢₿', '₹₲₱₩₦₽'].map(s => [...s].map(c => DE[c])), an = n => caja(contornos(n)), e = Math.min(.24, ...F.map(N => W / (N.reduce((a, n) => a + an(n)[2] - an(n)[0], 0) + (N.length - 1) * 70))); let s = '', y0 = 8;
     for (const N of F) { const tot = N.reduce((a, n) => a + an(n)[2] - an(n)[0], 0), hueco = (W / e - tot) / (N.length - 1); let x = 0; for (const n of N) { const [a, , b] = an(n); s += P(camino(contornos(n), u => (x + u - a) * e, u => y0 + (760 - u) * e), 'L'); x += b - a + hueco; } y0 += 830 * e + 22; }
     return [y0 - 16, s];
   },
