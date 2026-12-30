@@ -11,8 +11,8 @@ INSTAL·LAR
 Si tens instal·lada una versió anterior, lleva-la abans.
 
 Obri Xerea-Regular (la Fina), Xerea-Medium (la Normal), Xerea-SemiBold (la
-Mitjana) i Xerea-Bold (la Grossa) i polsa «Instal·lar». Xerea-Variable reunix
-els quatre gruixos i els del mig en un sol arxiu, per als programes que
+Mitjana) i Xerea-Bold (la Gruixuda) i polsa «Instal·lar». Xerea-Variable
+reunix els quatre gruixos i els del mig en un sol arxiu, per als programes que
 admeten fonts variables. Instal·la els quatre solts o la variable, però no
 les dos coses, perquè es diuen igual.
 

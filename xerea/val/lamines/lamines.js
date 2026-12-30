@@ -6,7 +6,7 @@ const {g:G, kern:K, sin:SIN, frente:FRENTE} = DATOS;
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const papel = document.documentElement.classList.contains('papel');
 const ASTA = [76, 112], ALTA = 445, BAJA = 255, CENTRO = 352;
-const GRUESOS = [['Fina', 400, 76], ['Normal', 500, 86], ['Mitjana', 600, 98], ['Grossa', 700, 112]];   // con lo que mide el asta
+const GRUESOS = [['Fina', 400, 76], ['Normal', 500, 86], ['Mitjana', 600, 98], ['Gruixuda', 700, 112]];   // con lo que mide el asta
 
 let peso = 700, t = 1;                                   // t: 0, la Fina; 1, la Gruesa
 const deGrueso = w => { const i = Math.min(2, Math.floor(w / 100) - 4), [, a, m] = GRUESOS[i], n = GRUESOS[i + 1][2]; return (m + (n - m) * (w - a) / 100 - ASTA[0]) / (ASTA[1] - ASTA[0]); };
@@ -226,7 +226,7 @@ const FIG = {
     C0.forEach((c, i) => c.forEach(([, p], j) => { const [x, y] = p.slice(-2), [u, v] = C1[i][j][1].slice(-2); s += LN(X0(x), Y(y), X1(u), Y(v), 'M'); }));
     for (const [C, X] of [[C0, X0], [C1, X1]]) for (const p of puntos(C)) s += RE(X(p[0]) - 3, Y(p[1]) - 3, 6, 6, 'no');
     const y = Y(0) + 26;
-    s += cotaH(x0, x0 + ASTA[0] * e, y, `76, la Fina`, {dy: 5, x: x0 + ASTA[1] * e + 12, a: 'start'}) + cotaH(x0, x0 + ASTA[1] * e, y + 26, `112, la Grossa`, {dy: 5, x: x0 + ASTA[1] * e + 12, a: 'start'});
+    s += cotaH(x0, x0 + ASTA[0] * e, y, `76, la Fina`, {dy: 5, x: x0 + ASTA[1] * e + 12, a: 'start'}) + cotaH(x0, x0 + ASTA[1] * e, y + 26, `112, la Gruixuda`, {dy: 5, x: x0 + ASTA[1] * e + 12, a: 'start'});
     return [y + 40, s];
   },
   pasos(W) {

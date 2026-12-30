@@ -169,6 +169,8 @@ footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
 nav{gap:clamp(14px,3vw,30px)}
 @media(max-width:480px){nav{font-size:min(18px,4.2vw);gap:0}}
 h3{word-spacing:.12em}
+@media(min-width:900px) and (max-width:1099px){.mixta{grid-template-columns:repeat(2,minmax(0,1fr))}.mixta figure:last-child{grid-column:1/-1}}
+@media(max-width:345px){thead th{font-size:18px}.fig .cu{font-size:14px}}
 </style>
 <script>if(/[?&]papel/.test(location.search))document.documentElement.className='papel'</script>
 </head>
@@ -191,7 +193,7 @@ h3{word-spacing:.12em}
 
 <section class="lamina pared" id="i"><div class="hoja"><header><h2>La pauta</h2><p>Làmina I</p></header>
 <div class="figuras"><figure><div class="fig" data-f="pauta" role="img" aria-label="La paraula açò, i en pantalles amples «açò és», sobre les línies de la font: 950, 700, 445, 255, 0 i menys 250."></div></figure></div>
-<div class="pie"><p>Les lletres redones passen 9 unitats de la línia, per dalt i per baix, per a vore’s igual d’altes que les rectes.</p><p>La línia de text va de 950 a –250. Cap dibuix puja de 908 ni baixa de –182, així que dos línies seguides no es toquen encara que no s’afegisca interlineat.</p></div></div></section>
+<div class="pie"><p>Les lletres redones passen la línia en 9 unitats, per dalt i per baix, per a vore’s igual d’altes que les rectes.</p><p>La línia de text va de 950 a –250. Cap dibuix passa de 908 ni baixa de –182, així que dos línies seguides no es toquen encara que no s’afegisca interlineat.</p></div></div></section>
 
 <section class="lamina azul" id="ii"><div class="hoja"><header><h2>Les dos línies</h2><p>Làmina II</p></header>
 <div class="figuras"><figure><div class="fig" data-f="lineas" role="img" aria-label="Les lletres i els números que tenen un traç al mig, amb eixe traç en taronja. Uns el porten a 445 unitats i altres a 255."></div></figure></div>
@@ -215,11 +217,11 @@ h3{word-spacing:.12em}
 
 <section class="lamina azul" id="v"><div class="hoja"><header><h2>Les corbes</h2><p>Làmina V</p></header>
 <div class="figuras tresfig"><figure><div class="fig" data-f="curva" data-g="O" role="img" aria-label="La O amb els seus punts, els seus tiradors i la seua curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="S" role="img" aria-label="La S amb els seus punts, els seus tiradors i la seua curvatura."></div></figure><figure><div class="fig" data-f="curva" data-g="R" role="img" aria-label="La R amb els seus punts, els seus tiradors i la seua curvatura."></div></figure></div>
-<div class="pie"><p>Les ratlles taronja mesuren la curvatura: són més llargues on la línia dobla més. Els quadrats són els punts del dibuix i els cercles, els tiradors que donen forma a la corba.</p><p>En la O, el tirador vertical mesura el 62&nbsp;% de l’altura de la corba i l’horitzontal, el 66&nbsp;% de l’ample. En un cercle els dos mesurarien el 55&nbsp;%. D’ahí ix la forma quadrada, que és la de les plaques.</p></div></div></section>
+<div class="pie"><p>Les ratlles taronja mesuren la curvatura: són més llargues on la línia gira més. Els quadrats són els punts del dibuix i els cercles, els tiradors que donen forma a la corba.</p><p>En la O, el tirador vertical mesura el 62&nbsp;% de l’altura de la corba i l’horitzontal, el 66&nbsp;% de l’ample. En un cercle els dos mesurarien el 55&nbsp;%. D’ahí ix la forma quadrada, que és la de les plaques.</p></div></div></section>
 
 <section class="lamina pared" id="vi"><div class="hoja"><header><h2>Dos dibuixos, quatre gruixos</h2><p>Làmina VI</p></header>
-<div class="figuras siete"><figure><div class="fig" data-f="mezcla" role="img" aria-label="Els contorns de la R Fina i de la R Grossa, un damunt de l’altre, amb cada punt unit a la seua parella."></div></figure><figure><div class="fig" data-f="pasos" role="img" aria-label="La R en els quatre gruixos, amb el que mesura l’asta en cada un."></div></figure></div>
-<div class="pie"><p>Només estan dibuixades la Fina i la Grossa. Cada punt d’una té la seua parella en l’altra, i els altres gruixos ixen de moure tots els punts alhora per la línia que els unix.</p><p>L’asta mesura 76 en la Fina, 86 en la Normal, 98 en la Mitjana i 112 en la Grossa. De cada una a la següent s’engrossix al voltant d’un 14&nbsp;%, i així els tres salts es veuen iguals.</p></div></div></section>
+<div class="figuras siete"><figure><div class="fig" data-f="mezcla" role="img" aria-label="Els contorns de la R Fina i de la R Gruixuda, un damunt de l’altre, amb cada punt unit a la seua parella."></div></figure><figure><div class="fig" data-f="pasos" role="img" aria-label="La R en els quatre gruixos, amb el que mesura l’asta en cada un."></div></figure></div>
+<div class="pie"><p>Només estan dibuixades la Fina i la Gruixuda. Cada punt d’una té la seua parella en l’altra, i els altres gruixos ixen de moure tots els punts alhora per la línia que els unix.</p><p>L’asta mesura 76 en la Fina, 86 en la Normal, 98 en la Mitjana i 112 en la Gruixuda. De cada una a la següent s’engrossix al voltant d’un 14&nbsp;%, i així els tres salts es veuen iguals.</p></div></div></section>
 
 <section class="lamina blanca" id="vii"><div class="hoja"><header><h2>Correccions òptiques</h2><p>Làmina VII</p></header>
 <div class="figuras cuatro"><figure><div class="fig" data-f="union" role="img" aria-label="La N sense corregir i corregida, amb el cercle més gran que cap en la unió."></div><figcaption>En la unió de la N s’ajunten dos traços. Els tres de la lletra són més fins que l’asta de la H perquè no isca una taca.</figcaption></figure>
@@ -237,7 +239,7 @@ h3{word-spacing:.12em}
 
 <section class="lamina pared" id="x"><div class="hoja"><header><h2>Els accents</h2><p>Làmina X</p></header>
 <div class="figuras"><figure><div class="fig" data-f="anclas" role="img" aria-label="Cinc lletres amb el seu accent separat i els punts per on s’enganxen."></div></figure><figure><div class="fig" data-f="marcas" role="img" aria-label="Tots els accents de la font, cada un sobre una lletra."></div></figure></div>
-<div class="pie"><p>Cada lletra té els seus punts d’enganxament i cada accent, el seu. En ajuntar-los coincidixen, també en lletres que no tenen un codi propi, com la G̃ del guaraní.</p><p>La Ñ porta una barreta, com en la placa de «Leña» (hui, carrer de la Llenya). En la ela geminada, el punt es fica en el buit de la primera ela i no separa la paraula.</p></div></div></section>
+<div class="pie"><p>Cada lletra té els seus punts d’enganxament i cada accent, el seu. En ajuntar-los coincidixen, també en lletres que no tenen un codi propi, com la G̃ del guaraní.</p><p>La Ñ porta una barreta, com en la placa de «Leña» (hui, carrer de la Llenya). En la ele geminada, el punt es fica en el buit de la primera ele i no separa la paraula.</p></div></div></section>
 
 <section class="lamina blanca" id="xi"><div class="hoja"><header><h2>Les xifres</h2><p>Làmina XI</p></header>
 <div class="figuras"><figure><div class="fig" data-f="cifras" role="img" aria-label="Les deu xifres, amb el seu ample en els textos i amb l’ample igual de les taules."></div></figure></div>
@@ -247,7 +249,7 @@ h3{word-spacing:.12em}
 <section class="lamina cielo" id="xii"><div class="hoja"><header><h2>Signes i fletxes</h2><p>Làmina XII</p></header>
 <div class="figuras"><figure><div class="fig" data-f="puntos" role="img" aria-label="Els signes de puntuació, amb el punt en taronja."></div></figure></div>
 <div class="figuras dos" style="margin-top:clamp(24px,3vw,40px)"><figure><div class="fig" data-f="flecha" role="img" aria-label="La fletxa amb les seues mesures."></div></figure><figure><div class="fig" data-f="monedas" role="img" aria-label="Els signes de dotze monedes."></div></figure></div>
-<div class="pie"><p>El punt és un rectangle, i és el mateix en la coma, els dos punts, l’exclamació i la interrogació.</p><p>La fletxa està treta de la foto d’un senyal blau. La seua asta és tan grossa com la de les lletres, i la cua alça dos terços del que alça la punta.</p></div></div></section>
+<div class="pie"><p>El punt és un rectangle, i és el mateix en la coma, els dos punts, l’exclamació i la interrogació.</p><p>La fletxa està treta de la foto d’un senyal blau. La seua asta és tan gruixuda com la de les lletres, i la cua alça dos terços del que alça la punta.</p></div></div></section>
 
 <section class="lamina azul" id="xiii"><div class="hoja"><header><h2>Al costat d’altres</h2><p>Làmina XIII</p></header>
 <div class="figuras"><figure><div class="fig" data-f="frente" role="img" aria-label="Dotze mesures de Xerea, en taronja, al costat de les d’altres dotze fonts condensades."></div></figure></div>
@@ -256,7 +258,7 @@ h3{word-spacing:.12em}
 <section class="lamina blanca" id="tots"><div class="hoja"><header><h2>Tots els dibuixos</h2><p id="total"></p></header>
 <div class="mesa"><div class="grande"><div class="fig" data-f="mesa" role="img" aria-label="El dibuix triat, amb els seus punts."></div><p class="datos" id="datos" aria-live="polite"></p></div><div class="todos" id="rejilla" role="group" aria-label="Tots els dibuixos de la font"></div></div></div></section>
 
-<div class="regla"><div><label for="grueso">Gruix</label><input id="grueso" type="range" min="400" max="700" step="1" value="700" aria-label="Gruix"><output id="valor" for="grueso">700</output><div class="pesos" role="group" aria-label="Els quatre gruixos"><button type="button" data-w="400" aria-pressed="false">Fina</button><button type="button" data-w="500" aria-pressed="false">Normal</button><button type="button" data-w="600" aria-pressed="false">Mitjana</button><button type="button" data-w="700" aria-pressed="true">Grossa</button></div></div></div>
+<div class="regla"><div><label for="grueso">Gruix</label><input id="grueso" type="range" min="400" max="700" step="1" value="700" aria-label="Gruix"><output id="valor" for="grueso">700</output><div class="pesos" role="group" aria-label="Els quatre gruixos"><button type="button" data-w="400" aria-pressed="false">Fina</button><button type="button" data-w="500" aria-pressed="false">Normal</button><button type="button" data-w="600" aria-pressed="false">Mitjana</button><button type="button" data-w="700" aria-pressed="true">Gruixuda</button></div></div></div>
 </main>
 
 <footer class="cielo" id="ficha"><div class="malla"><div><h2>Fitxa</h2>
@@ -266,7 +268,7 @@ h3{word-spacing:.12em}
 <div><dt>Ús d’IA</dt><dd>Claude, d’Anthropic, va escriure el programa que dibuixa les lletres i els posa l’espaiat</dd></div>
 <div><dt>Dibuixos</dt><dd>428 i 9 espais, per a 588 caràcters</dd></div>
 <div><dt>Llengües</dt><dd>667, comptades amb <a href="https://github.com/googlefonts/shaperglot">Shaperglot</a></dd></div>
-<div><dt>Gruixos</dt><dd>Fina (400), Normal (500), Mitjana (600), Grossa (700) i una variable amb tots els del mig</dd></div>
+<div><dt>Gruixos</dt><dd>Fina (400), Normal (500), Mitjana (600), Gruixuda (700) i una variable amb tots els del mig</dd></div>
 <div><dt>Mesures</dt><dd>1.000 unitats per quadratí. Majúscula, 700. Línia de text, de 950 a –250</dd></div>
 <div><dt>Arxius</dt><dd>TTF i WOFF2 en la descàrrega. OTF i UFO, en GitHub</dd></div>
 <div><dt>Funcions OpenType</dt><dd>Variants (ss01, ss02, ss03), xifres de taula (tnum), fraccions (frac), volades i subíndexs (sups, subs), ordinals (ordn), zero amb ratlla (zero) i formes pròpies del valencià, el turc, el romanés i el guaraní (locl)</dd></div>
