@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit;border-radius:0}
 button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
 h2,h3,.x{font-family:Xerea,Impact,sans-serif;text-transform:uppercase}
-h2{font-weight:700;font-size:clamp(52px,8.4vw,108px);line-height:.94;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(52px,8.4vw*var(--k,1),108px);line-height:.94;text-wrap:balance}
 h2+p{margin-top:.9em}
 p+p{margin-top:.8em}
 figcaption{font-style:italic;font-size:17px;line-height:1.4;margin-top:12px}
@@ -57,19 +57,19 @@ figcaption{font-style:italic;font-size:17px;line-height:1.4;margin-top:12px}
 nav{position:relative;z-index:3;width:100%;max-width:1184px;display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:18px}
 nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
 nav a:hover{text-decoration:underline}
-@media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
+@media(max-width:480px){nav{font-size:min(18px,4.4vw*var(--k,1));gap:0;justify-content:space-between}nav a{padding-inline:0}}
 /* cas / val: arriba a la derecha; en el móvil, debajo del menú, que ya ocupa todo el ancho */
 .idioma{position:absolute;z-index:3;top:0;right:calc(var(--m) - 4px);font-size:18px;white-space:nowrap}
 .idioma a,.idioma b{display:inline-block;padding:13px 4px}
 .idioma a{text-decoration:none}.idioma a:hover{text-decoration:underline}
-@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw)}.idioma a,.idioma b{padding:1px 4px 14px}}
+@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw*var(--k,1))}.idioma a,.idioma b{padding:1px 4px 14px}}
 .lamina{position:relative;width:min(100%,500px,51.5svh);aspect-ratio:1/1.1;margin:auto auto 0}
 .lamina img{position:absolute;height:auto;pointer-events:none}
 .letrero{position:absolute;left:9%;top:39%;width:82%;aspect-ratio:1.3}
 .placa{position:absolute;inset:0;background:var(--placa);border-radius:3px;box-shadow:0 1px 0 #ffffff55 inset,0 0 0 1.5px #16206a,0 14px 30px -12px #1c267088;display:grid;place-content:center;cursor:text;overflow:hidden}
 /* «calle», con la letra que lleva en las placas, solo cuando se escribe. La dibuja taller/calle.py */
 .calle{display:none;position:absolute;top:12.5%;left:0;width:100%;height:13%;fill:var(--blanco)}.escrita .calle{display:block}
-.placa span{display:block;position:relative;font:700 23vw/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
+.placa span{display:block;position:relative;font:700 calc(23vw*var(--k,1))/.9 Xerea,Impact,sans-serif;color:var(--blanco);text-align:center;white-space:pre;text-transform:uppercase}
 .b{left:-26%;top:-2%;width:76%;transform:rotate(-14deg)}
 .a{right:-27%;top:8%;width:62%;transform:rotate(18deg)}
 .garza{left:25%;bottom:100%;width:50%;transform:translateY(7.9%)}
@@ -95,13 +95,13 @@ nav a:hover{text-decoration:underline}
 .probar{width:auto;margin-top:36px;flex-wrap:nowrap;gap:16px}.probar input{flex:none;width:340px /* con flex-basis, Safari encoge los botones */}.gruesos{order:0;flex:none}.gruesos button{padding-inline:12px}.probar .bajar{padding-inline:28px;flex:none}}
 
 /* persiguiendo letras: el título, a todo lo ancho */
-.persigue h2{font-size:22vw;line-height:.9}
-.titulo{container-type:inline-size}.titulo h2{font-size:24.6cqw}
+.persigue h2{font-size:calc(22vw*var(--k,1));line-height:.9}
+.titulo{container-type:inline-size}.titulo h2{font-size:calc(24.6cqw*var(--k,1))}
 .franja .texto{max-width:36em}.franja .ancho{max-width:none}.ancho p{max-width:36em}
 @media(min-width:900px){.seguido{white-space:nowrap}}
 @media(min-width:900px){body{font-size:20px}}
 @media(min-width:760px){
-.titulo h2{font-size:15.7cqw;white-space:nowrap}
+.titulo h2{font-size:calc(15.7cqw*var(--k,1));white-space:nowrap}
 .persigue .texto{grid-column:1/6;grid-row:2}.persigue .foto{grid-column:1/6;grid-row:3;align-self:end}
 .persigue .plano{grid-column:6/-1;grid-row:2/4;padding-left:var(--g);display:flex;flex-direction:column;contain:size}
 .persigue{grid-template-rows:auto auto 1fr}.plano picture{flex:1;position:relative}.plano img{position:absolute;inset:0;height:100%;object-fit:cover}}
@@ -140,15 +140,15 @@ nav a:hover{text-decoration:underline}
 
 /* alfabeto */
 .abc{container-type:inline-size;font:700 16px/1 Xerea,Impact,sans-serif;text-align:center}
-.abc div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.16em 0;font-size:16cqw}
+.abc div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.16em 0;font-size:calc(16cqw*var(--k,1))}
 .abc div+div{grid-template-columns:repeat(10,minmax(0,1fr));margin-top:.16em}
 .abc i{font-style:normal;color:var(--naranja)}.abc .dos{display:none}
-@media(min-width:760px){.abc .uno{display:none}.abc .dos{display:flex;justify-content:space-between;font-size:12.3cqw}}
+@media(min-width:760px){.abc .uno{display:none}.abc .dos{display:flex;justify-content:space-between;font-size:calc(12.3cqw*var(--k,1))}}
 
 /* gruesos */
-.pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:28.4cqw;line-height:.94}
+.pesos{container-type:inline-size}.pesos div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.02em .2em;font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-size:calc(28.4cqw*var(--k,1));line-height:.94}
 .pesos p{margin:0}
-@media(min-width:760px){.pesos div{font-size:9.6cqw;flex-wrap:nowrap}}
+@media(min-width:760px){.pesos div{font-size:calc(9.6cqw*var(--k,1));flex-wrap:nowrap}}
 
 /* las láminas: la palabra con sus puntos. El dibujo tiene un margen para la curvatura, y las letras siguen la rejilla */
 .plancha{margin-block:-8px}.plancha img{max-width:none;width:104.571%;margin-left:-2.286%}@media(min-width:760px){.plancha{margin-block:-20px}.plancha img{width:103.378%;margin-left:-1.689%}}
@@ -172,7 +172,7 @@ nav a:hover{text-decoration:underline}
 .galeria{display:grid;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;grid-auto-columns:31vw;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--m);scroll-padding-inline:var(--m);-webkit-overflow-scrolling:touch}
 .galeria button{aspect-ratio:1;scroll-snap-align:start;display:block;width:100%}
 .galeria img{height:100%;object-fit:cover}
-.galeria .fin{background:var(--naranja);display:grid;place-content:center;text-align:center;aspect-ratio:1;container-type:inline-size}.fin span{font:700 20cqw/.96 Xerea,Impact,sans-serif;text-transform:uppercase}
+.galeria .fin{background:var(--naranja);display:grid;place-content:center;text-align:center;aspect-ratio:1;container-type:inline-size}.fin span{font:700 calc(20cqw*var(--k,1))/.96 Xerea,Impact,sans-serif;text-transform:uppercase}
 .mover{display:flex;gap:8px;padding-inline:var(--m);margin-top:12px}
 .mover button,.visor button{min-width:52px;height:48px;font:500 30px/1 Xerea,Impact,sans-serif;padding-top:4px;border:1.5px solid currentColor}
 @media(min-width:700px){.galeria{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:0;padding:0}.mover{display:none}.galeria button:hover img{filter:brightness(1.08)}}
@@ -185,9 +185,9 @@ nav a:hover{text-decoration:underline}
 .visor p{line-height:1.2;margin:0}.visor small{display:block;font-style:italic;font-size:16px}
 
 /* signos y licencia */
-.signos{font:700 clamp(31px,8.6vw,62px)/1.3 Xerea,Impact,sans-serif;overflow-wrap:anywhere;letter-spacing:.05em}
+.signos{font:700 clamp(31px,8.6vw*var(--k,1),62px)/1.3 Xerea,Impact,sans-serif;overflow-wrap:anywhere;letter-spacing:.05em}
 .otras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
-.otras b{font:700 clamp(66px,20.5vw,176px)/.92 Xerea,Impact,sans-serif;display:flex;gap:.12em}.otras b i{font-style:normal;color:var(--naranja)}
+.otras b{font:700 clamp(66px,20.5vw*var(--k,1),176px)/.92 Xerea,Impact,sans-serif;display:flex;gap:.12em}.otras b i{font-style:normal;color:var(--naranja)}
 
 /* final */
 footer{background:var(--pared);text-align:center;overflow:clip;position:relative}
@@ -200,11 +200,16 @@ footer .bajar{margin:26px 0 58px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* en valenciano */
 nav{gap:clamp(14px,3vw,30px)}
-@media(max-width:480px){nav{font-size:min(18px,4.2vw);gap:0}}
+@media(max-width:480px){nav{font-size:min(18px,4.2vw*var(--k,1));gap:0}}
 h3{word-spacing:.12em}
-.titulo h2{font-size:29.2cqw}
-@media(min-width:760px){.titulo h2{font-size:16.6cqw}}
+.titulo h2{font-size:calc(29.2cqw*var(--k,1))}
+@media(min-width:760px){.titulo h2{font-size:calc(16.6cqw*var(--k,1))}}
 </style>
+<script>
+/* Con zoom, Safari agranda dos veces las letras medidas en vw y en cqw: aquí se mide cuánto, y --k lo descuenta */
+{const c=document.createElement('div'),e=c.appendChild(document.createElement('i')),r=document.documentElement,mide=()=>{r.append(c);r.style.setProperty('--k',100/parseFloat(getComputedStyle(e).fontSize));c.remove()};
+c.style.cssText='position:absolute;width:1000px;container-type:inline-size';e.style.fontSize='10cqw';mide();addEventListener('resize',mide)}
+</script>
 </head>
 <body>
 

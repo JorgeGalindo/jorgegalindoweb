@@ -51,16 +51,16 @@ h1,h2,h3,.x{font-family:Xerea,Impact,sans-serif;text-transform:uppercase;font-we
 nav{max-width:1296px;margin-inline:auto;padding-inline:var(--m);display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:18px}
 nav a{padding:13px 2px;text-decoration:none;white-space:nowrap}
 nav a:hover{text-decoration:underline}
-@media(max-width:480px){nav{font-size:min(18px,4.4vw);gap:0;justify-content:space-between}nav a{padding-inline:0}}
+@media(max-width:480px){nav{font-size:min(18px,4.4vw*var(--k,1));gap:0;justify-content:space-between}nav a{padding-inline:0}}
 /* cas / val: arriba a la derecha; en el móvil, debajo del menú, que ya ocupa todo el ancho */
 .idioma{position:absolute;z-index:3;top:0;right:calc(var(--m) - 4px);font-size:18px;white-space:nowrap}
 .idioma a,.idioma b{display:inline-block;padding:13px 4px}
 .idioma a{text-decoration:none}.idioma a:hover{text-decoration:underline}
-@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw)}.idioma a,.idioma b{padding:1px 4px 14px}}
+@media(max-width:700px){.idioma{top:calc(13px + min(27px,6.6vw));right:16px;font-size:min(18px,4.4vw*var(--k,1))}.idioma a,.idioma b{padding:1px 4px 14px}}
 .malla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(28px,4vw,48px);max-width:1296px;margin-inline:auto;padding-inline:var(--m)}
 .malla>*{grid-column:1/-1}
 .titulo{container-type:inline-size;margin-top:clamp(20px,4vw,56px)}
-h1{font-size:41.3cqw;line-height:.9;white-space:nowrap}h1 span{display:block}
+h1{font-size:calc(41.3cqw*var(--k,1));line-height:.9;white-space:nowrap}h1 span{display:block}
 .entrada p+p{margin-top:.8em}
 .indice{list-style:none;padding:0;columns:2;column-gap:var(--g);font:500 22px/1.05 Xerea,Impact,sans-serif;text-transform:uppercase}
 .indice li{break-inside:avoid}
@@ -73,8 +73,8 @@ h1{font-size:41.3cqw;line-height:.9;white-space:nowrap}h1 span{display:block}
 .lamina{padding-block:clamp(20px,3vw,40px);scroll-margin-top:0}
 .hoja{max-width:1296px;margin-inline:auto;padding:clamp(18px,3vw,40px) clamp(14px,3vw,44px) clamp(22px,3vw,40px);position:relative;width:calc(100% - 2*clamp(8px,2vw,28px));border:1.5px solid var(--l);outline:1px solid var(--l);outline-offset:-7px}
 .hoja header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;margin-bottom:clamp(16px,2.4vw,30px)}
-.hoja h2{font-size:clamp(40px,6vw,80px);line-height:.94;text-wrap:balance}
-.hoja header p{font:400 clamp(20px,2vw,26px)/1 Xerea,Impact,sans-serif;text-transform:uppercase;color:var(--t)}
+.hoja h2{font-size:clamp(40px,6vw*var(--k,1),80px);line-height:.94;text-wrap:balance}
+.hoja header p{font:400 clamp(20px,2vw*var(--k,1),26px)/1 Xerea,Impact,sans-serif;text-transform:uppercase;color:var(--t)}
 @media(max-width:699px){.hoja header{flex-direction:column-reverse;align-items:flex-start}}
 .figuras{display:grid;gap:clamp(24px,3vw,40px) var(--g)}
 .fig{min-height:120px}
@@ -147,7 +147,7 @@ footer{padding-block:clamp(52px,7vw,96px)}
 .bajar{display:inline-block;background:var(--placa);color:var(--blanco);font:700 25px/1 Xerea,Impact,sans-serif;text-transform:uppercase;padding:16px 28px 9px;height:50px;border-radius:2px;text-decoration:none}
 .bajar:hover{background:#16206a;color:var(--blanco)}
 .botones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
+footer h2{font-size:clamp(52px,8.4vw*var(--k,1),108px);line-height:.94;margin-bottom:.35em}
 @media(min-width:900px),print{.ficha{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(2*var(--g))}}
 
 /* en papel: una lámina por hoja, con la forma de las placas de la calle */
@@ -167,11 +167,16 @@ footer h2{font-size:clamp(52px,8.4vw,108px);line-height:.94;margin-bottom:.35em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* en valenciano */
 nav{gap:clamp(14px,3vw,30px)}
-@media(max-width:480px){nav{font-size:min(18px,4.2vw);gap:0}}
+@media(max-width:480px){nav{font-size:min(18px,4.2vw*var(--k,1));gap:0}}
 h3{word-spacing:.12em}
 @media(min-width:900px) and (max-width:1099px){.mixta{grid-template-columns:repeat(2,minmax(0,1fr))}.mixta figure:last-child{grid-column:1/-1}}
 @media(max-width:345px){thead th{font-size:18px}.fig .cu{font-size:14px}}
 </style>
+<script>
+/* Con zoom, Safari agranda dos veces las letras medidas en vw y en cqw: aquí se mide cuánto, y --k lo descuenta */
+{const c=document.createElement('div'),e=c.appendChild(document.createElement('i')),r=document.documentElement,mide=()=>{r.append(c);r.style.setProperty('--k',100/parseFloat(getComputedStyle(e).fontSize));c.remove()};
+c.style.cssText='position:absolute;width:1000px;container-type:inline-size';e.style.fontSize='10cqw';mide();addEventListener('resize',mide)}
+</script>
 <script>if(/[?&]papel/.test(location.search))document.documentElement.className='papel'</script>
 </head>
 <body>
