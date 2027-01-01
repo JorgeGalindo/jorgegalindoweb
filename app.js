@@ -76,10 +76,6 @@ translations.then(all => {
     const value = dictionary?.[element.dataset.i18nHtml];
     if (value != null) element.innerHTML = value;
   });
-  const hello = document.querySelector('[data-typing-hello]');
-  if (hello && dictionary?.['hero.hello']) {
-    hello.firstChild.textContent = dictionary['hero.hello'];
-  }
   hero?.dispatchEvent(new Event('hero:updated'));
   measureNavigation();
 });

@@ -84,7 +84,6 @@ main a:not(.btn) { text-decoration-color: var(--c); text-decoration-thickness: 3
 .nav { position: sticky; top: 0; z-index: 20; background: var(--papel); border-bottom: 1px solid var(--tinta); }
 .nav__inner { display: grid; grid-template-columns: var(--izq) minmax(0, 1fr); column-gap: var(--m); align-items: center; }
 .nav__brand { justify-self: start; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.nav__brand-bracket { color: var(--gris); font-weight: 400; }
 .nav__list { display: flex; align-items: center; font-size: var(--t1); }
 /* un cuadro de color por sección */
 .nav__list > li:not(.nav__lang) > a { display: flex; align-items: center; height: var(--nav); padding: 0 17px; border-right: 1px solid var(--tinta); background: var(--c); text-decoration: none; }
@@ -102,18 +101,18 @@ main a:not(.btn) { text-decoration-color: var(--c); text-decoration-thickness: 3
 /* ───────────── portada ───────────── */
 .hero { padding: 88px 0 96px; }
 .hero__hello { grid-column: 1 !important; grid-row: 1; align-self: baseline; font-size: var(--t1); font-weight: 500; }
-.caret { display: none; }
 .hero__title { grid-row: 1; align-self: baseline; max-width: 19.2em; font-size: var(--t5); font-weight: 400; line-height: 1.34; letter-spacing: -.035em; text-wrap: balance; }
 .hero__title .phrase { display: block; }
 .hero__title em { padding: .02em .14em .06em; margin-inline: -.14em; font-style: normal; background: var(--amarillo); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero__word { display: inline-block; }
+@media (min-width: 641px) { .hero__title em { white-space: nowrap; } }  /* lo destacado, en un solo renglón */
 .hero__title em .hero__word, .hero__keep, .junto { white-space: nowrap; }
-/* la foto llena la columna de la izquierda, bajo el saludo, con el ancho de la portada del libro; el texto acaba a la altura de la foto */
+/* la foto llena la columna de la izquierda, a la altura del titular, con el ancho de la portada del libro; el texto acaba a la altura de la foto */
 .hero__sig { grid-column: 1 / -1 !important; grid-row: 1 / span 2; display: grid; grid-template: subgrid / subgrid; pointer-events: none; }
 .hero__sig > * { pointer-events: auto; }
-.hero__sig-text { grid-column: 2; grid-row: 2; align-self: end; max-width: 70ch; margin-top: 44px; }
+.hero__sig-text { grid-column: 2; grid-row: 2; align-self: end; margin-top: 32px; font-size: var(--t1); }
 .hero__sig-text a { white-space: nowrap; }
-.hero__avatar { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-top: 66px; }
+.hero__avatar { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-top: 12px; }
 .hero__avatar-img { display: block; width: 100%; height: auto; }
 .basics-link { display: none; }
 html[lang="en"] .basics-link { display: block; }
@@ -141,9 +140,7 @@ html[lang="en"] .basics-link { display: block; }
 .book__cover-img { width: 100%; }
 .book__title { grid-row: 1; }
 .book__subtitle { margin-top: 6px; font-size: var(--t3); line-height: 1.5; }
-.book__points { counter-reset: p; margin-top: 32px; }
-.book__points li { counter-increment: p; display: grid; grid-template-columns: var(--m) minmax(0, 1fr); column-gap: var(--m); padding: 12px 0 13px; border-top: 1px solid var(--raya); }
-.book__points li::before { content: "0" counter(p); color: var(--gris); }
+.book__text { margin-top: 24px; max-width: 72ch; }
 .book__buy { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .book__buy .btn--ghost { margin-left: 12px; }
 
@@ -268,7 +265,6 @@ main .directo__title a, main .tray__more a { text-decoration-color: var(--c); }
   .book, .band, .log, .newsletter, .directo, .quien { padding-top: 24px; }
   .hero__sig-text a { white-space: normal; }
   .hero__sig { align-items: start; font-size: var(--t1); grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; } .hero__avatar { margin-top: 5px; } .hero__sig-text { align-self: start; }
-  .book__points li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 16px; }
   .book__buy .btn--ghost { margin-left: 0; }
   .ecpol__briefs-grid { gap: 16px; grid-template-columns: minmax(0, 1fr); } .brief__link { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; } .brief__cover { padding: 8px; } .brief__title { margin: 0; }
   .log__item { grid-template-columns: auto 1fr; gap: 2px 14px; } .log__title-link { grid-column: 1 / -1; }
